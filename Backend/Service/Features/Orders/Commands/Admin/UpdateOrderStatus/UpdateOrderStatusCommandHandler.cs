@@ -15,7 +15,7 @@ namespace Service.Features.Orders.Commands.Admin.UpdateOrderStatus
             switch (request.Action)
             {
                 case OrderAction.Confirm: order.Confirm(); break;
-                case OrderAction.Ship: order.Ship(); break;
+                case OrderAction.Ship: order.Ship(request.TrackingNumber, request.Carrier); break;
                 case OrderAction.Deliver: order.Deliver(); break;
             }
 
