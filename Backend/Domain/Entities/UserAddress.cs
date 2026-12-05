@@ -8,6 +8,8 @@ namespace Domain.Entities
     /// so editing or deleting a saved address never changes an old order.
     public class UserAddress : BaseEntity
     {
+        public const int MaxPerUser = 10;
+
         public Guid UserId { get; private set; }
         public string Label { get; private set; } = default!;      // "Home", "Work"...
         public string Street { get; private set; } = default!;

@@ -19,6 +19,7 @@ namespace Infrastructure.UnitOfWork
         private IOrderRepository      _order;
         private IWishListRepository   _wishLists;
         private IReviewRepository     _review;
+        private IUserAddressRepository _addresses;
 
         public UnitOfWork(AppDbContext context) => _context = context;
 
@@ -34,6 +35,8 @@ namespace Infrastructure.UnitOfWork
         public IWishListRepository Wishlists =>     _wishLists??= new WishListRepository(_context);
                                                    
         public IReviewRepository Reviews =>         _review??= new ReviewRepository(_context);
+
+        public IUserAddressRepository Addresses => _addresses ??= new UserAddressRepository(_context);
 
         public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
        
