@@ -16,5 +16,9 @@ namespace Service.Interfaces
         Task<Result> UpdateAsync(
             Guid userId, string fullName, string? phoneNumber, NotificationChannel channel,
             CancellationToken cancellationToken = default);
+
+        Task<Result> ChangePasswordAsync(
+            Guid userId, string currentPassword, string newPassword,
+            CancellationToken cancellationToken = default);
     }
 }

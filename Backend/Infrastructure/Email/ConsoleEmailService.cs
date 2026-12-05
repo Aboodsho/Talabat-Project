@@ -26,6 +26,14 @@ namespace Infrastructure.Email
             return Task.CompletedTask;
         }
 
+        public Task SendPasswordChangedAsync(
+            string toEmail, string fullName,
+            CancellationToken cancellationToken = default)
+        {
+            logger.LogInformation("[FAKE EMAIL] Password changed alert | To: {Email} | Name: {Name}", toEmail, fullName);
+            return Task.CompletedTask;
+        }
+
         // DEV ONLY: replace with SMTP. Remove token logging before production.
         private string BuildLink(string path, Guid userId, string token)
             => $"{options.Value.BaseUrl.TrimEnd('/')}/{path}?userId={userId}&token={Uri.EscapeDataString(token)}";

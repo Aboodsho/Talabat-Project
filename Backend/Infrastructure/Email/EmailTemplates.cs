@@ -27,28 +27,45 @@ namespace Infrastructure.Email
             footer: "This link expires in 24 hours. If you did not request this, ignore this email and your password stays the same.",
             fullName, link);
 
+        // Security alert only: no button, no link
+        public static EmailContent PasswordChanged(string fullName) => Build(
+            subject: "Your password was changed",
+            heading: "Password changed",
+            intro: "The password of your account was just changed.",
+            buttonText: null,
+            footer: "If this was not you, reset your password immediately using 'Forgot password'.",
+            fullName, link: null);
+
         private static EmailContent Build(
-            string subject, string heading, string intro, string buttonText, string footer,
-            string fullName, string link)
+            string subject, string heading, string intro, string? buttonText, string footer,
+            string fullName, string? link)
         {
             // fullName is user input: always HTML-encode it before putting it in HTML
             var name = WebHtml(fullName);
-            var href = WebHtml(link);
+            var hasLink = !string.IsNullOrEmpty(link) && !string.IsNullOrEmpty(buttonText);
+
+            var action = hasLink
+                ? $"""
+              <p style="margin:24px 0">
+                <a href="{WebHtml(link!)}" style="background:#2563eb;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">{buttonText}</a>
+              </p>
+              <p style="font-size:13px;color:#555">If the button does not work, copy this link into your browser:<br>{WebHtml(link!)}</p>
+              """
+                : string.Empty;
 
             var html = $"""
             <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#222">
               <h2 style="margin:0 0 16px">{heading}</h2>
               <p>Hi {name},</p>
               <p>{intro}</p>
-              <p style="margin:24px 0">
-                <a href="{href}" style="background:#2563eb;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">{buttonText}</a>
-              </p>
-              <p style="font-size:13px;color:#555">If the button does not work, copy this link into your browser:<br>{href}</p>
+              {action}
               <p style="font-size:12px;color:#888">{footer}</p>
             </div>
             """;
 
-            var text = $"Hi {fullName},\n\n{intro}\n\n{link}\n\n{footer}";
+            var text = hasLink
+                ? $"Hi {fullName},\n\n{intro}\n\n{link}\n\n{footer}"
+                : $"Hi {fullName},\n\n{intro}\n\n{footer}";
 
             return new EmailContent(subject, html, text);
         }
