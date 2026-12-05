@@ -33,7 +33,16 @@ namespace Service.Features.Orders
                 order.CreatedAt,
                 new ShippingAddressDto(a.Street, a.City, a.State, a.PostalCode, a.Country),
                 items,
-                order.TotalAmount);
+                order.TotalAmount,
+                order.TrackingNumber,
+                order.Carrier,
+                (order.StatusHistory ?? Array.Empty<OrderStatusHistory>())
+                    .OrderBy(history => history.ChangedAtUtc)
+                    .Select(history => new OrderStatusHistoryDto(
+                        history.Status.ToString(),
+                        DateTime.SpecifyKind(history.ChangedAtUtc, DateTimeKind.Utc),
+                        history.Note))
+                    .ToList());
 
 
         }

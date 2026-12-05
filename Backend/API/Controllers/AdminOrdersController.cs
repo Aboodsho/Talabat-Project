@@ -1,8 +1,10 @@
 ﻿using Core.Constants;
+using API.Contracts.Orders;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Service.Features.Orders.Commands.Admin.AdminCancelOrder;
 using Service.Features.Orders.Commands.Admin.UpdateOrderStatus;
 using Service.Features.Orders.Queries.Admin.GetAllOrders;
@@ -27,9 +29,11 @@ namespace API.Controllers
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
-        private async Task<IActionResult> Update(Guid id, OrderAction action, CancellationToken ct)
+        private async Task<IActionResult> Update(
+            Guid id, OrderAction action, CancellationToken ct,
+            string? trackingNumber = null, string? carrier = null)
         {
-            var result = await _sender.Send(new UpdateOrderStatusCommand(id, action), ct);
+            var result = await _sender.Send(new UpdateOrderStatusCommand(id, action, trackingNumber, carrier), ct);
             return result.IsSuccess ? NoContent() : NotFound(result.Error);
         }
 
@@ -39,8 +43,11 @@ namespace API.Controllers
 
 
         [HttpPost("{id:guid}/ship")]
-        public Task<IActionResult> Ship(Guid id, CancellationToken ct)
-            => Update(id, OrderAction.Ship, ct);
+        public Task<IActionResult> Ship(
+            Guid id,
+            [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] ShipOrderRequest? request,
+            CancellationToken ct)
+            => Update(id, OrderAction.Ship, ct, request?.TrackingNumber, request?.Carrier);
 
 
         [HttpPost("{id:guid}/deliver")]

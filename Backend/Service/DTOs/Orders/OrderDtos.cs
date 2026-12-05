@@ -10,9 +10,13 @@
     public sealed record OrderSummaryDto(
        Guid Id, string Status, DateTime CreatedAt,int ItemsCount, decimal TotalAmount);
 
+    public sealed record OrderStatusHistoryDto(
+        string Status, DateTime ChangedAtUtc, string? Note);
+
     public sealed record OrderDto(
        Guid Id, string Status, DateTime CreatedAt, ShippingAddressDto ShippingAddress,
        IReadOnlyList<OrderItemDto> Items,
-       decimal TotalAmount);
+       decimal TotalAmount, string? TrackingNumber, string? Carrier,
+       IReadOnlyList<OrderStatusHistoryDto> History);
 
 }

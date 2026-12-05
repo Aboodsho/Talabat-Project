@@ -13,6 +13,8 @@ namespace Service.Features.Orders.Commands.Admin.UpdateOrderStatus
         {
             RuleFor(x => x.OrderId).NotEmpty();
             RuleFor(x => x.Action).IsInEnum();
+            RuleFor(x => x.TrackingNumber).MaximumLength(100);
+            RuleFor(x => x.Carrier).MaximumLength(50);
         }
     }
 }
