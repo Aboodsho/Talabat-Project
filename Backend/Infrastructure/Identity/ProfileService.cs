@@ -74,5 +74,33 @@ namespace Infrastructure.Identity
                 ? Result.Success()
                 : Result.Failure(string.Join("; ", result.Errors.Select(e => e.Description)));
         }
+    
+
+        public async Task<Result> ChangePasswordAsync(
+            Guid userId, string currentPassword, string newPassword,
+            CancellationToken cancellationToken = default)
+        {
+            var user = await userManager.FindByIdAsync(userId.ToString());
+            if (user is null)
+                return Result.Failure(UserNotFound);
+
+            if (await userManager.IsLockedOutAsync(user))
+                return Result.Failure("Account is temporarily locked. Try again later.");
+
+            // Wrong guesses count toward the same lockout as login,
+            // so a stolen token cannot be used to guess the current password.
+            if (!await userManager.CheckPasswordAsync(user, currentPassword))
+            {
+                await userManager.AccessFailedAsync(user);
+                return Result.Failure("Current password is incorrect.");
+            }
+
+            var result = await userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+            if (!result.Succeeded)
+                return Result.Failure(string.Join("; ", result.Errors.Select(e => e.Description)));
+
+            await userManager.ResetAccessFailedCountAsync(user);
+            return Result.Success();
+        }
     }
 }

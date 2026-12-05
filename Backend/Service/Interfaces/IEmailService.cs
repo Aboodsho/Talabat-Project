@@ -15,5 +15,9 @@ namespace Service.Interfaces
         Task SendPasswordResetAsync(
             string toEmail, string fullName, Guid userId, string token,
             CancellationToken cancellationToken = default);
+
+        Task SendPasswordChangedAsync(
+            string toEmail, string fullName,
+            CancellationToken cancellationToken = default);
     }
 }

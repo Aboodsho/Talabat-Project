@@ -29,6 +29,11 @@ public sealed class SmtpEmailService(
         return SendAsync(toEmail, fullName, content, cancellationToken);
     }
 
+    public Task SendPasswordChangedAsync(
+        string toEmail, string fullName,
+        CancellationToken cancellationToken = default)
+        => SendAsync(toEmail, fullName, EmailTemplates.PasswordChanged(fullName), cancellationToken);
+
     // Never throws: a failure must not change the HTTP response (otherwise forgot-password
     // would answer differently for existing accounts and reveal who is registered).
     private async Task SendAsync(string toEmail, string toName, EmailContent content, CancellationToken ct)
