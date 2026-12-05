@@ -21,6 +21,7 @@ namespace Infrastructure.Data
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<Wishlist> Wishlists => Set<Wishlist>();
         public DbSet<Review> Reviews => Set<Review>();
+        public DbSet<UserAddress> UserAddresses => Set<UserAddress>();
 
         // we just make aggregate roots DbSet,
         // and we don't make DbSet for child entities like CartItem, OrderItem, WishListItem,
