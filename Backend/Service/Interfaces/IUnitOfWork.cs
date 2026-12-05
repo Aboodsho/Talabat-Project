@@ -14,6 +14,7 @@ namespace Service.Interfaces
         IOrderRepository Orders { get; }
         IWishListRepository Wishlists { get; }
         IReviewRepository Reviews { get; }
+        IUserAddressRepository Addresses { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     }
