@@ -32,6 +32,7 @@ namespace Infrastructure.Repositories
             return await _dbSet
                 .Include(o => o.Items)
                 .Include(o => o.ShippingAddress)
+                .Include(o => o.StatusHistory)
                 .FirstOrDefaultAsync(o => o.Id == id, cancellationToken);   // tracked: used for Cancel/status changes
                 
         }

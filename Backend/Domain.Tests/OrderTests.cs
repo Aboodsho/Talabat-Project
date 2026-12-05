@@ -59,6 +59,9 @@ public class OrderTests
         Assert.Equal(3, item.Quantity);
         Assert.Equal(20m, item.UnitPrice);
         Assert.NotNull(order.ShippingAddress);
+        var history = Assert.Single(order.StatusHistory);
+        Assert.Equal(OrderStatus.Pending, history.Status);
+        Assert.Equal(DateTimeKind.Utc, history.ChangedAtUtc.Kind);
     }
 
     [Fact]
@@ -123,7 +126,60 @@ public class OrderTests
 
         order.Deliver();
         Assert.Equal(OrderStatus.Delivered, order.Status);
+        Assert.Equal(new[] { OrderStatus.Pending, OrderStatus.Confirmed, OrderStatus.Shipped, OrderStatus.Delivered },
+            order.StatusHistory.Select(history => history.Status));
+        Assert.All(order.StatusHistory, history => Assert.Equal(DateTimeKind.Utc, history.ChangedAtUtc.Kind));
         Assert.NotNull(order.UpdatedAt);
+    }
+
+    [Fact]
+    public void Ship_WithTrackingDetails_TrimsAndStoresValues()
+    {
+        var order = OrderInStatus(OrderStatus.Confirmed);
+
+        order.Ship("  TRK-123  ", "  Courier  ");
+
+        Assert.Equal("TRK-123", order.TrackingNumber);
+        Assert.Equal("Courier", order.Carrier);
+        Assert.Equal(OrderStatus.Shipped, order.StatusHistory.Last().Status);
+    }
+
+    [Fact]
+    public void Ship_WithoutTrackingDetails_RemainsSupported()
+    {
+        var order = OrderInStatus(OrderStatus.Confirmed);
+
+        order.Ship();
+
+        Assert.Null(order.TrackingNumber);
+        Assert.Null(order.Carrier);
+        Assert.Equal(OrderStatus.Shipped, order.StatusHistory.Last().Status);
+    }
+
+    [Theory]
+    [InlineData(101, 0)]
+    [InlineData(0, 51)]
+    public void Ship_WithOverlongTrackingDetails_ThrowsWithoutChangingStatus(int trackingLength, int carrierLength)
+    {
+        var order = OrderInStatus(OrderStatus.Confirmed);
+        var trackingNumber = trackingLength == 0 ? null : new string('t', trackingLength);
+        var carrier = carrierLength == 0 ? null : new string('c', carrierLength);
+
+        DomainAssert.Throws("order.invalid_tracking", () => order.Ship(trackingNumber, carrier));
+
+        Assert.Equal(OrderStatus.Confirmed, order.Status);
+        Assert.Equal(OrderStatus.Confirmed, order.StatusHistory.Last().Status);
+    }
+
+    [Fact]
+    public void Cancel_RecordsStatusHistory()
+    {
+        var order = CreateOrder();
+
+        order.Cancel();
+
+        Assert.Equal(new[] { OrderStatus.Pending, OrderStatus.Cancelled },
+            order.StatusHistory.Select(history => history.Status));
     }
 
     // ---------- Invalid transitions ----------

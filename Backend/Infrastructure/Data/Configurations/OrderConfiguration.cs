@@ -14,6 +14,8 @@ namespace Infrastructure.Data.Configurations
             builder.Property(o => o.CreatedAt).IsRequired();
             builder.Property(o => o.CustomerId).IsRequired();
             builder.Property(o=>o.Status).HasConversion<string>().HasMaxLength(30).IsRequired();
+            builder.Property(o => o.TrackingNumber).HasMaxLength(100);
+            builder.Property(o => o.Carrier).HasMaxLength(50);
             builder.Ignore(o => o.TotalAmount);
 
             builder.HasIndex(o => o.CustomerId);                                                 // new
@@ -27,9 +29,15 @@ namespace Infrastructure.Data.Configurations
 
             builder.Metadata.FindNavigation(nameof(Order.Items))
                 ?.SetPropertyAccessMode(PropertyAccessMode.Field);
+            builder.Metadata.FindNavigation(nameof(Order.StatusHistory))
+                ?.SetPropertyAccessMode(PropertyAccessMode.Field);
 
             builder.HasMany(o=>o.Items).WithOne()
                    .HasForeignKey(oi => oi.OrderId)
+                   .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasMany(o => o.StatusHistory).WithOne()
+                   .HasForeignKey(history => history.OrderId)
                    .OnDelete(DeleteBehavior.Cascade);
 
         }
