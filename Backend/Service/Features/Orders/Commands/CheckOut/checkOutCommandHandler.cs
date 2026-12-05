@@ -20,6 +20,12 @@ namespace Service.Features.Orders.Commands.CheckOut
         {
             var userId = _currentUser.UserId ?? throw new UnauthorizedAccessException();
 
+            var savedAddress = request.AddressId is Guid addressId
+                ? await _uow.Addresses.GetByIdForUserAsync(addressId, userId, cancellationToken)
+                : null;
+            if (request.AddressId.HasValue && savedAddress is null)
+                return Result<Guid>.Failure("Address not found.");
+
             var cart= await _uow.Carts.GetByCustomerIdAsync(userId, cancellationToken);
             if (cart is null || cart.CartItems.Count == 0)
                 return Result<Guid>.Failure("Cart is empty.");
@@ -48,11 +54,14 @@ namespace Service.Features.Orders.Commands.CheckOut
 
             }
 
-            var order = new Order( userId, orderItems,
-                request.street.Trim(), request.City.Trim(),
-                request.state?.Trim(), request.PostalCode?.Trim(),
-                request.Country.Trim()
-                );
+            var order = savedAddress is not null
+                ? new Order(userId, orderItems,
+                    savedAddress.Street, savedAddress.City,
+                    savedAddress.State, savedAddress.PostalCode, savedAddress.Country)
+                : new Order(userId, orderItems,
+                    request.street!.Trim(), request.City!.Trim(),
+                    request.state?.Trim(), request.PostalCode?.Trim(),
+                    request.Country!.Trim());
 
             await _uow.Orders.AddAsync(order, cancellationToken);
             cart.Clear();
