@@ -24,12 +24,13 @@ namespace Infrastructure.Data.Configurations
             builder.Property(a => a.IsDefault).IsRequired();
 
             // "list my addresses" is the main query
-            builder.HasIndex(a => a.UserId);
+            // Indexes on the SAME column must have explicit, different names,
+            // otherwise EF merges them into one index.
+            builder.HasIndex(a => a.UserId, "IX_UserAddresses_UserId");
 
             // The DATABASE guarantees at most ONE default address per user,
             // even if two requests race (the code check alone cannot promise that).
-            builder.HasIndex(a => a.UserId)
-                   .HasDatabaseName("UX_UserAddresses_UserId_Default")
+            builder.HasIndex(a => a.UserId, "UX_UserAddresses_UserId_Default")
                    .IsUnique()
                    .HasFilter("[IsDefault] = 1");
 
