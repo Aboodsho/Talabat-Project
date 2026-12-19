@@ -1,5 +1,6 @@
 ﻿using Core.Results;
 using MediatR;
+using Service.Features.Orders.Events;
 using Service.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Service.Features.Orders.Commands.Admin.AdminCancelOrder
 {
-    public sealed class AdminCancelOrderCommandHandler(IUnitOfWork uow) :
+    public sealed class AdminCancelOrderCommandHandler(IUnitOfWork uow, IPublisher publisher) :
         IRequestHandler<AdminCancelOrderCommand, Result>
 
     {
@@ -22,6 +23,9 @@ namespace Service.Features.Orders.Commands.Admin.AdminCancelOrder
             order.Cancel();
             await OrderStockRestorer.RestoreAsync(uow, order, ct);
             await uow.SaveChangesAsync(ct);
+
+            await publisher.Publish(new OrderStatusChangedEvent(
+                order.Id, order.CustomerId, order.Status.ToString(), order.TrackingNumber, order.Carrier), ct);
 
             return Result.Success();
         }

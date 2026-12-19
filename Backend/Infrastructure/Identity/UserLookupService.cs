@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Service.Interfaces;
+using Service.DTOs.Notifications;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,19 @@ namespace Infrastructure.Identity
 {
     public sealed class UserLookupService(UserManager<ApplicationUser> userManager) : IUserLookupService
     {
+        public async Task<CustomerNotificationProfile?> GetNotificationProfileAsync(Guid userId, CancellationToken ct = default)
+        {
+            var user = await userManager.Users
+                .AsNoTracking()
+                .Where(u => u.Id == userId)
+                .Select(u => new { u.FullName, u.Email, u.PhoneNumber, u.NotificationChannel })
+                .SingleOrDefaultAsync(ct);
+
+            return user is null
+                ? null
+                : new CustomerNotificationProfile(user.FullName, user.Email, user.PhoneNumber, user.NotificationChannel);
+        }
+
         public async Task<IReadOnlyDictionary<Guid, string>> GetNamesByIdsAsync(
             IEnumerable<Guid> userIds, CancellationToken ct = default)
         {

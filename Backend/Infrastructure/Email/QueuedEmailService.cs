@@ -5,25 +5,48 @@ using Service.Interfaces;
 namespace Infrastructure.Email;
 
 internal sealed class QueuedEmailService(
-    EmailJobQueue queue,
+    BackgroundJobQueue queue,
     ILogger<QueuedEmailService> logger) : IEmailService
 {
     public Task SendEmailConfirmationAsync(
         string toEmail, string fullName, Guid userId, string token,
         CancellationToken cancellationToken = default)
-        => EnqueueAsync(new EmailJob(EmailJobKind.Confirmation, toEmail, fullName, userId, token), cancellationToken);
+        => EnqueueAsync(new EmailBackgroundJob(EmailJobKind.Confirmation, toEmail, fullName, userId, token), cancellationToken);
 
     public Task SendPasswordResetAsync(
         string toEmail, string fullName, Guid userId, string token,
         CancellationToken cancellationToken = default)
-        => EnqueueAsync(new EmailJob(EmailJobKind.PasswordReset, toEmail, fullName, userId, token), cancellationToken);
+        => EnqueueAsync(new EmailBackgroundJob(EmailJobKind.PasswordReset, toEmail, fullName, userId, token), cancellationToken);
 
     public Task SendPasswordChangedAsync(
         string toEmail, string fullName,
         CancellationToken cancellationToken = default)
-        => EnqueueAsync(new EmailJob(EmailJobKind.PasswordChanged, toEmail, fullName), cancellationToken);
+        => EnqueueAsync(new EmailBackgroundJob(EmailJobKind.PasswordChanged, toEmail, fullName), cancellationToken);
 
-    private async Task EnqueueAsync(EmailJob job, CancellationToken cancellationToken)
+    public Task SendOrderPlacedAsync(
+        string toEmail, string fullName, Guid orderId, string status,
+        string? trackingNumber, string? carrier,
+        CancellationToken cancellationToken = default)
+        => EnqueueAsync(new EmailBackgroundJob(
+            EmailJobKind.OrderPlaced, toEmail, fullName, OrderId: orderId,
+            Status: status, TrackingNumber: trackingNumber, Carrier: carrier), cancellationToken);
+
+    public Task SendOrderStatusAsync(
+        string toEmail, string fullName, Guid orderId, string status,
+        string? trackingNumber, string? carrier,
+        CancellationToken cancellationToken = default)
+        => EnqueueAsync(new EmailBackgroundJob(
+            EmailJobKind.OrderStatus, toEmail, fullName, OrderId: orderId,
+            Status: status, TrackingNumber: trackingNumber, Carrier: carrier), cancellationToken);
+
+    public Task SendAdminNewOrderAsync(
+        string toEmail, string customerName, Guid orderId, Guid customerId, string status,
+        CancellationToken cancellationToken = default)
+        => EnqueueAsync(new EmailBackgroundJob(
+            EmailJobKind.AdminNewOrder, toEmail, customerName, OrderId: orderId,
+            CustomerId: customerId, Status: status), cancellationToken);
+
+    private async Task EnqueueAsync(EmailBackgroundJob job, CancellationToken cancellationToken)
     {
         await queue.EnqueueAsync(job, cancellationToken);
         logger.LogInformation("Email job queued. Type: {JobType}", job.Kind);
