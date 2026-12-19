@@ -4,6 +4,7 @@ using Infrastructure;
 using Infrastructure.Identity;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Serilog;
@@ -61,8 +62,14 @@ namespace API
     });
             });
 
-            builder.Services.AddInfrastructure(builder.Configuration);
+            builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
             builder.Services.AddService();
+
+            builder.Services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+                options.ForwardLimit = 2;
+            });
 
             //ICurrentUserService
             builder.Services.AddHttpContextAccessor();
@@ -98,9 +105,12 @@ namespace API
 
             const string CorsPolicy = "Frontend";
 
+            var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                ?? (builder.Environment.IsDevelopment() ? ["http://localhost:4200"] : []);
+
             builder.Services.AddCors(options =>
                 options.AddPolicy(CorsPolicy, policy => policy
-                    .WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
+                    .WithOrigins(allowedOrigins)
                     .AllowAnyHeader()
                     .AllowAnyMethod()));
 
@@ -109,6 +119,16 @@ namespace API
 
 
             var app = builder.Build();
+
+            if (!app.Environment.IsDevelopment() &&
+                string.Equals(app.Configuration["Email:Provider"] ?? "Console", "Console", StringComparison.OrdinalIgnoreCase))
+            {
+                app.Logger.LogWarning(
+                    "Email:Provider is missing or set to Console in {Environment}. Outbound emails will only be logged; set Email__Provider=Smtp and configure Email__Smtp__* in production.",
+                    app.Environment.EnvironmentName);
+            }
+
+            app.UseForwardedHeaders();
 
             app.UseSerilogRequestLogging(options =>
             {
