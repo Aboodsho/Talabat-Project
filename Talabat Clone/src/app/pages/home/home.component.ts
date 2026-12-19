@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, inject, signal } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
+import { ApplicationRef, Component, ComponentRef, EnvironmentInjector, OnDestroy, Renderer2, createComponent, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LucideDynamicIcon, LucideIcon, LucideMenu, LucideMapPin, LucideSearch, LucideShoppingBag, LucideUserRound, LucideArrowUpRight, LucidePlus, LucideHeart, LucideSparkles, LucideActivity, LucideCarFront, LucideSmartphone, LucideTentTree, LucideBicepsFlexed, LucideShirt, LucideGamepad2, LucideDumbbell, LucidePackage, LucideMilk, LucideCroissant, LucideCarrot, LucideWheat, LucideBeef, LucideCupSoda, LucideApple, LucideFish, LucideCakeSlice } from '@lucide/angular';
@@ -8,14 +8,14 @@ import { CartService } from '../../core/cart.service';
 import { CatalogService, CategoryDto, ProductDto } from '../../core/catalog.service';
 import { ToastService } from '../../core/toast.service';
 import { WishlistService } from '../../core/wishlist.service';
-import { PasswordRequirementsComponent } from '../auth/password-requirements.component';
+import { AuthDialogComponent } from '../auth/auth-dialog.component';
 import { ProductCardComponent } from '../../shared/product-card.component';
 
 interface CategoryCard extends CategoryDto { icon: LucideIcon; tone: string; }
 interface HeroSlide { first: string; second: string; description: string; action: string; route: string; image: string; fragment?: string; }
 
 @Component({
-  selector: 'app-home', standalone: true, imports: [CommonModule, FormsModule, RouterLink, LucideDynamicIcon, PasswordRequirementsComponent, ProductCardComponent],
+  selector: 'app-home', standalone: true, imports: [CommonModule, FormsModule, RouterLink, LucideDynamicIcon, ProductCardComponent],
   templateUrl: './home.component.html', styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnDestroy {
@@ -26,6 +26,13 @@ export class HomeComponent implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
+  private readonly appRef = inject(ApplicationRef);
+  private readonly environmentInjector = inject(EnvironmentInjector);
+  private readonly renderer = inject(Renderer2);
+  private readonly document = inject(DOCUMENT);
+  private authDialogRef: ComponentRef<AuthDialogComponent> | null = null;
+  private returnFocusTarget: HTMLElement | null = null;
+  private previousBodyOverflow = '';
   readonly icons = { Menu: LucideMenu, MapPin: LucideMapPin, Search: LucideSearch, ShoppingBag: LucideShoppingBag, UserRound: LucideUserRound, ArrowUpRight: LucideArrowUpRight, Plus: LucidePlus, Heart: LucideHeart, Package: LucidePackage };
   readonly categories = signal<CategoryCard[]>([]);
   readonly products = signal<ProductDto[]>([]);
@@ -37,15 +44,7 @@ export class HomeComponent implements OnDestroy {
   readonly hasMore = signal(false);
   readonly categoryError = signal('');
   readonly productError = signal('');
-  readonly loginOpen = signal(false);
-  readonly loginError = signal('');
-  readonly authMode = signal<'login' | 'register' | 'registered'>('login');
-  readonly registrationError = signal('');
   searchTerm = '';
-  loginEmail = '';
-  loginPassword = '';
-  registerName = '';
-  readonly passwordPattern = '(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,20}';
   readonly selectedCategoryId = signal<string | null>(null);
   readonly activeSlide = signal(0);
   readonly aboutPaused = signal(false);
@@ -70,7 +69,7 @@ export class HomeComponent implements OnDestroy {
   constructor() {
     this.route.queryParamMap.subscribe(params => {
       const account = params.get('account');
-      if (account) { this.authMode.set(account === 'register' ? 'register' : 'login'); this.loginOpen.set(true); }
+      if (account) this.openLogin(account === 'register' ? 'register' : 'login');
       const query = params.get('q');
       if (query !== null) { this.searchTerm = query; this.loadProducts(); }
     });
@@ -81,7 +80,12 @@ export class HomeComponent implements OnDestroy {
     this.animateCount(149, value => this.animatedOrderTotal.set(value));
   }
 
-  ngOnDestroy(): void { clearInterval(this.sliderTimer); clearInterval(this.aboutTimer); this.countTimers.forEach(timer => clearInterval(timer)); }
+  ngOnDestroy(): void {
+    clearInterval(this.sliderTimer);
+    clearInterval(this.aboutTimer);
+    this.countTimers.forEach(timer => clearInterval(timer));
+    this.closeAuthDialog(false);
+  }
   nextSlide(): void { this.activeSlide.update(index => (index + 1) % this.heroSlides.length); }
 
   loadCategories(): void {
@@ -152,35 +156,42 @@ export class HomeComponent implements OnDestroy {
     this.openLogin();
   }
 
-  signIn(): void {
-    this.loginError.set('');
-    this.auth.login(this.loginEmail, this.loginPassword).subscribe({
-      next: response => {
-        this.loginOpen.set(false);
-        this.loginPassword = '';
-        const roles = response.user?.roles ?? [];
-        if (roles.some(role => role.trim().toLowerCase() === 'admin')) {
-          this.router.navigate(['/admin']);
-          return;
-        }
-        this.cart.syncGuestCart();
-      },
-      error: error => this.loginError.set(error.status === 403 ? 'Confirm your email before signing in.' : 'Sign in failed. Check your email and password.')
-    });
+  openLogin(mode: 'login' | 'register' = 'login'): void {
+    if (this.authDialogRef) return;
+
+    const HTMLElementConstructor = this.document.defaultView?.HTMLElement;
+    const activeElement = this.document.activeElement;
+    this.returnFocusTarget = HTMLElementConstructor && activeElement instanceof HTMLElementConstructor
+      ? activeElement as HTMLElement
+      : null;
+    this.previousBodyOverflow = this.document.body.style.overflow;
+    this.document.body.style.overflow = 'hidden';
+
+    const dialog = createComponent(AuthDialogComponent, { environmentInjector: this.environmentInjector });
+    dialog.instance.initialMode = mode;
+    this.authDialogRef = dialog;
+    dialog.instance.closed.subscribe(() => this.closeAuthDialog());
+    this.appRef.attachView(dialog.hostView);
+    this.renderer.appendChild(this.document.body, dialog.location.nativeElement);
+    dialog.changeDetectorRef.detectChanges();
   }
 
-  register(): void {
-    this.registrationError.set('');
-    if (!this.passwordMeetsPolicy(this.loginPassword)) { this.registrationError.set('Use 8–20 characters with at least one uppercase letter, one lowercase letter, and one number.'); return; }
-    this.auth.register(this.registerName, this.loginEmail, this.loginPassword).subscribe({
-      next: () => { this.loginPassword = ''; this.authMode.set('registered'); },
-      error: error => this.registrationError.set(error.error?.error || 'We could not create your account. Check the details and try again.')
-    });
+  private closeAuthDialog(restoreFocus = true): void {
+    const dialog = this.authDialogRef;
+    if (!dialog) return;
+
+    this.authDialogRef = null;
+    const host = dialog.location.nativeElement as HTMLElement;
+    dialog.instance.markDestroyed();
+    this.appRef.detachView(dialog.hostView);
+    dialog.destroy();
+    if (host.parentNode === this.document.body) this.renderer.removeChild(this.document.body, host);
+
+    this.document.body.style.overflow = this.previousBodyOverflow;
+    const returnTarget = this.returnFocusTarget;
+    this.returnFocusTarget = null;
+    if (restoreFocus && returnTarget?.isConnected) queueMicrotask(() => returnTarget.focus());
   }
-
-  private passwordMeetsPolicy(password: string): boolean { return password.length >= 8 && password.length <= 20 && /[A-Z]/.test(password) && /[a-z]/.test(password) && /[0-9]/.test(password); }
-
-  openLogin(): void { this.authMode.set('login'); this.loginError.set(''); this.loginOpen.set(true); }
 
   productImage(product: ProductDto): string {
     return product.images?.[0] || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=560&q=80';

@@ -1,0 +1,17 @@
+:host{position:fixed;inset:0;z-index:var(--z-overlay);display:block}
+.login-backdrop{position:absolute;inset:0;min-height:100%;z-index:var(--z-overlay);background:#101820c9;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+.login-card{position:relative;z-index:var(--z-modal);width:min(420px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:32px;box-shadow:0 18px 60px #0004}
+.login-close{position:absolute;right:13px;top:9px;border:0;background:none;font-size:24px;cursor:pointer}
+.login-card .eyebrow{color:#707b84}
+.login-card h2{font-size:30px;letter-spacing:-.065em;margin:12px 0 7px}
+.login-card h2 span{color:#e67800}
+.login-card>p,.login-card>small,.registered-message p{font-size:11px;color:#717a82;line-height:1.6}
+.login-card form{display:grid;gap:12px;margin:19px 0 13px}
+.login-card label{display:grid;gap:6px;font-size:8px;letter-spacing:.11em}
+.login-card input{height:41px;border:1px solid #d6dce1;background:#fff;padding:0 10px;font:inherit;font-size:12px;letter-spacing:0}
+.login-card form .button{justify-content:space-between;border:0;cursor:pointer}
+.login-error{font-size:10px;color:#b54324;margin:0}
+.auth-switch{padding:0;border:0;background:none;color:#69747d;font-size:8px;letter-spacing:.1em;cursor:pointer}
+.registered-message .button{border:0;cursor:pointer}
+.login-card :focus-visible{outline:3px solid #e67800;outline-offset:3px}
+@media(max-width:760px){.login-backdrop{place-items:start center}.login-card{padding:27px 21px}}
