@@ -3,18 +3,9 @@
 @import '@fontsource/cairo/arabic-700.css';
 /* Shared theme contract. Component-local legacy colors are migrated incrementally. */
 :root{color-scheme:light;--surface-page:#f7f6f2;--surface-card:#fff;--surface-raised:#f3f4f6;--text-primary:#17212b;--text-secondary:#5f6b74;--text-muted:#707b84;--border-default:#dce1e5;--accent:#c66a00;--accent-surface:#fff1df;--danger:#a43b24;--success:#356b3b;--shadow-panel:0 8px 24px #18253314;--focus-ring:#9a4e00}
-html[data-theme="dark"]{color-scheme:dark;--surface-page:#111820;--surface-card:#1b252e;--surface-raised:#222e38;--text-primary:#f3f5f6;--text-secondary:#d2d9de;--text-muted:#bac4cb;--border-default:#46535d;--accent:#ffb15e;--accent-surface:#3a2b1d;--danger:#ff9b87;--success:#9bd6a1;--shadow-panel:0 8px 24px #0008;--focus-ring:#ffc27e}
 html,body,button,input,textarea,select{font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.65}
 html{background:var(--surface-page)}
 body{margin:0;background:var(--surface-page);color:var(--text-primary)}
-html[data-theme="dark"] body{background:var(--surface-page);color:var(--text-primary)}
-html[data-theme="dark"] :is(.page,.panel,.card,.account-card,.empty,.note,.reviews,.review-form,.review-signin,.detail,.line,.order-card,.stat-card,.summary,.checkout-card,.address-card,.profile-card,.wishlist-card,.product-card,.grid article,.edit-modal,.workspace-content,.workspace-top,.workspace-body,.workspace-card,.workspace-preview,.workspace-actions,.category-panel,.inventory-row,.product-search,.category-search,.order-modal-meta>span){background-color:var(--surface-card)!important;color:var(--text-primary)!important;border-color:var(--border-default)!important}
-html[data-theme="dark"] :is(.page,.panel,.card,.account-card,.empty,.note,.reviews,.review-form,.review-signin,.detail,.line,.order-card,.stat-card,.summary,.checkout-card,.address-card,.profile-card,.wishlist-card,.product-card,.grid article,.edit-modal,.workspace-content,.workspace-top,.workspace-body,.workspace-card,.workspace-preview,.workspace-actions,.category-panel,.inventory-row,.product-search,.category-search) :is(p,small,label,span,strong,h1,h2,h3,div){color:var(--text-primary)}
-html[data-theme="dark"] :is(input,textarea,select){background:var(--surface-raised);color:var(--text-primary);border-color:var(--border-default)}
-html[data-theme="dark"] :is(input,textarea)::placeholder{color:var(--text-muted);opacity:1}
-html[data-theme="dark"] :is(.main-image,.thumbs button,.grid article>a,.product-mark){background:#202b34;border:1px solid var(--border-default)}
-html[data-theme="dark"] .toast{background:#25313a;color:#fff}
-html[data-theme="dark"] .market-footer,html[data-theme="dark"] .market-header,html[data-theme="dark"] .market-notice{background:#111820}
 input[type=email],input[type=tel],input[type=url],input[inputmode=numeric],input[autocomplete=cc-number],[data-ltr],.order-id{direction:ltr;text-align:start;unicode-bidi:plaintext}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--focus-ring)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}.market-notice .notice-track{animation:none!important}}
