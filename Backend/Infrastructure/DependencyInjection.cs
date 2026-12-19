@@ -2,6 +2,7 @@
 using Infrastructure.Email;
 using Infrastructure.Background;
 using Infrastructure.Identity;
+using Infrastructure.Messaging;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -76,6 +77,30 @@ namespace Infrastructure
                 throw new InvalidOperationException($"Unknown Email:Provider '{emailProvider}'. Use 'Console' or 'Smtp'.");
             }
             services.AddScoped<IEmailService, QueuedEmailService>();
+
+            var messagingProvider = configuration["Messaging:Provider"] ?? "Console";
+            if (messagingProvider.Equals("Twilio", StringComparison.OrdinalIgnoreCase))
+            {
+                services.AddOptions<TwilioSettings>()
+                    .Bind(configuration.GetSection(TwilioSettings.SectionName))
+                    .ValidateDataAnnotations()
+                    .ValidateOnStart();
+
+                services.AddHttpClient<IMessageSender, TwilioMessageSender>(client =>
+                {
+                    client.BaseAddress = new Uri("https://api.twilio.com/");
+                    client.Timeout = TimeSpan.FromSeconds(15);
+                });
+            }
+            else if (messagingProvider.Equals("Console", StringComparison.OrdinalIgnoreCase))
+            {
+                services.AddScoped<IMessageSender, ConsoleMessageSender>();
+            }
+            else
+            {
+                throw new InvalidOperationException($"Unknown Messaging:Provider '{messagingProvider}'. Use 'Console' or 'Twilio'.");
+            }
+
             services.Configure<DataProtectionTokenProviderOptions>(o => o.TokenLifespan = TimeSpan.FromHours(24));
 
             return services;
