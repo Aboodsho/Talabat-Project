@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using MediatR;
 using Service.Features.Orders.Events;
 using Service.Interfaces;
@@ -20,7 +21,10 @@ namespace Infrastructure
 {
     public  static class DependencyInjection
     {
-        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection AddInfrastructure(
+            this IServiceCollection services,
+            IConfiguration configuration,
+            IHostEnvironment environment)
         {
             services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"),
@@ -55,7 +59,13 @@ namespace Infrastructure
             services.AddScoped<IProfileService, ProfileService>();
 
 
-            services.Configure<FrontendSettings>(configuration.GetSection(FrontendSettings.SectionName));
+            services.AddOptions<FrontendSettings>()
+                .Bind(configuration.GetSection(FrontendSettings.SectionName))
+                .Configure(options =>
+                {
+                    if (environment.IsDevelopment() && string.IsNullOrWhiteSpace(options.BaseUrl))
+                        options.BaseUrl = "http://localhost:4200";
+                });
 
             services.AddSingleton<BackgroundJobQueue>();
             services.AddHostedService<BackgroundJobWorker>();
