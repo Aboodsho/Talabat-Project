@@ -172,29 +172,34 @@ app-home,
   box-shadow: none !important;
   background: var(--skeleton) !important;
 }
-.market-hero:after { background: transparent !important; }
+.market-hero:after { background: rgb(0 0 0 / 24%) !important; }
 .hero-background { object-fit: cover !important; object-position: center !important; }
 .hero-copy {
   position: absolute !important;
-  inset-inline-start: 6.7% !important;
-  inset-block-end: 28px !important;
+  inset: 0 !important;
   box-sizing: border-box;
-  width: min(430px, 42%) !important;
+  width: 100% !important;
   min-height: 0 !important;
-  padding: 18px 20px !important;
-  background: rgb(255 255 255 / 94%) !important;
-  color: #000 !important;
+  padding: 24px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: transparent !important;
+  color: #fff !important;
 }
-.hero-kicker { color: #000 !important; font-size: 12px !important; letter-spacing: .25px !important; }
+.hero-kicker { color: #fff !important; font-size: 12px !important; letter-spacing: 2px !important; }
 .hero-kicker span { background: var(--accent) !important; }
-.hero-copy h1 { margin: 10px 0 !important; color: #000 !important; font: 700 24px/1.15 "IBM Plex Sans Arabic", Inter, sans-serif !important; letter-spacing: -1px !important; }
-.hero-copy h1 em { color: #000 !important; }
-.hero-copy > p { color: #333 !important; font-size: 14px !important; line-height: 1.4 !important; }
+.hero-copy h1 { margin: 14px 0 !important; color: #fff !important; font: 600 clamp(36px, 6vw, 68px)/1.08 "IBM Plex Sans Arabic", Inter, sans-serif !important; letter-spacing: -.04em !important; text-transform: uppercase; }
+.hero-copy h1 em { color: #fff !important; }
+.hero-copy > p { max-width: 600px !important; color: #fff !important; font-size: 15px !important; line-height: 1.5 !important; }
 .hero-link,
-.story-button { background: #000 !important; color: #fff !important; font-size: 14px !important; letter-spacing: 0 !important; }
+.story-button { min-height: 32px !important; margin-top: 14px !important; padding: 0 0 4px !important; border: 0 !important; border-bottom: 1px solid currentColor !important; background: transparent !important; color: #fff !important; font-size: 13px !important; letter-spacing: 1px !important; }
 .hero-link:hover,
-.story-button:hover { background: #333 !important; }
-.hero-foot { margin-top: 12px !important; padding-top: 0 !important; color: #757575 !important; font-size: 12px !important; }
+.story-button:hover { background: transparent !important; opacity: .8; }
+.hero-foot { margin-top: 14px !important; padding-top: 0 !important; color: #fff !important; font-size: 11px !important; letter-spacing: 1px !important; }
+.market-stats,
+.home-story,
+.home-serve { display: none !important; }
 .market-stats {
   max-width: var(--container) !important;
   width: calc(100% - 48px) !important;
@@ -529,8 +534,8 @@ body :is(input, textarea, select)::placeholder { color: #757575 !important; opac
   }
   .market-nav.mobile-open a { min-height: 40px !important; justify-content: flex-start !important; }
   .market-hero { aspect-ratio: 390 / 420; }
-  .hero-copy { inset-inline-start: 12px !important; inset-block-end: 12px !important; width: min(430px, calc(100% - 24px)) !important; padding: 14px !important; }
-  .hero-copy h1 { font-size: 24px !important; }
+  .hero-copy { inset: 0 !important; width: 100% !important; padding: 16px !important; }
+  .hero-copy h1 { font-size: clamp(26px, 8vw, 38px) !important; }
   .hero-copy > p { font-size: 12px !important; }
   .hero-foot { display: none !important; }
   .market-stats { width: calc(100% - 32px) !important; gap: 8px !important; padding: 20px 0 !important; }
@@ -541,9 +546,6 @@ body :is(input, textarea, select)::placeholder { color: #757575 !important; opac
   .category-card:nth-child(2), .category-card:nth-child(3) { grid-column: span 1; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 8px !important; row-gap: 24px !important; }
   .home-story { width: calc(100% - 32px); margin-top: 28px !important; padding: 24px 16px !important; grid-template-columns: 1fr !important; }
-  .story-backgrounds { width: 100% !important; opacity: .18; }
-  .home-story:before { background: #ffffffd9 !important; }
-  .story-aside { border: 0 !important; border-top: 1px solid #ddd !important; padding: 16px 0 0 !important; }
   .serve-grid { grid-template-columns: 1fr !important; }
   .market-footer { min-height: 0 !important; padding: 36px 16px 20px !important; }
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
