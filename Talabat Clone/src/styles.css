@@ -1,6 +1,13 @@
 @import './app/pages/checkout/checkout-api-overrides.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/inter/800.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
 @import '@fontsource/cairo/arabic-400.css';
 @import '@fontsource/cairo/arabic-700.css';
+@import './design-refresh.css';
 /* Shared theme contract. Component-local legacy colors are migrated incrementally. */
 :root{color-scheme:light;--surface-page:#f7f6f2;--surface-card:#fff;--surface-raised:#f3f4f6;--text-primary:#17212b;--text-secondary:#5f6b74;--text-muted:#707b84;--border-default:#dce1e5;--accent:#c66a00;--accent-surface:#fff1df;--danger:#a43b24;--success:#356b3b;--shadow-panel:0 8px 24px #18253314;--focus-ring:#9a4e00}
 html,body,button,input,textarea,select{font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.65}
