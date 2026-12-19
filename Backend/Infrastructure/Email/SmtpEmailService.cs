@@ -60,7 +60,9 @@ public sealed class SmtpEmailService(
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Failed to send email '{Subject}' to {Recipient}", content.Subject, Mask(toEmail));
+            logger.LogError("Failed to send email '{Subject}' to {Recipient}. Error type: {ErrorType}",
+                content.Subject, Mask(toEmail), ex.GetType().Name);
+            throw;
         }
     }
 
