@@ -19,8 +19,6 @@ export const ar = {
   themeLight: 'فاتح',
   themeDark: 'داكن',
   themeSystem: 'حسب الجهاز',
-  languageEnglish: 'English',
-  languageArabic: 'العربية',
   signInToContinue: 'سجّل دخولك للمتابعة',
   searchTermRequired: 'اكتب كلمة للبحث',
   maxOrderQuantity: 'الحد الأقصى 10 قطع للطلب',
