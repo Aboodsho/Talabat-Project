@@ -1,5 +1,6 @@
 ﻿using Infrastructure.Data;
 using Infrastructure.Email;
+using Infrastructure.Background;
 using Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -52,6 +53,9 @@ namespace Infrastructure
 
             services.Configure<FrontendSettings>(configuration.GetSection(FrontendSettings.SectionName));
 
+            services.AddSingleton<EmailJobQueue>();
+            services.AddHostedService<EmailQueueWorker>();
+
             var emailProvider = configuration["Email:Provider"] ?? "Console";
 
             if (emailProvider.Equals("Smtp", StringComparison.OrdinalIgnoreCase))
@@ -61,16 +65,17 @@ namespace Infrastructure
                     .ValidateDataAnnotations()
                     .ValidateOnStart();                       // fail at startup if a required value is missing
 
-                services.AddScoped<IEmailService, SmtpEmailService>();
+                services.AddKeyedScoped<IEmailService, SmtpEmailService>(EmailSenderKey.Value);
             }
             else if (emailProvider.Equals("Console", StringComparison.OrdinalIgnoreCase))
             {
-                services.AddScoped<IEmailService, ConsoleEmailService>();
+                services.AddKeyedScoped<IEmailService, ConsoleEmailService>(EmailSenderKey.Value);
             }
             else
             {
                 throw new InvalidOperationException($"Unknown Email:Provider '{emailProvider}'. Use 'Console' or 'Smtp'.");
             }
+            services.AddScoped<IEmailService, QueuedEmailService>();
             services.Configure<DataProtectionTokenProviderOptions>(o => o.TokenLifespan = TimeSpan.FromHours(24));
 
             return services;
