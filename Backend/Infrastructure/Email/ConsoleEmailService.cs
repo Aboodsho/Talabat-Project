@@ -30,6 +30,32 @@ namespace Infrastructure.Email
             return Task.CompletedTask;
         }
 
+        public Task SendOrderPlacedAsync(
+            string toEmail, string fullName, Guid orderId, string status,
+            string? trackingNumber, string? carrier,
+            CancellationToken cancellationToken = default)
+        {
+            logger.LogInformation("[FAKE EMAIL] Order placed notification sent to {Recipient}", Mask(toEmail));
+            return Task.CompletedTask;
+        }
+
+        public Task SendOrderStatusAsync(
+            string toEmail, string fullName, Guid orderId, string status,
+            string? trackingNumber, string? carrier,
+            CancellationToken cancellationToken = default)
+        {
+            logger.LogInformation("[FAKE EMAIL] Order status notification sent to {Recipient}", Mask(toEmail));
+            return Task.CompletedTask;
+        }
+
+        public Task SendAdminNewOrderAsync(
+            string toEmail, string customerName, Guid orderId, Guid customerId, string status,
+            CancellationToken cancellationToken = default)
+        {
+            logger.LogInformation("[FAKE EMAIL] Admin new-order notification sent to {Recipient}", Mask(toEmail));
+            return Task.CompletedTask;
+        }
+
         private static string Mask(string email)
         {
             var at = email.IndexOf('@');

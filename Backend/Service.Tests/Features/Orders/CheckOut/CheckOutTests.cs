@@ -1,7 +1,9 @@
 using Core.Interfaces;
 using Domain.Entities;
 using NSubstitute;
+using MediatR;
 using Service.Features.Orders.Commands.CheckOut;
+using Service.Features.Orders.Events;
 using Service.Interfaces;
 
 namespace Service.Tests.Features.Orders.CheckOut;
@@ -13,7 +15,7 @@ public sealed class CheckOutTests
     {
         var userId = Guid.NewGuid();
         var address = new UserAddress(userId, "Home", "12 Main St", "Cairo", "Cairo", "12345", "Egypt");
-        var (handler, uow, cart, product) = CreateHandler(userId, address);
+        var (handler, uow, cart, product, publisher) = CreateHandler(userId, address);
         Order? savedOrder = null;
         uow.Orders.AddAsync(Arg.Do<Order>(order => savedOrder = order), Arg.Any<CancellationToken>())
             .Returns(Task.CompletedTask);
@@ -29,26 +31,30 @@ public sealed class CheckOutTests
         Assert.Equal(address.Country, savedOrder.ShippingAddress.Country);
         await uow.Addresses.Received(1).GetByIdForUserAsync(address.Id, userId, Arg.Any<CancellationToken>());
         await uow.SaveChangesAsync(Arg.Any<CancellationToken>());
+        await publisher.Received(1).Publish(
+            Arg.Is<OrderPlacedEvent>(notification => notification.CustomerId == userId),
+            Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task Handle_WithAddressNotOwnedByUser_ReturnsNotFound()
     {
         var userId = Guid.NewGuid();
-        var (handler, uow, _, _) = CreateHandler(userId, null);
+        var (handler, uow, _, _, publisher) = CreateHandler(userId, null);
 
         var result = await handler.Handle(new checkOutCommand(null, null, null, null, null, Guid.NewGuid()), CancellationToken.None);
 
         Assert.False(result.IsSuccess);
         Assert.Equal("Address not found.", result.Error);
         await uow.DidNotReceive().SaveChangesAsync(Arg.Any<CancellationToken>());
+        await publisher.DidNotReceive().Publish(Arg.Any<OrderPlacedEvent>(), Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task Handle_WithManualAddress_KeepsExistingBehavior()
     {
         var userId = Guid.NewGuid();
-        var (handler, uow, _, _) = CreateHandler(userId, null);
+        var (handler, uow, _, _, publisher) = CreateHandler(userId, null);
         Order? savedOrder = null;
         uow.Orders.AddAsync(Arg.Do<Order>(order => savedOrder = order), Arg.Any<CancellationToken>())
             .Returns(Task.CompletedTask);
@@ -60,6 +66,9 @@ public sealed class CheckOutTests
         Assert.Equal("Cairo", savedOrder.ShippingAddress.City);
         Assert.Equal("Egypt", savedOrder.ShippingAddress.Country);
         await uow.Addresses.DidNotReceive().GetByIdForUserAsync(Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<CancellationToken>());
+        await publisher.Received(1).Publish(
+            Arg.Is<OrderPlacedEvent>(notification => notification.CustomerId == userId),
+            Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -73,7 +82,7 @@ public sealed class CheckOutTests
         Assert.False(validator.Validate(new checkOutCommand("Street", "City", null, null, "Country", Guid.NewGuid())).IsValid);
     }
 
-    private static (checkOutCommandHandler Handler, IUnitOfWork Uow, Cart Cart, Product Product) CreateHandler(
+    private static (checkOutCommandHandler Handler, IUnitOfWork Uow, Cart Cart, Product Product, IPublisher Publisher) CreateHandler(
         Guid userId, UserAddress? address)
     {
         var uow = Substitute.For<IUnitOfWork>();
@@ -82,6 +91,8 @@ public sealed class CheckOutTests
         var productRepository = Substitute.For<IProdcutRepository>();
         var orderRepository = Substitute.For<IOrderRepository>();
         var addressRepository = Substitute.For<IUserAddressRepository>();
+        var publisher = Substitute.For<IPublisher>();
+        publisher.Publish(Arg.Any<OrderPlacedEvent>(), Arg.Any<CancellationToken>()).Returns(Task.CompletedTask);
         var cart = new Cart(userId);
         var product = new Product("Test", null, 10m, 5, null);
         cart.AddCartItem(product.Id, 1, product.StockQuantity);
@@ -99,6 +110,6 @@ public sealed class CheckOutTests
         uow.Addresses.Returns(addressRepository);
         uow.SaveChangesAsync(Arg.Any<CancellationToken>()).Returns(1);
 
-        return (new checkOutCommandHandler(uow, currentUser), uow, cart, product);
+        return (new checkOutCommandHandler(uow, currentUser, publisher), uow, cart, product, publisher);
     }
 }

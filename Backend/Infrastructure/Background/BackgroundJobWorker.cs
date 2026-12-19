@@ -1,4 +1,5 @@
 using Infrastructure.Email;
+using Infrastructure.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -6,10 +7,10 @@ using Service.Interfaces;
 
 namespace Infrastructure.Background;
 
-internal sealed class EmailQueueWorker(
-    EmailJobQueue queue,
+internal sealed class BackgroundJobWorker(
+    BackgroundJobQueue queue,
     IServiceScopeFactory scopeFactory,
-    ILogger<EmailQueueWorker> logger) : BackgroundService
+    ILogger<BackgroundJobWorker> logger) : BackgroundService
 {
     private const int MaxAttempts = 3;
     private const int MaxParallelJobs = 4;
@@ -57,7 +58,7 @@ internal sealed class EmailQueueWorker(
         await base.StopAsync(cancellationToken);
     }
 
-    private async ValueTask ProcessJobAsync(EmailJob job, CancellationToken cancellationToken)
+    private async ValueTask ProcessJobAsync(BackgroundJob job, CancellationToken cancellationToken)
     {
         using var scope = scopeFactory.CreateScope();
 
@@ -65,9 +66,8 @@ internal sealed class EmailQueueWorker(
         {
             try
             {
-                var sender = scope.ServiceProvider.GetRequiredKeyedService<IEmailService>(EmailSenderKey.Value);
-                await SendAsync(sender, job, cancellationToken);
-                logger.LogInformation("Email job completed. Type: {JobType}", job.Kind);
+                await ExecuteJobAsync(scope.ServiceProvider, job, cancellationToken);
+                logger.LogInformation("Background job completed. Type: {JobType}", job.GetType().Name);
                 return;
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -76,18 +76,19 @@ internal sealed class EmailQueueWorker(
             }
             catch (Exception exception)
             {
+                var jobType = job.GetType().Name;
                 if (attempt == MaxAttempts)
                 {
                     logger.LogError(
-                        "Email job exhausted {MaxAttempts} attempts and was dropped. Type: {JobType}, ErrorType: {ErrorType}",
-                        MaxAttempts, job.Kind, exception.GetType().Name);
+                        "Background job exhausted {MaxAttempts} attempts and was dropped. Type: {JobType}, ErrorType: {ErrorType}",
+                        MaxAttempts, jobType, exception.GetType().Name);
                     return;
                 }
 
                 var delay = RetryDelays[attempt - 1];
                 logger.LogWarning(
-                    "Email job failed on attempt {Attempt} of {MaxAttempts}; retrying after {DelaySeconds} seconds. Type: {JobType}, ErrorType: {ErrorType}",
-                    attempt, MaxAttempts, delay.TotalSeconds, job.Kind, exception.GetType().Name);
+                    "Background job failed on attempt {Attempt} of {MaxAttempts}; retrying after {DelaySeconds} seconds. Type: {JobType}, ErrorType: {ErrorType}",
+                    attempt, MaxAttempts, delay.TotalSeconds, jobType, exception.GetType().Name);
 
                 try
                 {
@@ -101,8 +102,19 @@ internal sealed class EmailQueueWorker(
         }
     }
 
-    private static Task SendAsync(IEmailService sender, EmailJob job, CancellationToken cancellationToken)
-        => job.Kind switch
+    private static Task ExecuteJobAsync(IServiceProvider services, BackgroundJob job, CancellationToken cancellationToken)
+        => job switch
+        {
+            EmailBackgroundJob email => SendEmailAsync(services, email, cancellationToken),
+            MessageBackgroundJob message => services.GetRequiredKeyedService<IMessageSender>(MessageSenderKey.Value)
+                .SendAsync(message.ToPhone, message.Channel, message.Body, cancellationToken),
+            _ => throw new InvalidOperationException($"Unknown background job type '{job.GetType().Name}'.")
+        };
+
+    private static Task SendEmailAsync(IServiceProvider services, EmailBackgroundJob job, CancellationToken cancellationToken)
+    {
+        var sender = services.GetRequiredKeyedService<IEmailService>(EmailSenderKey.Value);
+        return job.Kind switch
         {
             EmailJobKind.Confirmation => sender.SendEmailConfirmationAsync(
                 job.ToEmail, job.FullName, job.UserId!.Value, job.Token!, cancellationToken),
@@ -110,6 +122,13 @@ internal sealed class EmailQueueWorker(
                 job.ToEmail, job.FullName, job.UserId!.Value, job.Token!, cancellationToken),
             EmailJobKind.PasswordChanged => sender.SendPasswordChangedAsync(
                 job.ToEmail, job.FullName, cancellationToken),
+            EmailJobKind.OrderPlaced => sender.SendOrderPlacedAsync(
+                job.ToEmail, job.FullName, job.OrderId!.Value, job.Status!, job.TrackingNumber, job.Carrier, cancellationToken),
+            EmailJobKind.OrderStatus => sender.SendOrderStatusAsync(
+                job.ToEmail, job.FullName, job.OrderId!.Value, job.Status!, job.TrackingNumber, job.Carrier, cancellationToken),
+            EmailJobKind.AdminNewOrder => sender.SendAdminNewOrderAsync(
+                job.ToEmail, job.FullName, job.OrderId!.Value, job.CustomerId!.Value, job.Status!, cancellationToken),
             _ => throw new InvalidOperationException($"Unknown email job type '{job.Kind}'.")
         };
+    }
 }

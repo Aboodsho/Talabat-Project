@@ -1,10 +1,11 @@
 ﻿using Core.Results;
 using MediatR;
+using Service.Features.Orders.Events;
 using Service.Interfaces;
 
 namespace Service.Features.Orders.Commands.Admin.UpdateOrderStatus
 {
-    public sealed class UpdateOrderStatusCommandHandler(IUnitOfWork uow) : IRequestHandler<UpdateOrderStatusCommand, Result>
+    public sealed class UpdateOrderStatusCommandHandler(IUnitOfWork uow, IPublisher publisher) : IRequestHandler<UpdateOrderStatusCommand, Result>
     {
         public async Task<Result> Handle(UpdateOrderStatusCommand request, CancellationToken ct)
         {
@@ -20,6 +21,8 @@ namespace Service.Features.Orders.Commands.Admin.UpdateOrderStatus
             }
 
             await uow.SaveChangesAsync(ct);
+            await publisher.Publish(new OrderStatusChangedEvent(
+                order.Id, order.CustomerId, order.Status.ToString(), order.TrackingNumber, order.Carrier), ct);
             return Result.Success();
         }
     }

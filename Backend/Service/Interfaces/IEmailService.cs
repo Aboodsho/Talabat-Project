@@ -19,5 +19,19 @@ namespace Service.Interfaces
         Task SendPasswordChangedAsync(
             string toEmail, string fullName,
             CancellationToken cancellationToken = default);
+
+        Task SendOrderPlacedAsync(
+            string toEmail, string fullName, Guid orderId, string status,
+            string? trackingNumber, string? carrier,
+            CancellationToken cancellationToken = default);
+
+        Task SendOrderStatusAsync(
+            string toEmail, string fullName, Guid orderId, string status,
+            string? trackingNumber, string? carrier,
+            CancellationToken cancellationToken = default);
+
+        Task SendAdminNewOrderAsync(
+            string toEmail, string customerName, Guid orderId, Guid customerId, string status,
+            CancellationToken cancellationToken = default);
     }
 }

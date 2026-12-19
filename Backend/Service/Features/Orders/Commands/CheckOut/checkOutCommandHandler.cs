@@ -2,6 +2,7 @@
 using Domain.Entities;
 using MediatR;
 using Service.Interfaces;
+using Service.Features.Orders.Events;
 
 namespace Service.Features.Orders.Commands.CheckOut
 {
@@ -9,11 +10,13 @@ namespace Service.Features.Orders.Commands.CheckOut
     {
         private readonly IUnitOfWork _uow;
         private readonly ICurrentUserService _currentUser;
+        private readonly IPublisher _publisher;
 
-        public checkOutCommandHandler(IUnitOfWork uow, ICurrentUserService currentUser)
+        public checkOutCommandHandler(IUnitOfWork uow, ICurrentUserService currentUser, IPublisher publisher)
         {
             _uow = uow;
             _currentUser = currentUser;
+            _publisher = publisher;
         }
 
         public async Task<Result<Guid>> Handle(checkOutCommand request, CancellationToken cancellationToken)
@@ -67,6 +70,9 @@ namespace Service.Features.Orders.Commands.CheckOut
             cart.Clear();
 
             await _uow.SaveChangesAsync(cancellationToken);
+
+            await _publisher.Publish(new OrderPlacedEvent(
+                order.Id, userId, order.Status.ToString(), order.TrackingNumber, order.Carrier), cancellationToken);
 
             return Result<Guid>.Success(order.Id);
 

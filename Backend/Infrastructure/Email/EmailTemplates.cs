@@ -36,6 +36,52 @@ namespace Infrastructure.Email
             footer: "If this was not you, reset your password immediately using 'Forgot password'.",
             fullName, link: null);
 
+        public static EmailContent OrderPlaced(
+            string fullName, Guid orderId, string status, string? trackingNumber, string? carrier)
+            => OrderUpdate("Your order was placed", "Order received",
+                "We have received your order.", fullName, orderId, status, trackingNumber, carrier);
+
+        public static EmailContent OrderStatus(
+            string fullName, Guid orderId, string status, string? trackingNumber, string? carrier)
+            => OrderUpdate("Your order status changed", "Order update",
+                "There is an update to your order.", fullName, orderId, status, trackingNumber, carrier);
+
+        public static EmailContent AdminNewOrder(string customerName, Guid orderId, Guid customerId, string status)
+        {
+            var html = $"""
+                <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#222">
+                  <h2>New order</h2>
+                  <p>Order: {WebHtml(orderId.ToString())}</p>
+                  <p>Customer: {WebHtml(customerName)}</p>
+                  <p>Customer ID: {WebHtml(customerId.ToString())}</p>
+                  <p>Status: {WebHtml(status)}</p>
+                </div>
+                """;
+            var text = $"New order {orderId}. Customer: {customerName} ({customerId}). Status: {status}.";
+            return new EmailContent("New order placed", html, text);
+        }
+
+        private static EmailContent OrderUpdate(
+            string subject, string heading, string intro, string fullName,
+            Guid orderId, string status, string? trackingNumber, string? carrier)
+        {
+            var tracking = string.IsNullOrWhiteSpace(trackingNumber) ? "Not provided" : trackingNumber;
+            var carrierName = string.IsNullOrWhiteSpace(carrier) ? "Not provided" : carrier;
+            var html = $"""
+                <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#222">
+                  <h2>{heading}</h2>
+                  <p>Hi {WebHtml(fullName)},</p>
+                  <p>{intro}</p>
+                  <p>Order: {WebHtml(orderId.ToString())}</p>
+                  <p>Status: {WebHtml(status)}</p>
+                  <p>Carrier: {WebHtml(carrierName)}</p>
+                  <p>Tracking: {WebHtml(tracking)}</p>
+                </div>
+                """;
+            var text = $"Hi {fullName},\n\n{intro}\nOrder: {orderId}\nStatus: {status}\nCarrier: {carrierName}\nTracking: {tracking}";
+            return new EmailContent(subject, html, text);
+        }
+
         private static EmailContent Build(
             string subject, string heading, string intro, string? buttonText, string footer,
             string fullName, string? link)

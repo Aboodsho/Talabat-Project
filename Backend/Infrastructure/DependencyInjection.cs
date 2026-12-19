@@ -3,10 +3,13 @@ using Infrastructure.Email;
 using Infrastructure.Background;
 using Infrastructure.Identity;
 using Infrastructure.Messaging;
+using Infrastructure.Notifications;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MediatR;
+using Service.Features.Orders.Events;
 using Service.Interfaces;
 
 
@@ -54,8 +57,8 @@ namespace Infrastructure
 
             services.Configure<FrontendSettings>(configuration.GetSection(FrontendSettings.SectionName));
 
-            services.AddSingleton<EmailJobQueue>();
-            services.AddHostedService<EmailQueueWorker>();
+            services.AddSingleton<BackgroundJobQueue>();
+            services.AddHostedService<BackgroundJobWorker>();
 
             var emailProvider = configuration["Email:Provider"] ?? "Console";
 
@@ -86,20 +89,29 @@ namespace Infrastructure
                     .ValidateDataAnnotations()
                     .ValidateOnStart();
 
-                services.AddHttpClient<IMessageSender, TwilioMessageSender>(client =>
+                services.AddHttpClient<TwilioMessageSender>(client =>
                 {
                     client.BaseAddress = new Uri("https://api.twilio.com/");
                     client.Timeout = TimeSpan.FromSeconds(15);
                 });
+                services.AddKeyedTransient<IMessageSender>(MessageSenderKey.Value,
+                    (provider, _) => provider.GetRequiredService<TwilioMessageSender>());
             }
             else if (messagingProvider.Equals("Console", StringComparison.OrdinalIgnoreCase))
             {
-                services.AddScoped<IMessageSender, ConsoleMessageSender>();
+                services.AddKeyedScoped<IMessageSender, ConsoleMessageSender>(MessageSenderKey.Value);
             }
             else
             {
                 throw new InvalidOperationException($"Unknown Messaging:Provider '{messagingProvider}'. Use 'Console' or 'Twilio'.");
             }
+            services.AddScoped<IMessageSender, QueuedMessageSender>();
+
+            services.AddTransient<INotificationHandler<OrderPlacedEvent>, CustomerEmailHandler>();
+            services.AddTransient<INotificationHandler<OrderPlacedEvent>, CustomerMessageHandler>();
+            services.AddTransient<INotificationHandler<OrderPlacedEvent>, AdminNotificationHandler>();
+            services.AddTransient<INotificationHandler<OrderStatusChangedEvent>, CustomerEmailHandler>();
+            services.AddTransient<INotificationHandler<OrderStatusChangedEvent>, CustomerMessageHandler>();
 
             services.Configure<DataProtectionTokenProviderOptions>(o => o.TokenLifespan = TimeSpan.FromHours(24));
 

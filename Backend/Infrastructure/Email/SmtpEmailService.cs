@@ -34,6 +34,26 @@ public sealed class SmtpEmailService(
         CancellationToken cancellationToken = default)
         => SendAsync(toEmail, fullName, EmailTemplates.PasswordChanged(fullName), cancellationToken);
 
+    public Task SendOrderPlacedAsync(
+        string toEmail, string fullName, Guid orderId, string status,
+        string? trackingNumber, string? carrier,
+        CancellationToken cancellationToken = default)
+        => SendAsync(toEmail, fullName,
+            EmailTemplates.OrderPlaced(fullName, orderId, status, trackingNumber, carrier), cancellationToken);
+
+    public Task SendOrderStatusAsync(
+        string toEmail, string fullName, Guid orderId, string status,
+        string? trackingNumber, string? carrier,
+        CancellationToken cancellationToken = default)
+        => SendAsync(toEmail, fullName,
+            EmailTemplates.OrderStatus(fullName, orderId, status, trackingNumber, carrier), cancellationToken);
+
+    public Task SendAdminNewOrderAsync(
+        string toEmail, string customerName, Guid orderId, Guid customerId, string status,
+        CancellationToken cancellationToken = default)
+        => SendAsync(toEmail, "Admin",
+            EmailTemplates.AdminNewOrder(customerName, orderId, customerId, status), cancellationToken);
+
     // Never throws: a failure must not change the HTTP response (otherwise forgot-password
     // would answer differently for existing accounts and reveal who is registered).
     private async Task SendAsync(string toEmail, string toName, EmailContent content, CancellationToken ct)
