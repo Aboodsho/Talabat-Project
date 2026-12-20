@@ -568,3 +568,18 @@ body :is(input, textarea, select)::placeholder { color: #757575 !important; opac
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
+/* Keep English hero punctuation readable in an Arabic shell, and match the reference's minimal controls. */
+.market-hero .hero-copy .hero-link {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.market-hero .hero-copy .hero-link svg { display: none !important; }
+.market-header .market-search button {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #777 !important;
+  box-shadow: none !important;
+}
+

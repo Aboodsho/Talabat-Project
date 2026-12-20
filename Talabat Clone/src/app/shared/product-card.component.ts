@@ -18,9 +18,9 @@ import { WishlistService } from '../core/wishlist.service';
       </a>
       <button class="wishlist-card-button" [class.saved]="wishlist.has(product.id)" (click)="toggleWishlist()" [attr.aria-label]="(wishlist.has(product.id) ? 'Remove ' : 'Add ') + product.name + ' ' + (wishlist.has(product.id) ? 'from' : 'to') + ' wishlist'" [attr.aria-pressed]="wishlist.has(product.id)"><svg [lucideIcon]="icons.Heart" [size]="19"></svg></button>
       <div class="product-info">
-        <div class="product-category">{{product.categoryName || 'MARKET PICK'}}</div>
-        <h3><a [routerLink]="['/product', product.id]">{{product.name}}</a></h3>
-        <p>{{product.description || 'A practical pick for everyday life.'}}</p>
+        <div class="product-category" dir="auto">{{product.categoryName || 'MARKET PICK'}}</div>
+        <h3 dir="auto"><a [routerLink]="['/product', product.id]">{{product.name}}</a></h3>
+        <p dir="auto">{{product.description || 'A practical pick for everyday life.'}}</p>
         <div class="product-purchase"><strong>EGP {{product.price | number:'1.2-2'}}</strong>
           <div class="quantity-control" aria-label="Choose quantity">
             <button type="button" (click)="decrease()" [disabled]="quantity() <= 1" [attr.aria-label]="'Decrease ' + product.name + ' quantity'"><svg [lucideIcon]="icons.Minus" [size]="15"></svg></button>
@@ -53,3 +53,4 @@ export class ProductCardComponent {
   }
   toggleWishlist(): void { this.wishlist.toggle(this.product); this.toast.show(this.wishlist.has(this.product.id) ? 'Added to wishlist' : 'Removed from wishlist'); }
 }
+
