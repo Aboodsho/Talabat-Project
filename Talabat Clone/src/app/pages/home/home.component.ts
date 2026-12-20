@@ -50,14 +50,14 @@ export class HomeComponent implements OnDestroy {
   readonly aboutPaused = signal(false);
   readonly activeAboutSlide = signal(0);
   readonly aboutSlides = [
-    { number: '01', heading: 'A simpler way to discover what is available in your market.', detail: 'THOUGHTFULLY CHOSEN · EASY TO BROWSE', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85' },
-    { number: '02', heading: 'Everyday essentials and new finds, together in one place.', detail: 'EXPLORE THE MARKET · FIND YOUR NEXT PICK', image: 'https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=1000&q=85' },
-    { number: '03', heading: 'Keep your favourite products close as you build your basket.', detail: 'SAVE YOUR PICKS · SHOP WITH EASE', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85' }
+    { number: '01', heading: 'A simpler way to find a look that feels like you.', detail: 'NEW STYLES · EASY TO BROWSE', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85' },
+    { number: '02', heading: 'Everyday pieces and standout looks, together in one place.', detail: 'EXPLORE THE COLLECTION · FIND YOUR NEXT PICK', image: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1000&q=85' },
+    { number: '03', heading: 'Save your favourites and build an outfit at your pace.', detail: 'KEEP YOUR PICKS CLOSE · SHOP WITH EASE', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85' }
   ];
   readonly heroSlides: HeroSlide[] = [
-    { first: 'Find your next', second: 'favourite thing.', description: 'Explore a thoughtfully chosen mix of everyday goods, from useful essentials to new discoveries.', action: 'EXPLORE THE MARKET', route: '/explore', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2200&q=85' },
-    { first: 'Good finds,', second: 'just a click away.', description: 'Browse the catalog, compare your picks, and build a basket that feels like yours.', action: 'BROWSE PRODUCTS', route: '/explore', image: 'https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=2200&q=85' },
-    { first: 'Everyday goods,', second: 'well chosen.', description: 'Discover what is available in the market and keep your favourite finds close.', action: 'OUR STORY', route: '/', fragment: 'about-us', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2200&q=85' }
+    { first: 'Find your next', second: 'favourite look.', description: 'Explore fresh outfits, everyday essentials, and standout pieces chosen for your wardrobe.', action: 'SHOP NEW ARRIVALS', route: '/explore', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=85' },
+    { first: 'Made for your', second: 'kind of moment.', description: 'Discover dresses, denim, matching sets, and easy layers for wherever the day takes you.', action: 'EXPLORE THE COLLECTION', route: '/categories', image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=85' },
+    { first: 'Everyday style,', second: 'your way.', description: 'Save your favourite pieces and build a wardrobe that feels like your own.', action: 'SHOP THE EDIT', route: '/explore', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=85' }
   ];
   private pageNumber = 1;
   private readonly sliderTimer = setInterval(() => this.nextSlide(), 5500);
@@ -90,7 +90,7 @@ export class HomeComponent implements OnDestroy {
 
   loadCategories(): void {
     this.categoryError.set('');
-    this.catalog.getCategories(3).subscribe({
+    this.catalog.getCategories(20).subscribe({
       next: result => this.categories.set(result.items.map(category => ({ ...category, icon: this.categoryIcon(category.name), tone: this.categoryTone(category.name) }))),
       error: () => this.categoryError.set('Category request failed.')
     });
@@ -199,6 +199,11 @@ export class HomeComponent implements OnDestroy {
 
   private categoryIcon(name: string): LucideIcon {
     const value = name.toLowerCase();
+    if (value.includes('dress') || value.includes('jean') || value.includes('bottom') || value.includes('top') || value.includes('set') || value.includes('jumpsuit') || value.includes('coat') || value.includes('sweater')) return LucideShirt;
+    if (value.includes('active') || value.includes('lounge')) return LucideActivity;
+    if (value.includes('shoe')) return LucidePackage;
+    if (value.includes('accessor') || value.includes('lingerie') || value.includes('sleep')) return LucideSparkles;
+    if (value.includes('new arrival')) return LucideSparkles;
     if (value.includes('dairy') || value.includes('milk') || value.includes('لبن')) return LucideMilk;
     if (value.includes('bakery') || value.includes('bread') || value.includes('مخبوز')) return LucideCroissant;
     if (value.includes('produce') || value.includes('fruit') || value.includes('vegetable') || value.includes('خضار')) return LucideCarrot;
@@ -227,3 +232,4 @@ export class HomeComponent implements OnDestroy {
     return tones[Math.abs([...name].reduce((sum, char) => sum + char.charCodeAt(0), 0)) % tones.length];
   }
 }
+
