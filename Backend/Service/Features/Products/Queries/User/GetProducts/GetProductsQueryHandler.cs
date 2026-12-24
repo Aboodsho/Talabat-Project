@@ -1,4 +1,4 @@
-﻿using Core.Pagination;
+using Core.Pagination;
 using Core.Results;
 using Domain.Entities;
 using MediatR;
@@ -32,6 +32,8 @@ namespace Service.Features.Products.Queries.User.GetProducts
                 SearchTerm = request.SearchTerm,
                 MinPrice = request.MinPrice,
                 MaxPrice = request.MaxPrice,
+                Facet = request.Facet,
+                SortBy = request.SortBy,
                 IsActive=true,
                 PageNumber = request.PageNumber,
                 PageSize = request.PageSize
@@ -48,6 +50,7 @@ namespace Service.Features.Products.Queries.User.GetProducts
                 CategoryName=p.Category?.Name,
                 Images=p.Images.Select(i=>i.ImageUrl).ToList(),
                 IsAvailable=p.StockQuantity>0,
+                Facets=p.CatalogFacets.Split('|', StringSplitOptions.RemoveEmptyEntries),
             }).ToList();
 
             var result = new PagedResult<ProductDto>(dtoItems, pagedproducts.PageSize, pagedproducts.PageNumber, pagedproducts.TotalCount);
@@ -63,3 +66,4 @@ namespace Service.Features.Products.Queries.User.GetProducts
 //            return new PagedResult<Product>(items, filter.PageNumber, filter.PageSize, totalCount);
 // so i hold the return and get items from it and convert them into dto
 // and finally return =>   var result = new PagedResult<ProductDto>(dtoItems, pagedproducts.PageSize, pagedproducts.PageNumber, pagedproducts.TotalCount);
+
