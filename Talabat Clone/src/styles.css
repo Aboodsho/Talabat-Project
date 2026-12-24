@@ -47,7 +47,7 @@ button,.market-search button,.hero-link,.add-button,.place-order,.submit,.cta,.b
 button:not(:disabled):hover,.hero-link:hover,.add-button:hover,.place-order:hover,.submit:hover,.cta:hover,.button-orange:hover,.save-button:hover,.story-button:hover,.logout:hover,.see-all:hover,.load-more:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(23,33,43,.14)}
 button:not(:disabled):active,.hero-link:active,.add-button:active,.place-order:active,.submit:active,.cta:active,.button-orange:active,.save-button:active,.story-button:active,.logout:active,.see-all:active,.load-more:active{transform:translateY(0) scale(.98);box-shadow:none}
 button:disabled{transform:none;box-shadow:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 /* Raise small body copy and form labels across encapsulated page styles. */
 p{font-size:max(15px,1em)!important}
 label,small,.eyebrow,.section-label,.kicker{font-size:12px!important}

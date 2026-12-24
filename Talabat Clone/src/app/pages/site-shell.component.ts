@@ -101,7 +101,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     :host a:hover,:host button:hover{box-shadow:none!important;transform:none!important}
     @media(max-width:860px){.ann-ticker{height:39px;font-size:11px;letter-spacing:.02em}.ann-window{height:36px;mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}.ann-tag{margin-inline-start:20px}.ann-separator{margin-inline:20px}.ann-full{display:none}.ann-short{display:inline}.fashion-header-main{height:107px;padding:9px 18px 10px;grid-template-columns:1fr auto;grid-template-rows:40px 44px;gap:8px 12px}.fashion-brand{grid-column:1;grid-row:1}.fashion-actions{grid-column:2;grid-row:1;gap:12px}.fashion-search{grid-column:1/-1;grid-row:2}.fashion-nav{height:45px;padding:0 18px;gap:24px}.footer-content{grid-template-columns:1fr 1fr;gap:28px 22px}.fashion-footer{padding:32px 18px}.footer-wordmark{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding-top:12px}.footer-column{gap:6px}}
     @media(max-width:420px){.fashion-actions{gap:9px}.fashion-actions{font-size:11px}.fashion-brand{font-size:18px}.fashion-nav{gap:20px}}
-    @media(prefers-reduced-motion:reduce){.ann-window{overflow-x:auto;scrollbar-width:none;mask-image:none}.ann-window::-webkit-scrollbar{display:none}.ann-track{animation:none}.fashion-actions a,.fashion-actions button,.fashion-nav a,.footer-column a,.footer-column button{transition-duration:0ms}}
+    @media(prefers-reduced-motion:reduce){.fashion-actions a,.fashion-actions button,.fashion-nav a,.footer-column a,.footer-column button{transition-duration:0ms}}
   `]
 })
 export class SiteShellComponent {

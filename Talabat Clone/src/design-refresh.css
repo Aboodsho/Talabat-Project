@@ -566,7 +566,7 @@ body :is(input, textarea, select)::placeholder { color: #757575 !important; opac
   .serve-card:hover { border-color: #000 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
 /* Keep English hero punctuation readable in an Arabic shell, and match the reference's minimal controls. */

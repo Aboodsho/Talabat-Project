@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface ProductDto {
   id: string;
@@ -35,6 +36,8 @@ export interface PagedResult<T> {
 export class CatalogService {
   constructor(private readonly http: HttpClient) {}
 
+  private readonly apiUrl = environment.apiUrl.replace(/\/$/, '');
+
   getProducts(pageSize = 12, searchTerm?: string, categoryId?: string, pageNumber = 1, minPrice?: number, maxPrice?: number, facets?: string[], sortBy = 'relevance'): Observable<PagedResult<ProductDto>> {
     let params = new HttpParams().set('PageNumber', pageNumber).set('PageSize', pageSize);
     if (searchTerm?.trim()) params = params.set('SearchTerm', searchTerm.trim());
@@ -43,14 +46,14 @@ export class CatalogService {
     if (maxPrice !== undefined) params = params.set('MaxPrice', maxPrice);
     if (facets?.length) params = params.set('Facet', facets.join(','));
     if (sortBy && sortBy !== 'relevance') params = params.set('SortBy', sortBy);
-    return this.http.get<PagedResult<ProductDto>>('/api/products', { params });
+    return this.http.get<PagedResult<ProductDto>>(`${this.apiUrl}/products`, { params });
   }
 
-  getProduct(id: string): Observable<ProductDto> { return this.http.get<ProductDto>(`/api/products/${id}`); }
+  getProduct(id: string): Observable<ProductDto> { return this.http.get<ProductDto>(`${this.apiUrl}/products/${id}`); }
 
   getCategories(pageSize = 50): Observable<PagedResult<CategoryDto>> {
     const params = new HttpParams().set('PageNumber', 1).set('PageSize', pageSize);
-    return this.http.get<PagedResult<CategoryDto>>('/api/categories', { params });
+    return this.http.get<PagedResult<CategoryDto>>(`${this.apiUrl}/categories`, { params });
   }
 }
 
