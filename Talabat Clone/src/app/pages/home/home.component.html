@@ -1,8 +1,8 @@
 <div class="marketplace">
   <main class="market-content">
-    <section class="market-hero" aria-label="Featured market slides">
-      <ng-container *ngFor="let slide of heroSlides;let i=index"><img *ngIf="!slide.video" class="hero-background" [class.active]="activeSlide()===i" [src]="slide.image" alt="" [attr.fetchpriority]="i===0?'high':'auto'" [attr.loading]="i===0?'eager':'lazy'"><video *ngIf="slide.video" class="hero-background hero-video" [class.active]="activeSlide()===i" [poster]="slide.image" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source [src]="slide.video" type="video/mp4"></video></ng-container>
-      <div class="hero-copy" dir="auto"><div class="hero-kicker"><span></span> THE NEW SEASON · 0{{activeSlide()+1}}</div><h1>{{heroSlides[activeSlide()].first}}<br><em>{{heroSlides[activeSlide()].second}}</em></h1><p>{{heroSlides[activeSlide()].description}}</p><a [routerLink]="heroSlides[activeSlide()].route" [fragment]="heroSlides[activeSlide()].fragment" class="hero-link">{{heroSlides[activeSlide()].action}} <svg [lucideIcon]="icons.ArrowUpRight" [size]="17"></svg></a><div class="hero-foot">FRESH FINDS · EVERYDAY STYLE</div></div>
+    <section class="market-hero" aria-label="Fashion video banner">
+      <video class="hero-background hero-video active" [poster]="heroSlides[0].image" autoplay [muted]="true" loop playsinline preload="metadata" aria-hidden="true" (timeupdate)="keepHeroVideoWithinClip($event)"><source [src]="heroSlides[0].video" type="video/mp4"></video>
+      <div class="hero-copy" dir="auto"><div class="hero-kicker"><span></span> THE NEW SEASON</div><h1>{{heroSlides[0].first}}<br><em>{{heroSlides[0].second}}</em></h1><p>{{heroSlides[0].description}}</p><a [routerLink]="heroSlides[0].route" [fragment]="heroSlides[0].fragment" class="hero-link">{{heroSlides[0].action}} <svg [lucideIcon]="icons.ArrowUpRight" [size]="17"></svg></a><div class="hero-foot">FRESH FINDS · EVERYDAY STYLE</div></div>
     </section>
 
     <section class="market-stats" aria-label="Market statistics">
@@ -26,4 +26,3 @@
     <section class="home-serve" id="what-we-serve"><div class="section-title"><div><small>WHAT WE SERVE</small><h2>More than a product list.</h2></div><a class="see-all" routerLink="/explore">EXPLORE THE MARKET <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></a></div><div class="serve-grid"><a class="serve-card" routerLink="/categories"><span>01 / DISCOVER</span><strong>Products across categories</strong><p>Explore the live catalog and find product details and availability.</p><b>SHOP CATEGORIES <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></b></a><a class="serve-card" routerLink="/wishlist"><span>02 / SAVE</span><strong>Your favourites</strong><p>Keep products you like in one place and move them to your basket when ready.</p><b>OPEN WISHLIST <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></b></a><a class="serve-card" routerLink="/orders"><span>03 / KEEP TRACK</span><strong>Basket to order</strong><p>Manage your basket and review order history from your account.</p><b>VIEW YOUR ORDERS <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></b></a></div></section>
   </main>
 </div>
-

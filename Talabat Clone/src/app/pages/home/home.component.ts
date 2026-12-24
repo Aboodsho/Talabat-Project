@@ -46,7 +46,6 @@ export class HomeComponent implements OnDestroy {
   readonly productError = signal('');
   searchTerm = '';
   readonly selectedCategoryId = signal<string | null>(null);
-  readonly activeSlide = signal(0);
   readonly aboutPaused = signal(false);
   readonly activeAboutSlide = signal(0);
   readonly aboutSlides = [
@@ -55,12 +54,9 @@ export class HomeComponent implements OnDestroy {
     { number: '03', heading: 'Save your favourites and build an outfit at your pace.', detail: 'KEEP YOUR PICKS CLOSE · SHOP WITH EASE', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85' }
   ];
   readonly heroSlides: HeroSlide[] = [
-    { first: 'Find your next', second: 'favourite look.', description: 'Explore fresh outfits, everyday essentials, and standout pieces chosen for your wardrobe.', action: 'SHOP NEW ARRIVALS', route: '/explore', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=85', video: 'https://videos.pexels.com/video-files/9512049/9512049-hd_1920_1080_25fps.mp4' },
-    { first: 'Made for your', second: 'kind of moment.', description: 'Discover dresses, denim, matching sets, and easy layers for wherever the day takes you.', action: 'EXPLORE THE COLLECTION', route: '/categories', image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=85' },
-    { first: 'Everyday style,', second: 'your way.', description: 'Save your favourite pieces and build a wardrobe that feels like your own.', action: 'SHOP THE EDIT', route: '/explore', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=85' }
+    { first: 'Find your next', second: 'favourite look.', description: 'Explore fresh outfits, everyday essentials, and standout pieces chosen for your wardrobe.', action: 'SHOP NEW ARRIVALS', route: '/explore', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=85', video: 'assets/videos/fashion-hero.mp4' }
   ];
   private pageNumber = 1;
-  private readonly sliderTimer = setInterval(() => this.nextSlide(), 5500);
   private readonly aboutTimer = setInterval(() => {
     if (!this.aboutPaused()) this.activeAboutSlide.update(index => (index + 1) % this.aboutSlides.length);
   }, 3000);
@@ -81,12 +77,14 @@ export class HomeComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    clearInterval(this.sliderTimer);
     clearInterval(this.aboutTimer);
     this.countTimers.forEach(timer => clearInterval(timer));
     this.closeAuthDialog(false);
   }
-  nextSlide(): void { this.activeSlide.update(index => (index + 1) % this.heroSlides.length); }
+  keepHeroVideoWithinClip(event: Event): void {
+    const video = event.target as HTMLVideoElement;
+    if (video.currentTime >= 20) video.currentTime = 0;
+  }
 
   loadCategories(): void {
     this.categoryError.set('');
@@ -246,4 +244,3 @@ export class HomeComponent implements OnDestroy {
     return tones[Math.abs([...name].reduce((sum, char) => sum + char.charCodeAt(0), 0)) % tones.length];
   }
 }
-
