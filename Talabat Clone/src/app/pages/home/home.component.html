@@ -1,28 +1,48 @@
 <div class="marketplace">
   <main class="market-content">
-    <section class="market-hero" aria-label="Fashion video banner">
-      <video class="hero-background hero-video active" [poster]="heroSlides[0].image" autoplay [muted]="true" loop playsinline preload="metadata" aria-hidden="true" (timeupdate)="keepHeroVideoWithinClip($event)"><source [src]="heroSlides[0].video" type="video/mp4"></video>
-      <div class="hero-copy" dir="auto"><div class="hero-kicker"><span></span> THE NEW SEASON</div><h1>{{heroSlides[0].first}}<br><em>{{heroSlides[0].second}}</em></h1><p>{{heroSlides[0].description}}</p><a [routerLink]="heroSlides[0].route" [fragment]="heroSlides[0].fragment" class="hero-link">{{heroSlides[0].action}} <svg [lucideIcon]="icons.ArrowUpRight" [size]="17"></svg></a><div class="hero-foot">FRESH FINDS · EVERYDAY STYLE</div></div>
+    <section class="fashion-hero" aria-labelledby="hero-title">
+      <div class="hero-frame">
+        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" poster="assets/fashion/hero-poster.svg">
+          <source src="assets/videos/fashion-hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-wash" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <h1 id="hero-title">One bag, five divisions.</h1>
+          <p>Four thousand pieces, one checkout.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="market-stats" aria-label="Market statistics">
-      <article class="stat-card"><span class="stat-icon"><svg [lucideIcon]="icons.UserRound" [size]="28"></svg></span><strong class="stat-number" aria-live="polite">{{animatedUserTotal() | number}}+</strong><h3>Users</h3><p>People finding their everyday favourites.</p></article>
-      <article class="stat-card"><span class="stat-icon"><svg [lucideIcon]="icons.Package" [size]="28"></svg></span><strong class="stat-number" aria-live="polite">{{animatedProductTotal() | number}}+</strong><h3>Products</h3><p>Good finds for your home and daily routine.</p></article>
-      <article class="stat-card"><span class="stat-icon"><svg [lucideIcon]="icons.ShoppingBag" [size]="28"></svg></span><strong class="stat-number" aria-live="polite">{{animatedOrderTotal() | number}}+</strong><h3>Orders</h3><p>Market picks ready to make your day easier.</p></article>
+    <section class="category-section" id="categories" aria-labelledby="categories-title">
+      <div class="fashion-wrap">
+        <div class="fashion-section-head"><div><small>Top categories</small><h2 id="categories-title">Four departments to start with</h2></div><a class="fashion-section-link" routerLink="/categories">All 58 departments</a></div>
+        <div class="fashion-category-grid">
+          <a class="fashion-category-card" *ngFor="let category of categories(); let i = index" [routerLink]="['/category',category.id]">
+            <span class="category-thumb"><img [src]="categoryImage(category, i)" [alt]="category.name" loading="lazy"></span><span class="category-details"><strong>{{category.name}}</strong><small>{{category.division}} · {{category.itemCount}} items</small></span>
+          </a>
+        </div>
+        <p class="home-data-note" *ngIf="categoryError()">Categories will appear after the catalog is seeded.</p>
+      </div>
     </section>
 
-    <section class="category-section" id="categories"><div class="section-title"><div><small>FIND YOUR NEXT LOOK</small><h2>Shop by category</h2></div><a class="see-all" routerLink="/categories">VIEW ALL CATEGORIES <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></a></div><div class="category-grid"><a class="category-card" *ngFor="let category of categories()" [routerLink]="['/category',category.id]" dir="auto"><img class="category-photo" [src]="category.image" alt="" loading="lazy"><span class="category-icon" [class]="'category-icon '+category.tone"><svg [lucideIcon]="category.icon" [size]="27" [strokeWidth]="1.6"></svg></span><span class="category-copy"><strong dir="auto">{{ category.name }}</strong><small dir="auto">{{ category.description || 'Explore this category' }}</small></span><svg class="category-arrow" [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></a></div><div class="category-empty" *ngIf="!categories().length && categoryError()">Categories are unavailable until the catalog API connects.</div></section>
-
-    <section class="catalog-section" id="catalog"><div class="section-title catalog-title"><div><small>{{ selectedCategoryName() || 'THE LATEST EDIT' }}</small><h2>{{ searchTerm ? 'Search results' : selectedCategoryName() || 'Fresh styles for you' }}</h2></div><div class="result-count" *ngIf="!loading() && !productError()">{{ products().length }} PRODUCTS SHOWN</div></div>
-      <div class="api-alert" *ngIf="categoryError() || productError()"><span class="alert-mark">!</span><span><strong>Can’t reach the market catalog</strong><small>Can’t connect to the catalog API. Check the API connection, then retry.</small></span><button (click)="retryCatalog()">RETRY</button></div>
-      <div class="catalog-state" *ngIf="loading()"><span class="loader"></span> Loading products…</div>
-      <div class="catalog-state" *ngIf="!loading() && !productError() && !products().length">No products match your search. Try another term or category.</div>
-      <div class="product-grid"><app-product-card *ngFor="let product of products()" [product]="product"></app-product-card></div>      
-      <a class="load-more explore-link" *ngIf="!loading() && !productError()" routerLink="/explore">EXPLORE MORE PRODUCTS <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></a>
+    <section class="brand-rail" aria-label="Fashion brands">
+      <div class="brand-rail-track"><div class="brand-rail-group"><img src="assets/fashion/brands/zara.svg" alt="Zara" loading="lazy"><img src="assets/fashion/brands/mango.svg" alt="Mango" loading="lazy"><img src="assets/fashion/brands/levis.svg" alt="Levi's" loading="lazy"><img src="assets/fashion/brands/nike.svg" alt="Nike" loading="lazy"><img src="assets/fashion/brands/adidas.svg" alt="Adidas" loading="lazy"><img src="assets/fashion/brands/hm.svg" alt="H&amp;M" loading="lazy"><img src="assets/fashion/brands/guess.svg" alt="Guess" loading="lazy"><img src="assets/fashion/brands/calvin-klein.svg" alt="Calvin Klein" loading="lazy"></div><div class="brand-rail-group" aria-hidden="true"><img src="assets/fashion/brands/zara.svg" alt="" loading="lazy"><img src="assets/fashion/brands/mango.svg" alt="" loading="lazy"><img src="assets/fashion/brands/levis.svg" alt="" loading="lazy"><img src="assets/fashion/brands/nike.svg" alt="" loading="lazy"><img src="assets/fashion/brands/adidas.svg" alt="" loading="lazy"><img src="assets/fashion/brands/hm.svg" alt="" loading="lazy"><img src="assets/fashion/brands/guess.svg" alt="" loading="lazy"><img src="assets/fashion/brands/calvin-klein.svg" alt="" loading="lazy"></div></div>
     </section>
 
-    <section class="home-story" id="about-us" (mouseenter)="aboutPaused.set(true)" (mouseleave)="aboutPaused.set(false)"><div class="story-backgrounds" aria-hidden="true"><img *ngFor="let slide of aboutSlides; let i = index" [src]="slide.image" [class.active]="i === activeAboutSlide()" alt=""></div><div class="story-index">NEAR FASHION · OUR STORY</div><div class="story-copy"><small>ABOUT US</small><h2>Everyday goods.<br><em>Better chosen.</em></h2><p>Near Fashion makes it easier to find useful things for everyday life. Browse the live catalog, see product details, and keep your basket and saved picks together in one clear place.</p><a class="story-button" routerLink="/explore">EXPLORE THE MARKET <svg [lucideIcon]="icons.ArrowUpRight" [size]="17"></svg></a></div><div class="story-aside" aria-label="About Near Fashion" aria-live="polite"><article class="story-slide" *ngFor="let slide of aboutSlides; let i = index" [class.active]="i === activeAboutSlide()"><div class="story-slide-copy"><span>{{slide.number}}</span><strong>{{slide.heading}}</strong><small>{{slide.detail}}</small></div></article></div></section>
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="fashion-wrap">
+        <div class="fashion-section-head"><div><small>New arrivals</small><h2 id="catalog-title">New this week</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{sort:'new'}">View all new in</a></div>
+        <div class="fashion-product-grid" *ngIf="!loading() && !productError()">
+          <article class="fashion-product-card" *ngFor="let product of products(); let i = index">
+            <div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge" [class.new-badge]="!isSale(product)">{{isSale(product) ? 'Sale' : 'New'}}</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div>
+            <div class="fashion-product-info"><a [routerLink]="['/product',product.id]" class="fashion-product-name">{{product.name}}</a><div class="fashion-price-row"><strong>{{formatPrice(product.price)}}</strong><del *ngIf="isSale(product)">{{formatPrice(product.compareAtPrice!)}}</del><span *ngIf="isSale(product)">-{{discount(product)}}%</span></div><div class="fashion-swatches" aria-hidden="true"><i></i><i></i><i></i></div></div>
+          </article>
+        </div>
+        <div class="fashion-product-grid fashion-skeleton-grid" *ngIf="loading()" aria-label="Loading products"><div class="fashion-skeleton" *ngFor="let item of [1,2,3,4]"><span></span><i></i><i></i></div></div>
+        <p class="home-data-note" *ngIf="!loading() && productError()">The catalog is unavailable. <button type="button" (click)="loadProducts()">Try again</button></p>
+        <p class="home-data-note" *ngIf="!loading() && !productError() && !products().length">New arrivals will appear after the catalog is seeded.</p>
+      </div>
+    </section>
 
-    <section class="home-serve" id="what-we-serve"><div class="section-title"><div><small>WHAT WE SERVE</small><h2>More than a product list.</h2></div><a class="see-all" routerLink="/explore">EXPLORE THE MARKET <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></a></div><div class="serve-grid"><a class="serve-card" routerLink="/categories"><span>01 / DISCOVER</span><strong>Products across categories</strong><p>Explore the live catalog and find product details and availability.</p><b>SHOP CATEGORIES <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></b></a><a class="serve-card" routerLink="/wishlist"><span>02 / SAVE</span><strong>Your favourites</strong><p>Keep products you like in one place and move them to your basket when ready.</p><b>OPEN WISHLIST <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></b></a><a class="serve-card" routerLink="/orders"><span>03 / KEEP TRACK</span><strong>Basket to order</strong><p>Manage your basket and review order history from your account.</p><b>VIEW YOUR ORDERS <svg [lucideIcon]="icons.ArrowUpRight" [size]="15"></svg></b></a></div></section>
   </main>
 </div>

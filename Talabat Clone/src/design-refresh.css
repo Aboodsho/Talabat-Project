@@ -10,9 +10,9 @@
   --muted: #A7A7A7;
   --muted-2: #646464;
   --skeleton: #e7e7e7;
-  --accent: #E85002;
-  --accent-dark: #C10801;
-  --brand-gradient: linear-gradient(115deg, #000000 0%, #C10801 38%, #F16001 72%, #D9C3AB 100%);
+  --accent: #7A1E2B;
+  --accent-dark: #5E1621;
+  --brand-gradient: linear-gradient(115deg, #000000 0%, #5E1621 38%, #7A1E2B 72%, #E8D9C5 100%);
   --fs-display: 24px;
   --fs-body: 16px;
   --fs-label: 14px;
@@ -24,7 +24,7 @@
   --text-secondary: #646464;
   --text-muted: #646464;
   --border-default: #A7A7A7;
-  --focus-ring: #C10801;
+  --focus-ring: #5E1621;
 }
 
 html,
@@ -619,19 +619,19 @@ app-product-card .card-add { min-height: 38px !important; height: 38px !importan
 html, body, .marketplace { background-color: var(--paper) !important; color: var(--ink) !important; }
 .market-header, .market-nav { background-color: #F9F9F9 !important; color: #000 !important; }
 .market-nav a { color: #333 !important; }
-.market-nav a.active, .market-nav a:hover { color: #C10801 !important; border-color: #E85002 !important; }
+.market-nav a.active, .market-nav a:hover { color: #5E1621 !important; border-color: #7A1E2B !important; }
 .market-nav a svg, .hero-kicker span, .section-title > div > small, .see-all svg,
-.story-copy h2 em, .story-aside span, .serve-card > b svg { color: #C10801 !important; }
-.market-hero::after { background: linear-gradient(110deg, #000000bb 0%, #C1080188 42%, #F1600140 75%, #D9C3AB22 100%) !important; }
-.market-hero .hero-kicker span { background: #E85002 !important; }
+.story-copy h2 em, .story-aside span, .serve-card > b svg { color: #5E1621 !important; }
+.market-hero::after { background: linear-gradient(110deg, #000000bb 0%, #5E162188 42%, #7A1E2B40 75%, #E8D9C522 100%) !important; }
+.market-hero .hero-kicker span { background: #7A1E2B !important; }
 .category-icon { background: linear-gradient(135deg, #F9F9F9 0%, #A7A7A7 100%) !important; }
-.category-card:hover .category-icon { background: linear-gradient(135deg, #D9C3AB 0%, #A7A7A7 100%) !important; }
-.category-card:hover .category-copy strong { color: #C10801 !important; }
-.stat-icon, .serve-card > span { color: #C10801 !important; }
+.category-card:hover .category-icon { background: linear-gradient(135deg, #E8D9C5 0%, #A7A7A7 100%) !important; }
+.category-card:hover .category-copy strong { color: #5E1621 !important; }
+.stat-icon, .serve-card > span { color: #5E1621 !important; }
 app-product-card .card-add:hover:not(:disabled), .search button:hover:not(:disabled),
 .filter-panel button:hover, .facets fieldset button.active, .clear-filters:hover,
-.market-header .basket-icon b { background: #E85002 !important; color: #000 !important; }
-app-product-card .wishlist-card-button:hover, .header-shortcut:hover { color: #C10801 !important; }
+.market-header .basket-icon b { background: #7A1E2B !important; color: #000 !important; }
+app-product-card .wishlist-card-button:hover, .header-shortcut:hover { color: #5E1621 !important; }
 body :where(a, button, [role="button"], input, select, textarea, .product-card, .category-card, .serve-card, .market-nav a) {
   transition-property: color, background-color, border-color, box-shadow, transform, opacity !important;
   transition-duration: 200ms !important;
@@ -639,11 +639,39 @@ body :where(a, button, [role="button"], input, select, textarea, .product-card, 
 }
 body :where(button, [role="button"]):hover:not(:disabled) { transform: translateY(-1px); }
 body :where(button, [role="button"]):active:not(:disabled) { transform: translateY(0) scale(.985); }
-body :where(a):hover { color: #C10801; }
-.category-card:hover, .serve-card:hover { border-color: #E85002 !important; }
+body :where(a):hover { color: #5E1621; }
+.category-card:hover, .serve-card:hover { border-color: #7A1E2B !important; }
 .api-alert, .catalog-state, .empty, .state { border-color: #A7A7A7 !important; }
 @media (prefers-reduced-motion: reduce) {
   body :where(a, button, [role="button"], input, select, textarea, .product-card, .category-card, .serve-card, .market-nav a) { transition-duration: .01ms !important; }
   body :where(button, [role="button"]):hover:not(:disabled), body :where(button, [role="button"]):active:not(:disabled) { transform: none !important; }
 }
+/* Keep the storefront controls visible while browsing. */
+.market-sticky-shell { position: sticky; top: 0; z-index: var(--z-dropdown); background: #fff; }
 
+/* Monochrome fashion brand marquee between the category and product sections. */
+.brand-strip { width: min(1233px, calc(100% - 80px)); margin: 34px auto 22px; padding: 20px 0; display: grid; grid-template-columns: 185px minmax(0, 1fr); align-items: center; gap: 26px; border-block: 1px solid #e8e8e8; overflow: hidden; }
+.brand-strip-heading small { display: block; color: #777; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.brand-strip-heading h2 { margin: 6px 0 0; color: #111; font-size: 17px; font-weight: 650; }
+.brand-slider { min-width: 0; overflow: hidden; }
+.brand-track { display: flex; width: max-content; animation: fashion-brand-scroll 30s linear infinite; }
+.brand-group { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-around; gap: clamp(28px, 4vw, 62px); min-width: max-content; padding-inline: 20px; }
+.brand-wordmark { display: inline-block; flex: 0 0 auto; color: #252525; font-size: 20px; font-weight: 750; letter-spacing: .04em; white-space: nowrap; }
+.brand-wordmark.zara { font-family: Georgia, serif; font-weight: 700; letter-spacing: -.1em; }
+.brand-wordmark.hm { font-size: 23px; font-weight: 800; letter-spacing: -.08em; }
+.brand-wordmark.mango { font-size: 17px; font-weight: 600; letter-spacing: .13em; }
+.brand-wordmark.nike { font-style: italic; font-weight: 900; }
+.brand-wordmark.adidas { font-weight: 850; letter-spacing: -.07em; }
+.brand-wordmark.levis { font-family: Georgia, serif; font-size: 16px; font-weight: 800; }
+.brand-wordmark.puma { font-style: italic; font-weight: 900; }
+.brand-wordmark.guess { font-family: Georgia, serif; font-size: 16px; letter-spacing: .1em; }
+.brand-wordmark.uniqlo { font-size: 16px; letter-spacing: .06em; }
+@keyframes fashion-brand-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.brand-slider:hover .brand-track { animation-play-state: paused; }
+@media (max-width: 760px) {
+  .brand-strip { width: calc(100% - 32px); margin-block: 22px 16px; padding: 16px 0; grid-template-columns: 1fr; gap: 12px; }
+  .brand-strip-heading h2 { font-size: 15px; }
+  .brand-group { gap: 30px; }
+  .brand-wordmark { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-track { animation: none; } }
