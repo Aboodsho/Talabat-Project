@@ -5,6 +5,7 @@ using Infrastructure.Identity;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Serilog;
@@ -150,6 +151,13 @@ namespace API
             app.UseCors(CorsPolicy);
             app.UseRateLimiter();
 
+            // Apply additive catalog schema changes before running idempotent seeders.
+            await using (var databaseScope = app.Services.CreateAsyncScope())
+            {
+                var database = databaseScope.ServiceProvider.GetRequiredService<AppDbContext>();
+                await database.Database.MigrateAsync();
+            }
+
             // seeding role and admin
             await IdentitySeeder.SeedRoleAsync(app.Services);
             await IdentitySeeder.SeedAdminAsync(app.Services, app.Configuration);
@@ -176,4 +184,5 @@ namespace API
         }
     }
 }
+
 
