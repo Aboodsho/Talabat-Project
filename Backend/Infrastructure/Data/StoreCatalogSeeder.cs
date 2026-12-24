@@ -7,7 +7,7 @@ namespace Infrastructure.Data;
 public static class StoreCatalogSeeder
 {
     private sealed record CategorySeed(string Name, string Description, string ImageUrl, decimal BasePrice, string[] Products);
-    private sealed record ProductSeed(string Name, string Description, decimal Price, int Stock, string Category);
+    private sealed record ProductSeed(string Name, string Description, decimal Price, int Stock, string Category, string[] Facets);
 
     // Original catalog content based on Fashion Nova's public category structure.
     // Product names, descriptions, and images below are independently authored.
@@ -42,14 +42,28 @@ public static class StoreCatalogSeeder
 
     private static readonly ProductSeed[] Products = BuildProducts();
 
-    private static ProductSeed[] BuildProducts() => Catalog
-        .SelectMany(category => category.Products.Select((name, index) => new ProductSeed(
-            name,
-            $"{category.Name} style with a comfortable fit and easy-to-wear finish.",
-            category.BasePrice + (index * 35m),
-            12 + (index * 2),
-            category.Name)))
-        .ToArray();
+    private static ProductSeed[] BuildProducts()
+    {
+        var colors = new[] { "black", "blue", "white", "pink", "brown", "red", "green", "grey" };
+        var sizes = new[] { "XS", "S", "M", "L", "XL", "1X", "2X", "3X" };
+        return Catalog.SelectMany(category => category.Products.Select((name, index) =>
+        {
+            var isDenim = category.Name.Contains("Jeans", StringComparison.OrdinalIgnoreCase);
+            var facets = new List<string> { $"color:{colors[index % colors.Length]}", $"size:{sizes[index % sizes.Length]}", $"occasion:{(index % 3 == 0 ? "going-out" : "everyday")}" };
+            if (index % 4 == 0) facets.Add("sale:yes");
+            if (category.Name == "New Arrivals") facets.Add("collection:new-in");
+            if (isDenim) facets.Add($"fit:{new[] { "wide-leg", "straight", "skinny", "flare" }[index % 4]}");
+            if (category.Name.Contains("Dress", StringComparison.OrdinalIgnoreCase)) facets.Add($"length:{new[] { "mini", "midi", "maxi" }[index % 3]}");
+            if (category.Name.Contains("Activewear", StringComparison.OrdinalIgnoreCase)) facets.Add("activity:activewear");
+            if (category.Name.Contains("Shoes", StringComparison.OrdinalIgnoreCase)) facets.Add($"heel:{(index % 2 == 0 ? "flat" : "heel")}");
+            return new ProductSeed(name, $"{category.Name} style with a comfortable fit and easy-to-wear finish.", category.BasePrice + (index * 35m), 12 + (index * 2), category.Name, facets.ToArray());
+        })).ToArray();
+    }
+
+    private static readonly (string Name, string? Parent, int Order)[] NavigationTree =
+    [
+        ("Women", null, 0), ("Clothing", "Women", 0), ("New In", "Women", 1)
+    ];
 
     public static async Task SeedAsync(IServiceProvider services, CancellationToken cancellationToken = default)
     {
@@ -63,7 +77,7 @@ public static class StoreCatalogSeeder
         var categoriesByName = categories
             .GroupBy(category => category.Name, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.OrderBy(category => category.IsDeleted).First(), StringComparer.OrdinalIgnoreCase);
-        var seedCategoryNames = Catalog.Select(category => category.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var seedCategoryNames = Catalog.Select(category => category.Name).Concat(NavigationTree.Select(node => node.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         foreach (var oldCategory in categories.Where(category => !category.IsDeleted && !seedCategoryNames.Contains(category.Name)))
             oldCategory.Delete();
@@ -80,6 +94,28 @@ public static class StoreCatalogSeeder
             {
                 if (category.IsDeleted) category.Restore();
             }
+        }
+
+        foreach (var node in NavigationTree)
+        {
+            // Men/Women can both have a Clothing node, so resolve the correct tree node by its parent.
+            var matches = categories.Where(category => category.Name.Equals(node.Name, StringComparison.OrdinalIgnoreCase)).ToList();
+            var parent = node.Parent is null ? null : categories.FirstOrDefault(category => category.Name.Equals(node.Parent, StringComparison.OrdinalIgnoreCase));
+            var category = node.Name == "Clothing" && node.Parent == "Men"
+                ? matches.Skip(1).FirstOrDefault() ?? new Category(node.Name)
+                : matches.FirstOrDefault() ?? new Category(node.Name);
+            if (!categories.Contains(category)) { db.Categories.Add(category); categories.Add(category); }
+            category.SetTreePosition(parent?.Id, node.Order);
+            if (category.IsDeleted) category.Restore();
+        }
+
+        var women = categories.First(category => category.Name == "Women");
+        var clothing = categories.First(category => category.Name == "Clothing" && category.ParentCategoryId == women.Id);
+        var newIn = categories.First(category => category.Name == "New In" && category.ParentCategoryId == women.Id);
+        foreach (var seed in Catalog)
+        {
+            var category = categoriesByName[seed.Name];
+            category.SetTreePosition(seed.Name == "New Arrivals" ? newIn.Id : clothing.Id, Array.IndexOf(Catalog, seed));
         }
 
         var products = await db.Products.IgnoreQueryFilters().Include(product => product.Images).ToListAsync(cancellationToken);
@@ -110,6 +146,7 @@ public static class StoreCatalogSeeder
             if (product.IsDeleted) product.Restore();
             if (!product.IsActive) product.Activate();
             if (product.CategoryId != categoryId) product.AssignCategory(categoryId);
+            product.SetCatalogFacets(seed.Facets);
             if (product.Images.Count == 0)
                 product.AddImage(imagesByCategory[seed.Category], isMain: true);
         }
