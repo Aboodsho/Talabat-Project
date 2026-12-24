@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -11,7 +11,7 @@ namespace Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-
+            
 
             migrationBuilder.CreateTable(
                 name: "UserAddresses",
@@ -53,7 +53,8 @@ namespace Infrastructure.Migrations
             migrationBuilder.DropTable(
                 name: "UserAddresses");
 
-
+           
         }
     }
 }
+

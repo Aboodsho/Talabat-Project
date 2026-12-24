@@ -23,17 +23,6 @@ export interface CategoryDto {
   sortOrder: number;
 }
 
-export interface CatalogFacetOption {
-  label: string;
-  value: string;
-}
-
-export interface CatalogFacetGroup {
-  key: string;
-  label: string;
-  options: CatalogFacetOption[];
-}
-
 export interface PagedResult<T> {
   items: T[];
   pageSize: number;
@@ -59,12 +48,9 @@ export class CatalogService {
 
   getProduct(id: string): Observable<ProductDto> { return this.http.get<ProductDto>(`/api/products/${id}`); }
 
-  getFacetGroups(): Observable<CatalogFacetGroup[]> {
-    return this.http.get<CatalogFacetGroup[]>('/api/products/facets');
-  }
-
-  getCategories(pageSize = 500): Observable<PagedResult<CategoryDto>> {
+  getCategories(pageSize = 50): Observable<PagedResult<CategoryDto>> {
     const params = new HttpParams().set('PageNumber', 1).set('PageSize', pageSize);
     return this.http.get<PagedResult<CategoryDto>>('/api/categories', { params });
   }
 }
+

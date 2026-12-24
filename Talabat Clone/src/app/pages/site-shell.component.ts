@@ -3,108 +3,23 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { LucideDynamicIcon, LucideSearch, LucideShoppingBag, LucideHeart } from '@lucide/angular';
+import { LucideDynamicIcon, LucideMapPin, LucideSearch, LucideUserRound, LucideShoppingBag, LucideHeart, LucideArrowUpRight, LucideLogIn, LucideLogOut, LucideHouse, LucideLayoutGrid, LucidePackage, LucideInfo, LucideSparkles, LucideClipboardList } from '@lucide/angular';
 import { CartService } from '../core/cart.service';
 import { WishlistService } from '../core/wishlist.service';
 import { ToastService } from '../core/toast.service';
 import { AuthService } from '../core/auth.service';
 import { CatalogService, CategoryDto } from '../core/catalog.service';
 
-@Component({
-  selector: 'app-site-shell', standalone: true,
-  imports: [CommonModule, FormsModule, RouterOutlet, RouterLink, RouterLinkActive, LucideDynamicIcon],
-  template: `
-    <div class="ann-ticker" role="region" aria-label="Store offers">
-      <div class="ann-window"><div class="ann-track">
-        <div class="ann-group">
-          <span class="ann-tag" aria-hidden="true">⌑</span>
-          <span class="ann-message"><span class="ann-full">Free shipping on every order over $50, and returns are free for 30 days.</span><span class="ann-short">Free shipping over $50 · 30-day returns</span></span>
-          <span class="ann-separator"></span>
-          <span class="ann-message"><span class="ann-full">New season is in: up to 40% off selected styles across all five divisions.</span><span class="ann-short">Up to 40% off selected styles</span></span>
-          <span class="ann-separator"></span>
-          <span class="ann-message"><span class="ann-full">One bag, five divisions - shop Women, Men, Plus + Curve, Kids and Nova Sport in one checkout.</span><span class="ann-short">Five divisions, one checkout</span></span>
-        </div>
-        <div class="ann-group" aria-hidden="true">
-          <span class="ann-tag">⌑</span>
-          <span class="ann-message"><span class="ann-full">Free shipping on every order over $50, and returns are free for 30 days.</span><span class="ann-short">Free shipping over $50 · 30-day returns</span></span>
-          <span class="ann-separator"></span>
-          <span class="ann-message"><span class="ann-full">New season is in: up to 40% off selected styles across all five divisions.</span><span class="ann-short">Up to 40% off selected styles</span></span>
-          <span class="ann-separator"></span>
-          <span class="ann-message"><span class="ann-full">One bag, five divisions - shop Women, Men, Plus + Curve, Kids and Nova Sport in one checkout.</span><span class="ann-short">Five divisions, one checkout</span></span>
-        </div>
-      </div></div><div class="ann-gradient"></div>
-    </div>
-    <header class="fashion-header">
-      <div class="fashion-header-main">
-        <a class="fashion-brand" routerLink="/" aria-label="Near Fashion home"><span class="brand-dot"></span>Near Fashion</a>
-        <form class="fashion-search" (ngSubmit)="search()">
-          <svg [lucideIcon]="icons.Search" [size]="16" aria-hidden="true"></svg>
-          <input name="search" [(ngModel)]="term" dir="auto" placeholder="Search products" aria-label="Search products">
-        </form>
-        <div class="fashion-actions">
-          <a routerLink="/" [queryParams]="{account:'login'}" *ngIf="!auth.isAuthenticated()">Sign in</a>
-          <button type="button" (click)="account()" *ngIf="auth.isAuthenticated()">Sign out</button>
-          <span class="action-divider" aria-hidden="true" *ngIf="!auth.isAuthenticated()"></span>
-          <a routerLink="/" [queryParams]="{account:'register'}" *ngIf="!auth.isAuthenticated()">Register</a>
-          <a class="fashion-icon-link" routerLink="/wishlist" aria-label="Wishlist"><svg [lucideIcon]="icons.Heart" [size]="18"></svg></a>
-          <a class="fashion-icon-link fashion-bag" routerLink="/cart" [attr.aria-label]="'Shopping bag, ' + cart.count() + ' items'"><svg [lucideIcon]="icons.Bag" [size]="19"></svg><span>{{cart.count()}}</span></a>
-          <a class="admin-shortcut" *ngIf="isAdmin()" routerLink="/admin">Admin</a>
-        </div>
-      </div>
-      <nav class="fashion-nav" aria-label="Shop by division">
-        <a *ngFor="let category of fashionCategories()" [routerLink]="['/category', category.id]" routerLinkActive="active">{{category.name}}</a>
-        <a routerLink="/explore" [queryParams]="{sort:'new'}" routerLinkActive="active">New In</a>
-        <a routerLink="/explore" [queryParams]="{sale:true}" routerLinkActive="active" class="sale-link">Sale</a>
-      </nav>
-    </header>
-    <router-outlet></router-outlet>
-    <div class="toast" *ngIf="toast.message()">{{toast.message()}}</div>
-    <footer class="fashion-footer" *ngIf="!hideFooter()">
-      <div class="footer-content">
-        <a class="fashion-brand footer-wordmark" routerLink="/"><span class="brand-dot"></span>Near Fashion</a>
-        <nav class="footer-column" aria-label="Shop"><h2>Shop</h2><a routerLink="/explore">New In</a><a *ngFor="let category of fashionCategories()" [routerLink]="['/category',category.id]">{{category.name}}</a></nav>
-        <nav class="footer-column" aria-label="Help"><h2>Help</h2><a routerLink="/">Shipping</a><a routerLink="/">Returns</a><a routerLink="/">Size guide</a><a routerLink="/orders">My orders</a></nav>
-        <nav class="footer-column" aria-label="Account"><h2>Account</h2><a routerLink="/" [queryParams]="{account:'login'}">Sign in</a><button type="button" *ngIf="auth.isAuthenticated()" (click)="account()">Sign out</button><a routerLink="/">Privacy</a><a routerLink="/">Terms</a><a *ngIf="isAdmin()" routerLink="/admin">Admin dashboard</a></nav>
-      </div>
-      <div class="footer-bottom"><span>© 2026 Near Fashion. All prices in USD.</span><span>Visa · Mastercard · PayPal · Apple Pay</span></div>
-    </footer>
-  `,
-  styles: [`
-    :host{display:block;min-height:100vh;background:var(--cream);color:var(--text);font-family:Inter,Arial,sans-serif}
-    .ann-ticker{height:43px;background:var(--ink-900);color:var(--cream);position:relative;z-index:40;overflow:hidden;font:400 12.5px/1.6 Inter,Arial,sans-serif;letter-spacing:.05em}
-    .ann-window{height:40px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 64px, #000 calc(100% - 64px),transparent)}
-    .ann-track{display:flex;align-items:center;width:max-content;height:100%;animation:anntick 36s linear infinite}
-    .ann-ticker:hover .ann-track,.ann-ticker:focus-within .ann-track{animation-play-state:paused}
-    .ann-group{height:100%;display:flex;align-items:center;flex:none;white-space:nowrap}
-    .ann-tag{font-size:15px;margin:0 17px 0 36px}.ann-message{display:inline-flex;align-items:center}.ann-separator{height:18px;width:1px;background:color-mix(in srgb,var(--cream) 26%,transparent);margin:0 36px}
-    .ann-short{display:none}.ann-gradient{height:3px;background:linear-gradient(90deg,var(--text-strong) 0%,var(--wine) 58%,var(--gold) 100%)}
-    @keyframes anntick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    .fashion-header{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--border)}
-    .fashion-header-main{height:75px;max-width:1320px;margin:auto;padding:0 24px;display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;align-items:center;gap:30px;border-bottom:1px solid var(--border)}
-    .fashion-brand{display:inline-flex;align-items:center;gap:9px;color:var(--text-strong);text-decoration:none;font:600 19px/1 Fraunces,Georgia,'Times New Roman',serif;white-space:nowrap}
-    .brand-dot{width:9px;height:9px;background:var(--wine);border-radius:50%;flex:none}
-    .fashion-search{height:44px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--text-muted)}
-    .fashion-search input{width:100%;min-width:0;border:0;outline:0;background:var(--surface-2)!important;color:var(--text);font:400 13.5px Inter,Arial,sans-serif}.fashion-search input::placeholder{color:var(--text-muted);opacity:1}
-    .fashion-actions{display:flex;align-items:center;justify-content:flex-end;gap:15px;white-space:nowrap;font:400 12.5px Inter,Arial,sans-serif}
-    .fashion-actions a,.fashion-actions button{padding:0;border:0;background:none;color:var(--text-muted);text-decoration:none;cursor:pointer;font:inherit;transition:color 120ms ease}
-    .fashion-actions a:hover,.fashion-actions button:hover{color:var(--wine)}.action-divider{height:16px;width:1px;background:var(--border);margin-inline-start:-8px;margin-inline-end:-8px}
-    .fashion-actions .fashion-icon-link{position:relative;display:grid;place-items:center;width:24px;height:30px;color:var(--text-strong)}
-    .fashion-bag span{position:absolute;top:-1px;inset-inline-end:-5px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;display:grid;place-items:center;border-radius:50%;background:var(--wine);color:var(--cream);font-size:10px;font-weight:700}
-    .admin-shortcut{color:var(--wine)!important}
-    .fashion-nav{height:48px;max-width:1320px;margin:auto;padding:0 24px;display:flex;align-items:stretch;gap:28px;overflow:auto;scrollbar-width:none}.fashion-nav::-webkit-scrollbar{display:none}
-    .fashion-nav a{position:relative;display:flex;align-items:center;flex:none;color:var(--text-strong);text-decoration:none;text-transform:uppercase;font:700 12.5px/1 Inter,Arial,sans-serif;letter-spacing:.14em;transition:color 120ms ease}
-    .fashion-nav a:hover,.fashion-nav a.active{color:var(--wine)}.fashion-nav a.active:after{content:'';position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--wine)}.fashion-nav .sale-link{color:var(--sale)}
-    .fashion-footer{min-height:319px;box-sizing:border-box;padding:44px max(24px,calc((100vw - 1320px)/2));background:var(--ink-900);color:var(--cream)}
-    .footer-content{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;min-height:205px}
-    .footer-wordmark{color:var(--cream);margin-top:3px}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.footer-column h2{margin:0 0 8px;color:var(--cream);font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.footer-column a,.footer-column button{padding:0;border:0;background:none;color:var(--cream-2);text-decoration:none;text-align:start;font:400 16px/1.65 Inter,Arial,sans-serif;cursor:pointer;transition:color 120ms ease}.footer-column a:hover,.footer-column button:hover{color:var(--gold)}
-    .footer-bottom{min-height:38px;padding-top:14px;border-top:1px solid var(--ink-700);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;color:var(--cream-2);font:400 12px/1.5 Inter,Arial,sans-serif}
-    .toast{position:fixed;inset-inline-start:22px;bottom:24px;z-index:100;padding:12px 17px;background:var(--ink-900);color:var(--cream);border-inline-start:3px solid var(--wine);font-size:13px}
-    a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
-    :host a:hover,:host button:hover{box-shadow:none!important;transform:none!important}
-    @media(max-width:860px){.ann-ticker{height:39px;font-size:11px;letter-spacing:.02em}.ann-window{height:36px;mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}.ann-tag{margin-inline-start:20px}.ann-separator{margin-inline:20px}.ann-full{display:none}.ann-short{display:inline}.fashion-header-main{height:107px;padding:9px 18px 10px;grid-template-columns:1fr auto;grid-template-rows:40px 44px;gap:8px 12px}.fashion-brand{grid-column:1;grid-row:1}.fashion-actions{grid-column:2;grid-row:1;gap:12px}.fashion-search{grid-column:1/-1;grid-row:2}.fashion-nav{height:45px;padding:0 18px;gap:24px}.footer-content{grid-template-columns:1fr 1fr;gap:28px 22px}.fashion-footer{padding:32px 18px}.footer-wordmark{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding-top:12px}.footer-column{gap:6px}}
-    @media(max-width:420px){.fashion-actions{gap:9px}.fashion-actions{font-size:11px}.fashion-brand{font-size:18px}.fashion-nav{gap:20px}}
-    @media(prefers-reduced-motion:reduce){.ann-window{overflow-x:auto;scrollbar-width:none;mask-image:none}.ann-window::-webkit-scrollbar{display:none}.ann-track{animation:none}.fashion-actions a,.fashion-actions button,.fashion-nav a,.footer-column a,.footer-column button{transition-duration:0ms}}
-  `]
+@Component({ selector: 'app-site-shell', standalone: true, imports: [CommonModule, FormsModule, RouterOutlet, RouterLink, RouterLinkActive, LucideDynamicIcon], template: `
+<div class="market-notice" role="region" aria-label="Market announcements"><div class="notice-track"><div class="notice-group"><span>EVERYDAY GOODS · THOUGHTFULLY CHOSEN <b>✦</b> FRESH FINDS · EASY BROWSING <b>✦</b> EVERYDAY ESSENTIALS <b>✦</b> NEW PICKS FOR YOUR HOME <b>✦</b> SHOP THE FULL MARKET <b>↗</b></span></div><div class="notice-group" aria-hidden="true"><span>EVERYDAY GOODS · THOUGHTFULLY CHOSEN <b>✦</b> FRESH FINDS · EASY BROWSING <b>✦</b> EVERYDAY ESSENTIALS <b>✦</b> NEW PICKS FOR YOUR HOME <b>✦</b> SHOP THE FULL MARKET <b>↗</b></span></div></div></div>
+<header class="market-header"><a class="brand" routerLink="/">near<span>fashion</span><b>.</b></a><div class="market-location"><svg [lucideIcon]="icons.MapPin" [size]="17"></svg><span><small>SHOPPING IN</small><strong>Online market</strong></span></div>
+<form class="market-search" (ngSubmit)="search()"><input name="search" [(ngModel)]="term" dir="auto" placeholder="Search products and categories" aria-label="Search products"><button type="submit" aria-label="Search"><svg [lucideIcon]="icons.Search" [size]="18"></svg></button></form>
+<a class="admin-quick-link" *ngIf="auth.user()?.roles?.includes('Admin')" routerLink="/admin">ADMIN</a><a class="profile-action" *ngIf="auth.isAuthenticated()" routerLink="/profile" [attr.aria-label]="'Profile for ' + (auth.user()?.fullName || 'account')"><svg [lucideIcon]="icons.UserRound" [size]="19"></svg><span><small>PROFILE</small><strong>{{ auth.user()?.fullName || 'Sign in again' }}</strong></span></a><a *ngIf="!isAdmin()" class="header-shortcut" routerLink="/wishlist" [attr.aria-label]="'Wishlist, ' + wishlist.count() + ' saved items'"><svg [lucideIcon]="icons.Heart" [size]="19"></svg><b>{{ wishlist.count() }}</b></a><a *ngIf="!isAdmin()" class="basket-action" routerLink="/cart" [attr.aria-label]="'Shopping cart, ' + cart.count() + ' items'"><span class="basket-icon"><svg [lucideIcon]="icons.ShoppingBag" [size]="22"></svg><b>{{ cart.count() }}</b></span><span><small>YOUR</small><strong>Basket</strong></span></a><button class="account-action" (click)="account()" [attr.aria-label]="auth.isAuthenticated() ? 'Sign out' : 'Sign in'"><svg [lucideIcon]="auth.isAuthenticated() ? icons.LogOut : icons.LogIn" [size]="19"></svg><span><small>{{ auth.isAuthenticated() ? 'ACCOUNT' : 'WELCOME' }}</small><strong>{{ auth.isAuthenticated() ? 'Sign out' : 'Sign in' }}</strong></span></button></header>
+<div class="mobile-nav-wrap"><button class="mobile-menu-toggle" type="button" (click)="mobileMenuOpen.update(open => !open)" [attr.aria-expanded]="mobileMenuOpen()" aria-controls="main-navigation" [attr.aria-label]="mobileMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'">{{mobileMenuOpen() ? '×' : '☰'}} <span>MENU</span></button>
+<nav id="main-navigation" class="market-nav" [class.mobile-open]="mobileMenuOpen()" aria-label="Shop by category"><a *ngFor="let category of fashionCategories()" [routerLink]="['/category', category.id]" routerLinkActive="active" (click)="closeMobileMenu()" dir="auto">{{category.name}}</a><a routerLink="/categories" routerLinkActive="active" (click)="closeMobileMenu()" dir="auto">Shop all</a></nav></div>
+<router-outlet></router-outlet><div class="toast" *ngIf="toast.message()">{{ toast.message() }}</div>
+<footer class="market-footer" *ngIf="!hideFooter()"><div class="footer-main"><div class="footer-brand-block"><a class="brand" routerLink="/">near<span>fashion</span><b>.</b></a><p>Everyday goods, thoughtfully chosen. Find your next favourite in the market.</p><span class="footer-tagline">GOOD FINDS · CLOSE TO HOME</span></div><nav class="footer-column" aria-label="Shop"><h2>SHOP</h2><a routerLink="/">Home</a><a routerLink="/categories">Categories</a><a routerLink="/explore">Products</a><a routerLink="/wishlist">Wishlists</a></nav><nav class="footer-column" aria-label="Your account"><h2>YOUR ACCOUNT</h2><a routerLink="/profile">My profile</a><a routerLink="/orders">My orders</a><a routerLink="/cart">Shopping cart</a><a *ngIf="auth.user()?.roles?.includes('Admin')" routerLink="/admin">Admin dashboard</a></nav><nav class="footer-column" aria-label="About Near Fashion"><h2>NEAR FASHION</h2><a routerLink="/" fragment="about-us">About us</a><a routerLink="/" fragment="what-we-serve">What we serve</a><span>Local discovery, made simple.</span></nav></div><div class="footer-bottom"><span>© {{currentYear}} Near Fashion</span><span>Created by <strong>Abdulrahman Shokhba</strong></span><a routerLink="/">BACK TO TOP ↑</a></div></footer>`, styles: [`
+:host{display:block;min-height:100vh;background:#f3f4f6;color:#17202a;font-family:Cairo,Tahoma,Arial,sans-serif}.market-notice{z-index:var(--z-header);height:29px;overflow:hidden;background:#111827;color:#d7dce2;padding:0 max(4%,calc((100vw - 1440px)/2));display:block;position:relative;font-size:8px;letter-spacing:.14em}.notice-track{display:flex;flex-flow:row nowrap;align-items:center;width:200vw;height:100%;animation:notice-marquee-loop 32s linear infinite;will-change:transform}.notice-group{display:flex;align-items:center;justify-content:center;flex:0 0 50%;width:50%;height:100%;box-sizing:border-box}.notice-group>span{white-space:nowrap}.notice-track b{color:#ff8a00;font-size:14px;margin:0 12px}.market-notice:hover .notice-track{animation-play-state:paused}@keyframes notice-marquee-loop{from{transform:translate3d(0,0,0)}to{transform:translateX(-50%)}}.market-notice b{color:#ff8a00;font-size:14px;margin-inline-start:7px}.market-header{position:relative;z-index:var(--z-header);min-height:76px;background:#17212b;color:#fff;padding:10px max(4%,calc((100vw - 1440px)/2));display:flex;align-items:center;gap:14px}.brand{font-size:23px;font-weight:850;letter-spacing:-1.3px;color:#fff;text-decoration:none;white-space:nowrap}.brand span{font-weight:400}.brand b{color:#ff8a00}.market-location{display:flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid #46515b;padding:8px;color:#ff9d32}.market-location span,.account-action span,.basket-action>span:last-child,.profile-action span{display:grid;gap:3px;color:#fff}.market-location small,.account-action small,.basket-action small,.profile-action small{font-size:7px;letter-spacing:.12em;color:#b9c0c6}.market-location strong,.account-action strong,.basket-action strong,.profile-action strong{font-size:10px}.market-search{height:39px;display:flex;align-items:center;flex:1;min-width:90px;background:#fff;margin:0}.market-search input{width:100%;min-width:0;padding:0 12px;border:0;outline:0;font-size:11px}.market-search button{width:85px;height:100%;margin:0;align-self:center;border:0;background:#ff941c;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}.market-search button span{font-size:9px;font-weight:700}.account-action,.basket-action,.profile-action{display:flex;align-items:center;gap:7px;padding:6px;border:1px solid transparent;background:transparent;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}.account-action:hover,.basket-action:hover,.profile-action:hover,.market-location:hover{border-color:#85909a}.header-shortcut{position:relative;color:#fff;padding:7px}.header-shortcut b,.basket-icon b{position:absolute;top:-8px;inset-inline-end:-8px;min-width:17px;height:17px;padding:0 4px;border-radius:12px;background:#ff8a00;color:#17212b;display:grid;place-items:center;font-size:9px}.header-shortcut b{top:0;inset-inline-end:-1px;min-width:15px;height:15px;font-size:8px}.basket-icon{position:relative}.market-nav{height:40px;background:#273647;display:flex;align-items:center;gap:3px;padding:0 max(4%,calc((100vw - 1440px)/2));overflow:auto;scrollbar-width:none}.market-nav a{height:31px;padding:0 12px;display:flex;align-items:center;gap:8px;border:1px solid transparent;color:#f7f8fa;text-decoration:none;font-size:10px;white-space:nowrap}.market-nav a svg{flex:none;color:#ffae53}.market-nav a:hover,.market-nav a.active{border-color:#fff}.market-footer{min-height:67px;padding:13px max(4%,calc((100vw - 1440px)/2));background:#17212b;display:flex;align-items:center;justify-content:space-between;gap:15px}.market-footer .brand{font-size:18px}.market-footer>span,.footer-links{display:flex;align-items:center;gap:15px}.footer-links a{font-size:8px;letter-spacing:.12em;color:#c4cbd1;text-decoration:none}.footer-links a:hover{color:#ff8a00}.toast{position:fixed;inset-inline-start:22px;bottom:24px;z-index:var(--z-toast);padding:13px 18px;background:#17212b;color:#fff;border-inline-start:4px solid #ff8a00;box-shadow:0 8px 24px #1113;font-size:12px;animation:toast-in .2s ease-out}@keyframes toast-in{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}@media(max-width:1100px){.market-header{gap:8px}.market-location{display:none}.profile-action strong{max-width:96px;overflow:hidden;text-overflow:ellipsis}}@media(max-width:760px){.market-notice{padding-inline:4%;font-size:7px}.market-header{padding:11px 4%;display:grid;grid-template-columns:1fr repeat(4,auto);gap:8px}.brand{font-size:21px}.market-search{grid-column:1/-1;grid-row:2;height:39px}.market-search button{width:45px}.market-search button span{display:none}.profile-action{grid-column:2;grid-row:1}.header-shortcut{grid-column:3;grid-row:1}.basket-action{grid-column:4;grid-row:1}.account-action{grid-column:5;grid-row:1}.account-action span,.basket-action>span:last-child{display:none}.profile-action span{display:grid;max-width:clamp(74px,22vw,130px)}.profile-action small{display:none}.profile-action strong{max-width:clamp(74px,22vw,130px);overflow:hidden;text-overflow:ellipsis;font-size:8px}.market-nav{padding:0 3%}.market-footer{padding:13px 4%;flex-wrap:wrap}.market-footer>span{font-size:6px}}.mobile-nav-wrap{position:relative;z-index:var(--z-dropdown)}@media(max-width:760px){.mobile-menu-toggle{display:flex;position:relative;z-index:var(--z-dropdown);width:100%;min-height:44px;align-items:center;gap:10px;padding:0 5%;border:0;background:#273647;color:#fff;text-align:start;font-size:23px;cursor:pointer}.mobile-menu-toggle span{font-size:10px;font-weight:700;letter-spacing:.12em}.market-nav{display:none;position:absolute;top:100%;inset-inline:0;z-index:var(--z-dropdown);height:auto!important;max-height:min(70vh,440px);overflow-x:hidden;overflow-y:auto;padding:8px 4%;flex-direction:column;align-items:stretch;gap:4px;background:#273647;box-shadow:0 12px 24px #11182740}.market-nav.mobile-open{display:flex}.market-nav a{flex:none;width:100%;min-height:42px;justify-content:flex-start;gap:0;padding:0 12px}.market-nav a>span{display:inline!important}.market-nav .nav-count{position:static;display:inline-grid;margin-inline-start:8px;min-width:16px;height:16px;border-radius:10px;background:#ff8a00;color:#17212b;place-items:center;font-size:9px}}`]
 })
 export class SiteShellComponent {
   readonly mobileMenuOpen=signal(false);
@@ -113,11 +28,12 @@ export class SiteShellComponent {
   readonly cart=inject(CartService); readonly wishlist=inject(WishlistService); readonly toast=inject(ToastService); readonly auth=inject(AuthService);
   private readonly catalog=inject(CatalogService);
   private readonly router=inject(Router);
-  constructor(){this.syncFooter(this.router.url);this.router.events.pipe(filter((event):event is NavigationEnd=>event instanceof NavigationEnd)).subscribe(event=>this.syncFooter(event.urlAfterRedirects));this.catalog.getCategories(500).subscribe({next:result=>{const order=['women','plus + curve','men','kids','nova sport'];this.fashionCategories.set(result.items.filter(category=>!category.parentCategoryId).sort((a,b)=>order.indexOf(a.name.trim().toLowerCase())-order.indexOf(b.name.trim().toLowerCase())))},error:()=>this.fashionCategories.set([])})}
+  constructor(){this.syncFooter(this.router.url);this.router.events.pipe(filter((event):event is NavigationEnd=>event instanceof NavigationEnd)).subscribe(event=>this.syncFooter(event.urlAfterRedirects));this.catalog.getCategories(20).subscribe({next:result=>this.fashionCategories.set(result.items),error:()=>this.fashionCategories.set([])})}
   private syncFooter(url:string){const path=url.split(/[?#]/)[0];this.hideFooter.set(path==='/admin'||path.startsWith('/admin/'))}
-  term='';
-  readonly icons={Search:LucideSearch,Bag:LucideShoppingBag,Heart:LucideHeart};
-  search(){this.router.navigate(['/explore'],{queryParams:{q:this.term||null}})}
-  isAdmin():boolean{return this.auth.user()?.roles?.some(role=>role.trim().toLowerCase()==='admin')??false}
+  readonly currentYear = new Date().getFullYear(); term='';
+  readonly icons={MapPin:LucideMapPin,Search:LucideSearch,UserRound:LucideUserRound,ShoppingBag:LucideShoppingBag,Heart:LucideHeart,ArrowUpRight:LucideArrowUpRight,LogIn:LucideLogIn,LogOut:LucideLogOut,Home:LucideHouse,Categories:LucideLayoutGrid,Products:LucidePackage,About:LucideInfo,Serve:LucideSparkles,Orders:LucideClipboardList};  search(){this.router.navigate(['/explore'],{queryParams:{q:this.term||null}})}
+  closeMobileMenu(){this.mobileMenuOpen.set(false)}
+  isAdmin():boolean{return this.auth.user()?.roles?.some(role=>role.trim().toLowerCase()==="admin")??false}
   account(){if(this.auth.isAuthenticated()){this.auth.logout();this.cart.clear();this.router.navigate(['/'])}else this.router.navigate(['/'],{queryParams:{account:'login',loginRequest:Date.now()}})}
 }
+

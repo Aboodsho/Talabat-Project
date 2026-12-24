@@ -1,4 +1,4 @@
-﻿using Core.Pagination;
+using Core.Pagination;
 using Core.Results;
 using Domain.Entities;
 using MediatR;
@@ -67,3 +67,4 @@ namespace Service.Features.Products.Queries.User.GetProducts
 //            return new PagedResult<Product>(items, filter.PageNumber, filter.PageSize, totalCount);
 // so i hold the return and get items from it and convert them into dto
 // and finally return =>   var result = new PagedResult<ProductDto>(dtoItems, pagedproducts.PageSize, pagedproducts.PageNumber, pagedproducts.TotalCount);
+

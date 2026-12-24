@@ -1,4 +1,4 @@
-﻿using Core.Pagination;
+using Core.Pagination;
 using Core.Results;
 using MediatR;
 using Service.DTOs.Products;
@@ -22,3 +22,4 @@ namespace Service.Features.Products.Queries.User.GetProducts
         public int PageSize { get; set; } = 20;
     }
 }
+

@@ -1,4 +1,4 @@
-﻿using Core.Pagination;
+using Core.Pagination;
 using Core.Results;
 using MediatR;
 using Service.DTOs.Category;
@@ -33,3 +33,4 @@ namespace Service.Features.Categories.Queries.GetCategories
 
     }
 }
+
