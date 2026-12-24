@@ -89,7 +89,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     .fashion-actions .fashion-icon-link{position:relative;display:grid;place-items:center;width:24px;height:30px;color:var(--text-strong)}
     .fashion-bag span{position:absolute;top:-1px;inset-inline-end:-5px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;display:grid;place-items:center;border-radius:50%;background:var(--wine);color:var(--cream);font-size:10px;font-weight:700}
     .admin-shortcut{color:var(--wine)!important}
-    .fashion-nav{height:48px;max-width:1320px;margin:auto;padding:0 24px;display:flex;align-items:stretch;gap:28px;overflow:auto;scrollbar-width:none}.fashion-nav::-webkit-scrollbar{display:none}
+    .fashion-nav{height:48px;max-width:1320px;margin:auto;padding:0 24px;display:flex;align-items:stretch;justify-content:center;gap:28px;overflow:auto;scrollbar-width:none}.fashion-nav::-webkit-scrollbar{display:none}
     .fashion-nav a{position:relative;display:flex;align-items:center;flex:none;color:var(--text-strong);text-decoration:none;text-transform:uppercase;font:700 12.5px/1 Inter,Arial,sans-serif;letter-spacing:.14em;transition:color 120ms ease}
     .fashion-nav a:hover,.fashion-nav a.active{color:var(--wine)}.fashion-nav a.active:after{content:'';position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--wine)}.fashion-nav .sale-link{color:var(--sale)}
     .fashion-footer{min-height:319px;box-sizing:border-box;padding:44px max(24px,calc((100vw - 1320px)/2));background:var(--ink-900);color:var(--cream)}
