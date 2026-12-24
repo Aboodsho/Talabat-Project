@@ -11,8 +11,8 @@ import { WishlistService } from '../../core/wishlist.service';
 import { AuthDialogComponent } from '../auth/auth-dialog.component';
 import { ProductCardComponent } from '../../shared/product-card.component';
 
-interface CategoryCard extends CategoryDto { icon: LucideIcon; tone: string; }
-interface HeroSlide { first: string; second: string; description: string; action: string; route: string; image: string; fragment?: string; }
+interface CategoryCard extends CategoryDto { icon: LucideIcon; tone: string; image: string; }
+interface HeroSlide { first: string; second: string; description: string; action: string; route: string; image: string; video?: string; fragment?: string; }
 
 @Component({
   selector: 'app-home', standalone: true, imports: [CommonModule, FormsModule, RouterLink, LucideDynamicIcon, ProductCardComponent],
@@ -55,7 +55,7 @@ export class HomeComponent implements OnDestroy {
     { number: '03', heading: 'Save your favourites and build an outfit at your pace.', detail: 'KEEP YOUR PICKS CLOSE · SHOP WITH EASE', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85' }
   ];
   readonly heroSlides: HeroSlide[] = [
-    { first: 'Find your next', second: 'favourite look.', description: 'Explore fresh outfits, everyday essentials, and standout pieces chosen for your wardrobe.', action: 'SHOP NEW ARRIVALS', route: '/explore', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=85' },
+    { first: 'Find your next', second: 'favourite look.', description: 'Explore fresh outfits, everyday essentials, and standout pieces chosen for your wardrobe.', action: 'SHOP NEW ARRIVALS', route: '/explore', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2200&q=85', video: 'https://videos.pexels.com/video-files/9512049/9512049-hd_1920_1080_25fps.mp4' },
     { first: 'Made for your', second: 'kind of moment.', description: 'Discover dresses, denim, matching sets, and easy layers for wherever the day takes you.', action: 'EXPLORE THE COLLECTION', route: '/categories', image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=85' },
     { first: 'Everyday style,', second: 'your way.', description: 'Save your favourite pieces and build a wardrobe that feels like your own.', action: 'SHOP THE EDIT', route: '/explore', image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=85' }
   ];
@@ -91,7 +91,7 @@ export class HomeComponent implements OnDestroy {
   loadCategories(): void {
     this.categoryError.set('');
     this.catalog.getCategories(20).subscribe({
-      next: result => this.categories.set(result.items.map(category => ({ ...category, icon: this.categoryIcon(category.name), tone: this.categoryTone(category.name) }))),
+      next: result => this.categories.set(result.items.map((category, index) => ({ ...category, icon: this.categoryIcon(category.name), tone: this.categoryTone(category.name), image: this.categoryImage(category.name, index) }))),
       error: () => this.categoryError.set('Category request failed.')
     });
   }
@@ -195,6 +195,20 @@ export class HomeComponent implements OnDestroy {
 
   productImage(product: ProductDto): string {
     return product.images?.[0] || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=560&q=80';
+  }
+
+  private categoryImage(name: string, index: number): string {
+    const images = [
+      'photo-1483985988355-763728e1935b', 'photo-1515886657613-9f3515b0c78f',
+      'photo-1543076447-215ad9ba6923', 'photo-1539109136881-3be0616acf4b',
+      'photo-1490481651871-ab68de25d43d', 'photo-1529139574466-a303027c1d8b',
+      'photo-1485230895905-ec40ba36b9bc', 'photo-1548624149-fc5b6c2e2c98',
+      'photo-1543163521-1bf539c55dd2', 'photo-1525507119028-ed4c629a60a3',
+      'photo-1576566588028-4147f3842f27'
+    ];
+    const key = name.toLowerCase();
+    const position = key.includes('dress') ? 1 : key.includes('jean') || key.includes('bottom') ? 2 : key.includes('top') ? 3 : key.includes('set') ? 4 : key.includes('jump') || key.includes('romper') ? 5 : key.includes('active') || key.includes('lounge') ? 6 : key.includes('jacket') || key.includes('coat') ? 7 : key.includes('shoe') ? 8 : key.includes('accessor') ? 9 : key.includes('lingerie') || key.includes('sleep') ? 10 : index % images.length;
+    return `https://images.unsplash.com/${images[position]}?auto=format&fit=crop&w=900&q=82`;
   }
 
   private categoryIcon(name: string): LucideIcon {
