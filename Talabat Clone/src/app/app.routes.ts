@@ -11,6 +11,7 @@ export const routes: Routes = [
     { path: 'product/:id', loadComponent: () => import('./pages/product/product-detail.component').then(m => m.ProductDetailComponent), title: 'Product — Near Fashion' },
     { path: 'cart', loadComponent: () => import('./pages/cart/cart.component').then(m => m.CartComponent), title: 'Your cart — Near Fashion' },
     { path: 'wishlist', loadComponent: () => import('./pages/wishlist/wishlist.component').then(m => m.WishlistComponent), title: 'Wishlist — Near Fashion' },
+    { path: 'size-guide', loadComponent: () => import('./pages/info/size-guide.component').then(m => m.SizeGuideComponent), title: 'Size guide — Near Fashion' },
     { path: 'orders', loadComponent: () => import('./pages/orders/orders.component').then(m => m.OrdersComponent), title: 'My orders — Near Fashion' },
     { path: 'admin', loadComponent: () => import('./pages/admin/admin-dashboard.component').then(m => m.AdminDashboardComponent), title: 'Admin dashboard — Near Fashion' },
     { path: 'profile', loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent), title: 'My profile — Near Fashion' },

@@ -2,7 +2,7 @@
   <main class="market-content">
     <section class="fashion-hero" aria-labelledby="hero-title">
       <div class="hero-frame">
-        <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" poster="assets/fashion/hero-poster.svg">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="assets/fashion/hero-poster.svg" (canplay)="startHeroPlayback($event)">
           <source src="assets/videos/fashion-hero.mp4" type="video/mp4">
         </video>
         <div class="hero-video-wash" aria-hidden="true"></div>
