@@ -11,12 +11,15 @@ export interface ProductDto {
   images: string[];
   isAvailable: boolean;
   stockQuantity?: number;
+  facets: string[];
 }
 
 export interface CategoryDto {
   id: string;
   name: string;
   description: string | null;
+  parentCategoryId: string | null;
+  sortOrder: number;
 }
 
 export interface PagedResult<T> {
@@ -31,12 +34,14 @@ export interface PagedResult<T> {
 export class CatalogService {
   constructor(private readonly http: HttpClient) {}
 
-  getProducts(pageSize = 12, searchTerm?: string, categoryId?: string, pageNumber = 1, minPrice?: number, maxPrice?: number): Observable<PagedResult<ProductDto>> {
+  getProducts(pageSize = 12, searchTerm?: string, categoryId?: string, pageNumber = 1, minPrice?: number, maxPrice?: number, facets?: string[], sortBy = 'relevance'): Observable<PagedResult<ProductDto>> {
     let params = new HttpParams().set('PageNumber', pageNumber).set('PageSize', pageSize);
     if (searchTerm?.trim()) params = params.set('SearchTerm', searchTerm.trim());
     if (categoryId) params = params.set('CategoryId', categoryId);
     if (minPrice !== undefined) params = params.set('MinPrice', minPrice);
     if (maxPrice !== undefined) params = params.set('MaxPrice', maxPrice);
+    if (facets?.length) params = params.set('Facet', facets.join(','));
+    if (sortBy && sortBy !== 'relevance') params = params.set('SortBy', sortBy);
     return this.http.get<PagedResult<ProductDto>>('/api/products', { params });
   }
 
@@ -47,3 +52,4 @@ export class CatalogService {
     return this.http.get<PagedResult<CategoryDto>>('/api/categories', { params });
   }
 }
+

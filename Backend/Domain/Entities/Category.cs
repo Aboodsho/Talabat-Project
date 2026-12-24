@@ -1,4 +1,4 @@
-﻿using Domain.Exceptions;
+using Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,9 @@ namespace Domain.Entities
     {
         public string Name { get; private set; }=default!;
         public string? Description { get; private set; }
+        public Guid? ParentCategoryId { get; private set; }
+        public Category? ParentCategory { get; private set; }
+        public int SortOrder { get; private set; }
         public DateTime? DeletedAt { get; private set; }
         public bool IsDeleted => DeletedAt is not null; // return true if DeletedAt has value , otherwise false
 
@@ -38,6 +41,14 @@ namespace Domain.Entities
             Description = description;
             MarkAsUpdated();
         }
+        public void SetTreePosition(Guid? parentCategoryId, int sortOrder)
+        {
+            if (parentCategoryId == Id)
+                throw new DomainException("Category.Parent_Invalid", "A category cannot be its own parent.");
+            ParentCategoryId = parentCategoryId;
+            SortOrder = Math.Max(0, sortOrder);
+            MarkAsUpdated();
+        }
          public void Delete()
         {
             if (IsDeleted) return;
@@ -52,3 +63,4 @@ namespace Domain.Entities
         }
     }
 }
+

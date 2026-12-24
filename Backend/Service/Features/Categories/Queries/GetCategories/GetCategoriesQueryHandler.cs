@@ -1,4 +1,4 @@
-﻿using Core.Pagination;
+using Core.Pagination;
 using Core.Results;
 using MediatR;
 using Service.DTOs.Category;
@@ -21,7 +21,7 @@ namespace Service.Features.Categories.Queries.GetCategories
         public async Task<Result<PagedResult<CategortDto>>> Handle(GetCategoriesQuery request, CancellationToken cancellationToken)
         {
             var categories = await _UOF.Categories.GetAllAsync(cancellationToken);
-            var dto=categories.Select(c=> new CategortDto { Id=c.Id,Name=c.Name,Description=c.Description})
+            var dto=categories.OrderBy(c => c.SortOrder).ThenBy(c => c.Name).Select(c=> new CategortDto { Id=c.Id,Name=c.Name,Description=c.Description,ParentCategoryId=c.ParentCategoryId,SortOrder=c.SortOrder })
                 .Skip((request.PageNumber - 1) * request.PageSize)
                 .Take(request.PageSize)
                 .ToList();
@@ -33,3 +33,4 @@ namespace Service.Features.Categories.Queries.GetCategories
 
     }
 }
+
