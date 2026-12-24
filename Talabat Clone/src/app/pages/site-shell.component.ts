@@ -61,7 +61,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
       <div class="footer-content">
         <a class="fashion-brand footer-wordmark" routerLink="/"><span class="brand-dot"></span>Near Fashion</a>
         <nav class="footer-column" aria-label="Shop"><h2>Shop</h2><a routerLink="/categories">Categories</a><a routerLink="/explore">Products</a><a *ngFor="let category of fashionCategories()" [routerLink]="['/category',category.id]">{{category.name}}</a></nav>
-        <nav class="footer-column" aria-label="Help"><h2>Help</h2><a routerLink="/">Shipping</a><a routerLink="/">Returns</a><a routerLink="/size-guide">Size guide</a><a routerLink="/orders">My orders</a></nav>
+        <nav class="footer-column" aria-label="Help"><h2>Help</h2><a routerLink="/size-guide">Size guide</a><a routerLink="/orders">My orders</a></nav>
         <nav class="footer-column" aria-label="Account"><h2>Account</h2><a routerLink="/" [queryParams]="{account:'login'}">Sign in</a><a routerLink="/wishlist">Wishlist</a><a routerLink="/cart">Cart</a><button type="button" *ngIf="auth.isAuthenticated()" (click)="account()">Sign out</button><a *ngIf="isAdmin()" routerLink="/admin">Admin dashboard</a></nav>
       </div>
       <div class="footer-bottom"><span>© 2026 Near Fashion. All prices in USD.</span><span>Visa · Mastercard · PayPal · Apple Pay</span></div>
