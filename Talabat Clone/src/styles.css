@@ -87,3 +87,4 @@ a{transition:color .18s ease,background-color .18s ease,border-color .18s ease,t
 
 
 @media(prefers-reduced-motion:reduce){.market-notice .notice-track{animation-duration:32s!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}.home-story .story-backgrounds img{transition-duration:1s!important}}
+:root{--bg:#FBF7F1;--surface:#FFFFFF;--surface-2:#F4EDE2;--border:#E3D5C3;--border-strong:#B39B7E;--ink-900:#1F1A15;--ink-800:#2A241E;--ink-700:#3A322A;--sand:#E8D9C5;--sand-soft:#F4EDE2;--sand-line:#E3D5C3;--sand-deep:#8A6B47;--wine:#7A1E2B;--wine-deep:#5E1621;--cream:#FBF7F1;--cream-2:#E4D6C2;--gold:#C0A06B;--text:#2E2721;--text-strong:#14100D;--text-muted:#6E6154;--text-disabled:#9A8974;--sale:#8E1B1F;--success:#1E6B45;--r-sm:2px;--r-md:3px;--r-pill:999px;--t-color:120ms ease;--t-dot:180ms ease;--t-slide:500ms cubic-bezier(.4,0,.2,1)}

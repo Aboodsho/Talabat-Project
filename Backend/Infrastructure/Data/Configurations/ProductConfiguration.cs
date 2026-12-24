@@ -19,7 +19,9 @@ namespace Infrastructure.Data.Configurations
             builder.Property(p=>p.CreatedAt).IsRequired();
             builder.Property(p => p.Name).IsRequired().HasMaxLength(200);
             builder.Property(p => p.Description).IsRequired(false).HasMaxLength(1000);
+            builder.Property(p => p.CatalogFacets).IsRequired().HasMaxLength(1200).HasDefaultValue("||");
             builder.Property(p => p.Price).IsRequired().HasPrecision(18, 2);
+            builder.Property(p => p.CompareAtPrice).HasPrecision(18, 2);
             builder.HasQueryFilter(p => p.DeletedAt == null);
             builder.Ignore(p => p.IsDeleted);
 

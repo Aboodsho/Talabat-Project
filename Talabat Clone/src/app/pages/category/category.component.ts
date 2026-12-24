@@ -54,7 +54,7 @@ export class CategoryComponent {
       this.categoryId = params.get('id') || '';
       this.searchTerm = '';
       this.maxPrice = this.ceiling;
-      this.catalog.getCategories(50).subscribe(result => this.name.set(result.items.find(category => category.id === this.categoryId)?.name || 'Category'));
+      this.catalog.getCategories(500).subscribe(result => this.name.set(result.items.find(category => category.id === this.categoryId)?.name || 'Category'));
       this.load(1);
     });
   }

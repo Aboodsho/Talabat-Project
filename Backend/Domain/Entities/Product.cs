@@ -13,7 +13,10 @@ namespace Domain.Entities
         public string Name { get; private set; }=default!;
         public string? Description { get; private set; }
         public  decimal Price { get; private set; }
+        public decimal? CompareAtPrice { get; private set; }
         public int StockQuantity { get; private set; }
+        // Pipe-delimited, normalized tokens (for example: |color:black|size:XS|fit:wide-leg|).
+        public string CatalogFacets { get; private set; } = "";
         public bool IsActive { get; private set; }=true;
         public DateTime? DeletedAt { get; private set; }
 
@@ -34,10 +37,11 @@ namespace Domain.Entities
 
         private Product() { }
 
-        public Product(string name, string? description, decimal price, int stockQuantity, Guid? categoryId)
+        public Product(string name, string? description, decimal price, int stockQuantity, Guid? categoryId, decimal? compareAtPrice = null)
         {
            SetName(name);
            SetPrice(price);
+           if (compareAtPrice.HasValue) SetCompareAtPrice(compareAtPrice.Value);
            
            Description = description;
            SetStock(stockQuantity); 
@@ -58,6 +62,13 @@ namespace Domain.Entities
             if (price <= 0)
                 throw new DomainException("product.invalid_price", "Product price must be greater than zero.");
             this.Price = price;
+            MarkAsUpdated();
+        }
+        public void SetCompareAtPrice(decimal? price)
+        {
+            if (price.HasValue && price.Value <= Price)
+                throw new DomainException("product.invalid_compare_at_price", "Compare-at price must be greater than the current price.");
+            CompareAtPrice = price;
             MarkAsUpdated();
         }
         public void SetStock(int quantity)
@@ -91,6 +102,15 @@ namespace Domain.Entities
         public void UpdateDescription(string? description)
         {
             this.Description = description;
+            MarkAsUpdated();
+        }
+
+        public void SetCatalogFacets(IEnumerable<string> facets)
+        {
+            CatalogFacets = "|" + string.Join("|", facets
+                .Where(value => !string.IsNullOrWhiteSpace(value))
+                .Select(value => value.Trim().ToLowerInvariant().Replace("|", ""))
+                .Distinct(StringComparer.Ordinal)) + "|";
             MarkAsUpdated();
         }
 

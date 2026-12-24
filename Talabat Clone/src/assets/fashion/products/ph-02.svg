@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" role="img" aria-label="Warm neutral fashion background">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#F4EDE2"/><stop offset="1" stop-color="#E8D9C5"/></linearGradient></defs>
+<rect width="600" height="760" fill="url(#bg)"/><path d="M470 0C340 100 390 200 520 300S610 480 470 600 370 700 420 760h180V0Z" fill="#FBF7F1" opacity=".8"/><path d="M60 630c120-38 250-38 370 0" fill="none" stroke="#B39B7E" stroke-width="2" opacity=".5"/>
+</svg>

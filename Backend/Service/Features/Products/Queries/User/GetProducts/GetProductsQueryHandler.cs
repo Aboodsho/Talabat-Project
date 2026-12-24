@@ -32,6 +32,8 @@ namespace Service.Features.Products.Queries.User.GetProducts
                 SearchTerm = request.SearchTerm,
                 MinPrice = request.MinPrice,
                 MaxPrice = request.MaxPrice,
+                Facet = request.Facet,
+                SortBy = request.SortBy,
                 IsActive=true,
                 PageNumber = request.PageNumber,
                 PageSize = request.PageSize
@@ -45,9 +47,11 @@ namespace Service.Features.Products.Queries.User.GetProducts
                 Name=p.Name,
                 Description=p.Description,
                 Price = p.Price,
+                CompareAtPrice = p.CompareAtPrice,
                 CategoryName=p.Category?.Name,
                 Images=p.Images.Select(i=>i.ImageUrl).ToList(),
                 IsAvailable=p.StockQuantity>0,
+                Facets=p.CatalogFacets.Split('|', StringSplitOptions.RemoveEmptyEntries),
             }).ToList();
 
             var result = new PagedResult<ProductDto>(dtoItems, pagedproducts.PageSize, pagedproducts.PageNumber, pagedproducts.TotalCount);

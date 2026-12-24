@@ -1,0 +1,4781 @@
+{
+  "meta": {
+    "sourceName": "Fashion Nova",
+    "sourceCurrency": "USD",
+    "targetCurrency": "EGP",
+    "conversionRate": 53.9,
+    "conversionRateDate": "2026-12-24",
+    "categoryCount": 30,
+    "productCount": 200
+  },
+  "categories": [
+    {
+      "id": "div-men",
+      "parentId": null,
+      "level": 1,
+      "name": "Men"
+    },
+    {
+      "id": "cat-mens",
+      "parentId": "div-men",
+      "level": 2,
+      "name": "Clothing"
+    },
+    {
+      "id": "cat-mens-tops",
+      "parentId": "div-men",
+      "level": 2,
+      "name": "Tops"
+    },
+    {
+      "id": "cat-mens-graphics",
+      "parentId": "div-men",
+      "level": 2,
+      "name": "Graphics"
+    },
+    {
+      "id": "cat-mens-jeans",
+      "parentId": "div-men",
+      "level": 2,
+      "name": "Jeans"
+    },
+    {
+      "id": "cat-mens-jackets-outerwear",
+      "parentId": "div-men",
+      "level": 2,
+      "name": "Jackets"
+    },
+    {
+      "id": "cat-mens-pants-1",
+      "parentId": "div-men",
+      "level": 2,
+      "name": "Pants"
+    },
+    {
+      "id": "div-women",
+      "parentId": null,
+      "level": 1,
+      "name": "Women"
+    },
+    {
+      "id": "cat-women",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Clothing"
+    },
+    {
+      "id": "cat-jeans",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Jeans"
+    },
+    {
+      "id": "cat-dresses",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Dresses"
+    },
+    {
+      "id": "cat-matching-sets",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Matching Sets"
+    },
+    {
+      "id": "cat-all-tops",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Tops"
+    },
+    {
+      "id": "cat-activewear-lounge",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Loungewear"
+    },
+    {
+      "id": "cat-jackets",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Jackets & Coats"
+    },
+    {
+      "id": "cat-sweaters",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Sweaters"
+    },
+    {
+      "id": "cat-shoes",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Shoes"
+    },
+    {
+      "id": "cat-bottoms",
+      "parentId": "div-women",
+      "level": 2,
+      "name": "Bottoms"
+    },
+    {
+      "id": "div-new-arrivals",
+      "parentId": null,
+      "level": 1,
+      "name": "New Arrivals"
+    },
+    {
+      "id": "cat-new-arrivals-women",
+      "parentId": "div-new-arrivals",
+      "level": 2,
+      "name": "Women"
+    },
+    {
+      "id": "cat-new-arrivals-men",
+      "parentId": "div-new-arrivals",
+      "level": 2,
+      "name": "Men"
+    },
+    {
+      "id": "cat-new-arrivals-kids",
+      "parentId": "div-new-arrivals",
+      "level": 2,
+      "name": "Kids"
+    },
+    {
+      "id": "cat-new-arrivals-nova-sport",
+      "parentId": "div-new-arrivals",
+      "level": 2,
+      "name": "Nova Sport"
+    },
+    {
+      "id": "cat-new-arrivals-accessories",
+      "parentId": "div-new-arrivals",
+      "level": 2,
+      "name": "Accessories"
+    },
+    {
+      "id": "div-kids",
+      "parentId": null,
+      "level": 1,
+      "name": "Kids"
+    },
+    {
+      "id": "cat-kids",
+      "parentId": "div-kids",
+      "level": 2,
+      "name": "Clothing"
+    },
+    {
+      "id": "cat-girls",
+      "parentId": "div-kids",
+      "level": 2,
+      "name": "Girls"
+    },
+    {
+      "id": "cat-boys",
+      "parentId": "div-kids",
+      "level": 2,
+      "name": "Boys"
+    },
+    {
+      "id": "cat-kids-nova-deals",
+      "parentId": "div-kids",
+      "level": 2,
+      "name": "NovaDeals"
+    },
+    {
+      "id": "cat-kids-sale",
+      "parentId": "div-kids",
+      "level": 2,
+      "name": "Sale"
+    }
+  ],
+  "products": [
+    {
+      "id": "p-9596208465",
+      "categoryId": "cat-women",
+      "name": "Supernatural High Rise Jeans - Dark Wash",
+      "productType": "Jeans",
+      "price": 1077.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/04-07-23Studio2_KJ_RL_14-39-05_21_BOE3_DarkWash_R_10178_DG.jpg?v=1681413885",
+      "colors": [
+        "Dark Wash"
+      ],
+      "sizes": [
+        "0",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "14 Plus",
+        "15",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "The world won't believe the effects of these butt-lifting, curve hugging, high rise jeans in a clean and classic wash. Available In Dark Wash. Available In Regular 31\" Inseam and Tall 34\" Inseam Skinny Jean Medium Stretch 5 Pocket 11\" High Rise Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique 66% Cotton 22% Polyester 10%..."
+    },
+    {
+      "id": "p-1321785491580",
+      "categoryId": "cat-jeans",
+      "name": "Crossover Straight Leg Jeans - Light Blue Wash",
+      "productType": "Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/06-17-22Studio1_CE_MR_16-10-44_23_ZDJ1047_LightBlueWash_P_17853_KS_JF.jpg?v=1773909290",
+      "colors": [
+        "Light Blue Wash"
+      ],
+      "sizes": [
+        "00",
+        "0",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Black Wash And Light Blue Wash. Available in Regular 32\" Inseam and Tall 35\" Inseam. Straight Leg Jean Non-Stretch Denim Crossover Waistband 5 Pocket 11.5\" High Rise Runs Big, Shop One Size Down Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6540653887612",
+      "categoryId": "cat-dresses",
+      "name": "Liliana Lace Micro Mini Dress - Black",
+      "productType": "Dresses",
+      "price": 2694.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-27-24_S2_7_KSWD3111701G_Black_P_ID_RL_13-56-49_9764_PXF.jpg?v=1711742232",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Available In Black, Chocolate And Red. Lace Micro Mini Dress Sweetheart Neck Underwire Cut Out Hardware Tie Back Lace Up Detail Lined Stretch Length = 30\" Tall is 2\" Longer Than Regular Length Disclaimer: Design Placement Will Vary 92% Nylon 8% Elastane Lining; 100% Polyester Imported"
+    },
+    {
+      "id": "p-6545480974460",
+      "categoryId": "cat-matching-sets",
+      "name": "Leora Laced Leopard Capri Set - Black/combo",
+      "productType": "Matching Sets",
+      "price": 2424.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/02-18-26_S7_28_V125MS06239_Blackcombo_ZSR_KF_PC_14-36-09_72966_PXF.jpg?v=1771625652",
+      "colors": [
+        "Black/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black/combo. 2 Piece Ensemble Halter Top And Capri Set Stretch 21\" Inseam Top And Pant Lining Elastic Waistband Disclaimer: Print Placement Will Vary. Self: 92% Nylon 8% Spandex Lining: 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538944217212",
+      "categoryId": "cat-all-tops",
+      "name": "Amber Trench Coat - Taupe",
+      "productType": "Jackets & Coats",
+      "price": 3772.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-25-2024__462_Amber_Trench_Coat_Taupe_LA.jpg?v=1734993167",
+      "colors": [
+        "Taupe"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black/combo, Chocolate And Taupe. Faux Wool Trench Coat Fur Trim Pockets Lined Shell: 100% Polyester Faux Fur: 100% Polyester Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1319478034556",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Relaxed Vibe Joggers - Black",
+      "productType": "Pants",
+      "price": 646.8,
+      "compareAtPrice": 1346.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/10-14-22Studio7_ME_RL_10-36-57_3_P100_Black_P_0909__SG.jpg?v=1670881626",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey, Marled Black, Navy, Olive, Pink, Plum And Red. Fleece Jogger Drawstring/Elasticized Waistband Mid-Rise Functional Front & Back Pockets Elasticized Ankle Hem Pair With Our \"Relaxed Vibe Solid Hoodie\" 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546761056380",
+      "categoryId": "cat-jackets",
+      "name": "Soft Era Faux Fur Coat - Chocolate",
+      "productType": "Luxe",
+      "price": 15091.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/GW26K8186_Chocolate_JR_V1.jpg?v=1795213330",
+      "colors": [
+        "Chocolate"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Available In Chocolate. Faux Fur Coat Long Sleeve Collared Pockets Front Hook And Eye Closures Lined Non Stretch Shell: 100% Polyester Lining: 100% Polyester Imported"
+    },
+    {
+      "id": "p-1320702902396",
+      "categoryId": "cat-sweaters",
+      "name": "Love Craze Cropped Sweater - Cream",
+      "productType": "Sweaters",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/10-03-19_Studio_2_DV_ES_13-41-21_35__FL19G165_Cream_36849_WG.jpg?v=1663618138",
+      "colors": [
+        "Cream"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Cream. Cropped Wrap Sweater Long Sleeve Tie Front Stretch Self: 50% Viscose 28% Polyester 22% Nylon Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545371496572",
+      "categoryId": "cat-shoes",
+      "name": "Steve Madden Larina Satin Pumps - Black",
+      "productType": "Shoes",
+      "price": 4527.6,
+      "compareAtPrice": 6465.31,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/12-10-25_S2_32_LARINAS_Black_KJ_MR_15-23-04_1066_PXF_WG.jpg?v=1765759042",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "5.5",
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10"
+      ],
+      "description": "Available In Black, Hot Pink, Light Blue And Tan. 4 inch heel height Textile upper material Synthetic lining Synthetic sock Synthetic sole Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-9843890897",
+      "categoryId": "cat-bottoms",
+      "name": "Victoria High Waisted Dress Pants - Black",
+      "productType": "Pants",
+      "price": 1078.0,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/VictoriaHighWaistedDressPants-Black_MER_d0d9beb8-40a0-431d-a161-079cc4a0c2d7.jpg?v=1718232603",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Kick butt, take names. Our Victoria High-Waisted Dress Pants in Black feature a high-rise, crepe-knit design with a pintuck detail down the front of both legs. Guaranteed to keep you looking as fancy as you are fierce. Available In Black, Burgundy, Caffe, Charcoal, Chocolate, Hunter Green, Navy, Oatmeal, Periwinkle, Royal, Taupe, Turquoise And..."
+    },
+    {
+      "id": "p-1320645492860",
+      "categoryId": "cat-mens",
+      "name": "DeAngelo Turtleneck Sweater - Black",
+      "productType": "Mens Sweaters",
+      "price": 539.0,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/1TACR1004S_Black_JR_V1.jpg?v=1791222664",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Chocolate, Hunter And Off White. Turtleneck Long Sleeve Ribbed Cuff And Bottom Hem 100% Acrylic Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546637226108",
+      "categoryId": "cat-mens-tops",
+      "name": "2pac Oversized Muscle Tee - Black",
+      "productType": "Mens Screen Tops",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/31781978_Black_JR_V1.jpg?v=1786038871",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "description": "Available In Black. Crew Neck Sleeveless Screen Print Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6536998060156",
+      "categoryId": "cat-mens-graphics",
+      "name": "C'est La Vie Short Sleeve Tee - Multi Color",
+      "productType": "Mens Tees & Tanks",
+      "price": 1077.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-08-22Studio6_DD_SS_10-52-00_23_CKTS7966_MultiColor_1635_PLUS_KS_FL_1_Front_MWA_PI.jpg?v=1797980283",
+      "colors": [
+        "Multi Color"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'1 Wearing Large Big & Tall: Height 6'3 - Wearing XXXL Available In Multi Color. Crew Neck Short Sleeve Print Screen Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537687826556",
+      "categoryId": "cat-mens-jeans",
+      "name": "The Individual Ripped Straight Jeans - Medium Blue Wash",
+      "productType": "Mens Jeans",
+      "price": 1347.5,
+      "compareAtPrice": 2424.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-01-26_S1_8_VKSP23007_MediumBlueWash_ZSR_JG_PC__7-41_AM_0049-10_SG_SG.jpg?v=1793389569",
+      "colors": [
+        "Medium Blue Wash"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Medium Blue Wash. Model Height: 6'4 - Waist: 34 Big and Tall Height : 6'3 - Waist: 42 Straight Fit Rigid Denim 5 Pocket Zip Fly Button Closure Open Hem Disclaimer: Due To The Distressing Process, and Wash Process, Each Garment Is Unique. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1322362470524",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Ashton Essential Bomber Jacket - Black",
+      "productType": "Mens Jackets",
+      "price": 1563.1,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/12-30-20Studio3_BL_TB_14-52-31_82_FNMM45PL_Black_0735_NT.jpg?v=1703014858",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "NEW IMPROVED FIT Available In Black, Brown And Burgundy. Model Height: 6'2 - Wearing Large Big and Tall: Height 6'3- Wearing XXXL Ribbed Collar Cuff Front Button Closure Side Hand Pockets Ribbed Cuff And Bottom Hem Lined Shell: 100% Polyester Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537765552252",
+      "categoryId": "cat-mens-pants-1",
+      "name": "Show Up Slim Slit Pants - Green",
+      "productType": "Mens Pants",
+      "price": 970.2,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-16-25_S7_8_NSKB4516_Green_ZSR_KJ_DJ_11-19-20_108777_PXF.jpg?v=1745012644",
+      "colors": [
+        "Green"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'1 - Waist: 32 - Wearing Large Big & Tall: Height 6'5 - Waist 42 - Wearing XXXL Available In Black, Burgundy, Butter Yellow, Chocolate, Green, Grey, Light Blue, Navy, Off White, Red, Sage, Stone And White. Slim Fit Elastic Waist Band Drawstring Side Hand Pockets 96% Polyester, 4% Elastane Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1322724950140",
+      "categoryId": "cat-kids",
+      "name": "Mini Trust Nobody Short Sleeve Tee - Black",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 1077.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/MiniTrustNobodyShortSleeveTee-Black_mer_4.jpg?v=1648587364",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Black. Crew Neck Short Sleeve Biggie Graphic Trust Nobody Verbiage Mommy And Me Trust Nobody Biggie Top Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Item Is Unique 100% Cotton Imported"
+    },
+    {
+      "id": "p-6541197574268",
+      "categoryId": "cat-girls",
+      "name": "Mini Lil Ridah Fleece Pant Set - Pink",
+      "productType": "Kids Sets",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-05-24_S6_45_RG3S26_Pink_RA_AP_15-29-12_52084_CM.jpg?v=1725664637",
+      "colors": [
+        "Pink"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "6X",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Pink. Matching Pant Set Long Sleeve Zip Up Hoodie Jogger Front Pockets Patchwork Sherpa Lining Side Pockets On Jogger 100% Polyester Model Wears Size 10 Imported"
+    },
+    {
+      "id": "p-6539010998396",
+      "categoryId": "cat-boys",
+      "name": "Mini Stretch Denim Rip And Repair Moto Skinny Jeans - Blue Wash",
+      "productType": "Kids Pants & Jeans",
+      "price": 808.5,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-17-24_S5_29_PFD70224CN_BlueWash_P_RA_IM_13-27-21_29922_CM.jpg?v=1721324315",
+      "colors": [
+        "Blue Wash"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "description": "Available In Blue Wash And Navy Wash. Denim Jeans Skinny 5 Pocket Moto Detail Rip And Repair Stretch Button Closure Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. 81% Cotton 17% Polyester 2% Elastane Imported"
+    },
+    {
+      "id": "p-6536443166844",
+      "categoryId": "cat-kids-nova-deals",
+      "name": "Mini Chelsea Biker Short Set - Magenta",
+      "productType": "Kids Sets",
+      "price": 808.5,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/MiniChelseaBikerShortSet-Magenta_mer.jpg?v=1648056082",
+      "colors": [
+        "Magenta"
+      ],
+      "sizes": [
+        "2",
+        "2/3",
+        "3",
+        "4",
+        "4/5",
+        "5",
+        "6",
+        "6/6X",
+        "7",
+        "7/8",
+        "8",
+        "10",
+        "10/12",
+        "12",
+        "14/16"
+      ],
+      "description": "Available In Black, Chocolate, Magenta And Mint. Mineral Wash Short Set Short Sleeve Biker Short Elastic Waist Stretch Mommy And Me Chelsea Biker Short Set Disclaimer: Due To The Specialized Wash Process Each Garment Is Unique Top And Bottom: 95% Polyester 5% Spandex Imported"
+    },
+    {
+      "id": "p-6536412627068",
+      "categoryId": "cat-kids-sale",
+      "name": "Mini Sunshine Tiered Dress - Yellow",
+      "productType": "Kids Dresses",
+      "price": 268.42,
+      "compareAtPrice": 1346.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/MiniSunshineTieredDress-Yellow_mer_3.jpg?v=1651179974",
+      "colors": [
+        "Yellow"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10"
+      ],
+      "description": "Available In Yellow. Tiered Mini Dress Puff Sleeve Stretch 95% Cotton 5% Spandex Imported"
+    },
+    {
+      "id": "p-6545342300284",
+      "categoryId": "cat-new-arrivals-women",
+      "name": "Cotton Jersey Long Sleeve Cropped Top - Iris",
+      "productType": "Nova Sport Tops",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-25-26_S9_PM_22_B12503SP1320_Iris_JG_IM_18-45-49_0679-1_ES_ES_ES_CM_JA.jpg?v=1776178811",
+      "colors": [
+        "Iris"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black Cherry, Bright White, Charcoal, Dusty Lavender, Iris, Midnight Teal, Moss, Navy, Plum Noir And Taupe. Cotton Jersey Cropped 17.5\" Length From HPS 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545448337532",
+      "categoryId": "cat-new-arrivals-men",
+      "name": "CoreNylon 32″ Front Snap Active Pants - Merlot",
+      "productType": "Mens Nova Sport Bottoms",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-31-26_S7_70_B125MSB2203_Merlot_AB_MC_15-21-14_60404-5_EH_ES_ES_SG_JA.jpg?v=1776189419",
+      "colors": [
+        "Merlot"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Merlot, Soft Indigo, Steel And Taupe. Core Nylon Front Snap Closure Zippered Front Pockets Zippered Back Pocket 32\" Inseam Standard Fit Self/Lining: 100% Nylon Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545937596540",
+      "categoryId": "cat-new-arrivals-kids",
+      "name": "Mini Stole Your Toys Fleece Jogger Set - Pink",
+      "productType": "Kids Sets",
+      "price": 1078.0,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/ZDKWNMB10218SET_Pink_V1.jpg?v=1783532468",
+      "colors": [
+        "Pink"
+      ],
+      "sizes": [
+        "2",
+        "2/3",
+        "3",
+        "4",
+        "4/5",
+        "5",
+        "6",
+        "6/6X",
+        "7",
+        "7/8",
+        "8",
+        "10",
+        "10/12",
+        "12",
+        "14",
+        "14/16",
+        "16"
+      ],
+      "description": "Available In Nude, Orange, Pink And Red. 2 Piece Ensemble Pullover Hoodie Long Sleeve Kangaroo Pocket Jogger Pants With Pockets Fleece Self : 60% Cotton 40% Polyester Model Wears Size 10/12 Mommy and Me Takedown Of \"Stole Your Boyfriend's Oversized Hoodie\" and \"Stole Your Boyfriend's Oversized Jogger\" Imported"
+    },
+    {
+      "id": "p-6547100369020",
+      "categoryId": "cat-new-arrivals-nova-sport",
+      "name": "CoreFleece Relaxed Straight Leg Sweat Pant - Smokey Olive",
+      "productType": "Mens Nova Sport Bottoms",
+      "price": 2371.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-18-26_S2_PM_33_B426MSB2207_SmokeyOlive_JG_AM_17-54-46_2148435-12_PI_BH.jpg?v=1796413665",
+      "colors": [
+        "Smokey Olive"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Heather Grey, Lunar Dust, Smokey Olive And Stone. Core Fleece Elastic Waist With Internal Drawcord 31\" Inseam Straight Leg Two Side Pockets Back Pocket 450 GSM 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539613667452",
+      "categoryId": "cat-new-arrivals-accessories",
+      "name": "Eleni Handbag - Gold",
+      "productType": "Handbags",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-18-23STUDIO10_CXB_09-54-49_14_BAGAPRIL2206_Gold_0030_ES.jpg?v=1752531030",
+      "colors": [
+        "Gold"
+      ],
+      "sizes": [
+        "OS"
+      ],
+      "description": "Available In Gold, Silver And White. Shoulder Bag Top Zip Closure Layered Design Knot Detail Self: 100% Polyurethane Lining: 100% Polyester Imported"
+    },
+    {
+      "id": "p-1318547292284",
+      "categoryId": "cat-women",
+      "name": "Gift Card",
+      "productType": "Gift Cards",
+      "price": 539.0,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/Gift_Card.png?v=1794511955",
+      "colors": [],
+      "sizes": [
+        "$10.00",
+        "$15.00",
+        "$25.00",
+        "$50.00",
+        "$75.00",
+        "$100.00",
+        "$200.00",
+        "$250.00",
+        "$300.00",
+        "$500.00"
+      ],
+      "description": "Shopping for someone else but not sure what to give them? Give them the gift of choice with a Fashion Nova Gift Card. Gift cards are delivered by email and contain instructions to redeem them at checkout. Our gift cards have no additional processing fees. No promotional discounts, coupons, or offers may be applied to purchase a Fashion Nova gift..."
+    },
+    {
+      "id": "p-6537804284028",
+      "categoryId": "cat-jeans",
+      "name": "Sneak Attack Non Stretch Camo Cargo Jean - Taupe/combo",
+      "productType": "Jeans",
+      "price": 2424.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/02-17-23Studio2_RM_RL_15-37-13_44_AD04FN_TaupeCombo_6898_DG.jpg?v=1735243223",
+      "colors": [
+        "Taupe/combo"
+      ],
+      "sizes": [
+        "0",
+        "00",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Taupe/combo. Cargo Jean Low Stretch Camo Print Cargo Pockets 32.5\" Inseam 11\" High Rise Disclaimer: Print Placement May Vary. Self: 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538091430012",
+      "categoryId": "cat-dresses",
+      "name": "Stone Cold Mesh Mini Dress - Orange/combo",
+      "productType": "Dresses",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/02-03-23Studio2_KJ_RL_12-09-17_14_D40319_Orangecombo_0015_EH.jpg?v=1675896400",
+      "colors": [
+        "Orange/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Orange/combo. Mesh Mini Dress One Shoulder Long Sleeve Ruched w/ Drawstring Open Back Lined Stretch Disclaimer Print Placement May Vary Shell: 95% Polyester 5% Spandex Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545620795516",
+      "categoryId": "cat-matching-sets",
+      "name": "Andrea Mini Skirt Set - Black",
+      "productType": "Matching Sets",
+      "price": 2694.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/02-10-26_S1_24_B125MS0715_Black_JG_AC_14-33-05_5168_BH_CM_CM.jpg?v=1771028734",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. 2 Piece Ensemble Long Sleeve Top and Ruched Mini Skirt Set Elastic Waistband Hardware Detail Lined Side Zipper On Skirt Top And Bottom Self: 97% Polyester 3% Spandex Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541463453820",
+      "categoryId": "cat-all-tops",
+      "name": "Caught In Spotlight Faux Leather Trench - Chocolate",
+      "productType": "Jackets & Coats",
+      "price": 3233.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-25-24_S1_21_700868_Chocolate_P_KJ_DO_11-47-12_158496_PXF_588720f9-68fb-44e2-a13b-0e3b41ea5bae.jpg?v=1789076843",
+      "colors": [
+        "Chocolate"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Chocolate. Trench Coat Collar Long Sleeve Faux Leather Fur Trim Belted Fully Lined Self: 100% Viscose with Polyurethane Coating Faux Fur: 100% Polyester Lining: 100% Polyester Filling: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1318817988732",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Stole Your Boyfriend's Oversized Jogger - Black",
+      "productType": "Pants",
+      "price": 754.6,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/10-13-22Studio7_ME_RL_15-03-25_21_WNMB10218_Black_P_20824_WG.jpg?v=1665705454",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Chocolate, Heather Grey, Nude, Olive, Pink, Red, Sage And White. Oversized Fit Jogger With Drawstring Pockets 80% Cotton 20% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6543981838460",
+      "categoryId": "cat-jackets",
+      "name": "Giselle Faux Fur Coat - Brown/combo",
+      "productType": "Luxe",
+      "price": 14013.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-18-25_S5_28_25GWY1284_Browncombo_ZSR_AE_AC_13-44-33_22670_PXF.jpg?v=1763588974",
+      "colors": [
+        "Brown/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Brown/combo. Faux Fur Coat Long Sleeve Collared Front Hook And Eye Closure Lined Non Stretch Shell: 100% Polyester Lining: 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1321970630780",
+      "categoryId": "cat-sweaters",
+      "name": "Madison Stripe Cropped Cardigan - Ivory/combo",
+      "productType": "Sweaters",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/08-03-20Studio4_BR_CP_10-25_1_90486N_Ivory_42387_JK.jpg?v=1633041185",
+      "colors": [
+        "Ivory/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black/White And Ivory/combo. Cardigan Sweater Chevron Stripe Button Front Bubble Sleeve Contrast Trim Cropped Disclaimer: Stripe Pattern May Vary Self :50% Viscose 28% Polyester 22% Nylon Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6547631079548",
+      "categoryId": "cat-shoes",
+      "name": "Timberland Linden Woods 6 Inch Waterproof Boots - Wheat",
+      "productType": "Shoes",
+      "price": 7546.0,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-23-26_S6_15_TB1A161G231_Wheat_KJ_JS_14-23-06_39595_PXF.jpg?v=1793221827",
+      "colors": [
+        "Wheat"
+      ],
+      "sizes": [
+        "5.5",
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "10",
+        "11"
+      ],
+      "description": "0\" Flat Heel Available In Wheat. Booties Lace Up Upper made with waterproof Premium Timberland® leather ReBOTL™ fabric lining containing at least 50% recycled plastic OrthoLite® footbed Round Toe Imported"
+    },
+    {
+      "id": "p-5227711398012",
+      "categoryId": "cat-bottoms",
+      "name": "Call It Even Wide Leg Dress Pants - Black",
+      "productType": "Pants",
+      "price": 970.2,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/02-12-21Studio1_RT_ON_14-05-29_15_LBP22850_Black_3721_NT.jpg?v=1667864807",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Chocolate, Navy, Olive, Taupe And White. Available in Regular, Tall , and Petite Inseams Wide Leg Dress Pants Regular 34\" Inseam Asymmetrical Button Detail Back Zipper Closure Front Seam Detail Clean Finish Hem Stretch Crepe Knit High Rise High Waist 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6536329592956",
+      "categoryId": "cat-mens",
+      "name": "The Modern Stretch Suit Jacket - Black",
+      "productType": "Mens Jackets",
+      "price": 1886.5,
+      "compareAtPrice": 3772.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-01-26_S1_53_FNMK144_Black__ZSR_JG_PC__12-18_PM_0332-14_SG.jpg?v=1793641363",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S (38)",
+        "M (40)",
+        "L (42)",
+        "XL (44-46)",
+        "XXL (48-50)",
+        "XXXL (52-54)"
+      ],
+      "description": "Model Height: 6'2 - Wearing Large Big & Tall: Height 6'3 - Wearing XXXL Available In Black, Blue, Brown, Burgundy, Charcoal, Cream, Hunter, Jade, Light Grey, Mauve, Navy, Off White, Olive, Plum, Tan And Wine. Pointed Lapels Front Pockets Button Front Pair with The Modern Stretch Slim Trouser Self: 64% Polyester 33% Rayon 3% Spandex Lining: 100%..."
+    },
+    {
+      "id": "p-6546859163772",
+      "categoryId": "cat-mens-tops",
+      "name": "410 Relaxed Hoodie - Purple",
+      "productType": "Mens Fleece Tops",
+      "price": 1563.1,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_21_P526MFT3739_Purple_AE_AM_19-34-29_0297-5_SG_SG_BL.jpg?v=1792533015",
+      "colors": [
+        "Purple"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Brown, Heather Grey, Navy, Purple And Sand. 410 GSM Hoodie Relaxed Fit Side Hand Pockets Long Sleeves Pair With \"410 Relaxed Jogger - Purple\" Pair With \"410 Relaxed Cargo Sweatpant - Purple\" Pair With \"410 Relaxed Sweatpant - Purple\" 80% Cotton, 20% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537255551100",
+      "categoryId": "cat-mens-graphics",
+      "name": "Creation Of Michelangelo Oversized Short Sleeve Tee - White",
+      "productType": "Mens Graphic Tees",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/12-04-23Studio7_CB_AL_11-17-43_45_ZAPP4047_White_P_0667_CM_FL_1_Front_MWA_PI.jpg?v=1797981174",
+      "colors": [
+        "White"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'4 - Wearing Large Big and Tall: Height 6'5 - Wearing XXXL Available In White. T-Shirt Crew Neck Short Sleeve Front and Back Print Screen Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539656593532",
+      "categoryId": "cat-mens-jeans",
+      "name": "Point Of View Skinny Jeans - Off White",
+      "productType": "Mens Jeans",
+      "price": 1347.5,
+      "compareAtPrice": 2424.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-01-26_S1_26_KNB3057_OffWhite_ZSR_JG_PC__9-33_AM_0169-14_PI.jpg?v=1793816065",
+      "colors": [
+        "Off White"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Off White. Button Closure Zip Fly Drawstring 5 Pocket Body Skinny Fit Ankle Zipper Drop Disclaimer: Due To The Distressing Process, Each Garment Is Unique. 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541890814076",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Sherpa Tears Oversized Zip Jacket - Grey/combo",
+      "productType": "Mens Outerwear",
+      "price": 1563.1,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-29-24_S7_37_ZDF01O440045_Greycombo_CZ_DJ_10-58-36_50350_PXF.jpg?v=1733176522",
+      "colors": [
+        "Grey/combo"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Grey/combo. Mock Neck Front Full Zipper Closure Side Hand Pockets Textured Elastic Cuffs Long Sleeves Shell: 100% Polyester Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-94912675857",
+      "categoryId": "cat-mens-pants-1",
+      "name": "Mac Chino Skinny 5 Pocket Pants - Khaki",
+      "productType": "Mens Pants",
+      "price": 1185.8,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-09-25_S7_14_94981_Khaki_KJ_DJ_13-59-34_105590_PXF.jpg?v=1744326399",
+      "colors": [
+        "Khaki"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black, Charcoal, Cream, DarkBrown, Khaki And Navy. Model Height: 6'1 - Waist: 32 - Wearing Large Big and Tall: Height 6'5 - Waist 42 - Wearing XXXL Button Closure Zip Fly 5 Pocket Detail Skinny Fit 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6536683159676",
+      "categoryId": "cat-kids",
+      "name": "Mini Marvel Comics Tie Dye Tee - Red/combo",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 1077.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/MiniMarvelComicsTieDyeTee-Redcombo_mer_4.jpg?v=1666909174",
+      "colors": [
+        "Red/combo"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Black/Brown And Red/combo. Tie Dye T-Shirt Marvel Comics Graphic Crew Neck Short Sleeve Mommy and Me \"Marvel Comics Tie Dye Top\" Disclaimer: Due To The Printing and Dye Process, Each Garment Is Unique. 60% Cotton 40% Polyester Imported"
+    },
+    {
+      "id": "p-6541131874428",
+      "categoryId": "cat-girls",
+      "name": "Mini Black Excellence Fleece Pant Set - Tan",
+      "productType": "Kids Sets",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-05-24_S6_42_RG4N82_Tan_RA_AP_15-12-59_52016_CM.jpg?v=1725664410",
+      "colors": [
+        "Tan"
+      ],
+      "sizes": [
+        "4/5",
+        "XS",
+        "6/6X",
+        "7/8",
+        "S",
+        "M",
+        "L",
+        "10/12",
+        "XL",
+        "14/16"
+      ],
+      "description": "Available In Sage And Tan. Pant Set Pullover Hoodie Screen Print Jogger Leg Side Pockets On Jogger 100% Polyester Model Wears Size M (7/8) XS= (4/5), S= (6/6X), M=(7/8), L=(10/12), XL=(14/16) Imported"
+    },
+    {
+      "id": "p-6539011358844",
+      "categoryId": "cat-boys",
+      "name": "Mini Stretch Denim Ripped Knee Skinny Jeans - Charcoal",
+      "productType": "Kids Pants & Jeans",
+      "price": 754.6,
+      "compareAtPrice": 1454.76,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-12-24_S6_34_PFD708896CN_Charcoal_P_KT_DO_14-27-07_25481_CM.jpg?v=1721157141",
+      "colors": [
+        "Charcoal"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "description": "Available In Charcoal. Denim Jeans Skinny 5 Pocket Front Zipper And Button Closure Stretch Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. 98% Cotton 2% Elastane Imported"
+    },
+    {
+      "id": "p-6540423037052",
+      "categoryId": "cat-kids-nova-deals",
+      "name": "Mini Fly Vibes Jogger Pant - Black",
+      "productType": "Kids Pants & Jeans",
+      "price": 646.8,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-30-23Studio6_RA_AA_10-38-42_18_RB3B11_Black_38522_MR.jpg?v=1701797944",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10/12",
+        "14/16",
+        "18"
+      ],
+      "description": "Available In Black, Charcoal, Heather Grey, Navy And Olive. Joggers Side Pockets Solid Cargo Elastic Waist Model Wears Size 10 100% Polyester Imported"
+    },
+    {
+      "id": "p-6541391462524",
+      "categoryId": "cat-kids-sale",
+      "name": "Mini Camo Over Everything Cargo Twill Pant - Camouflage",
+      "productType": "Kids Pants & Jeans",
+      "price": 484.02,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/02-25-25_S6_49_FNB703784_Camouflage_LC_AP_15-02-42_33947_PXF_WG.jpg?v=1752168174",
+      "colors": [
+        "Camouflage"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10/12",
+        "14/16",
+        "18"
+      ],
+      "description": "Available In Camouflage. Cargo Twill Pant Camo Print Front and Back Pockets Side Cargo Pockets Stretch 98% Cotton 2% Spandex Model Wears Size 10/12 Imported"
+    },
+    {
+      "id": "p-6545343447164",
+      "categoryId": "cat-new-arrivals-women",
+      "name": "ButterSoft 33″ Low Rise Foldover Flare Legging - Merlot",
+      "productType": "Nova Sport Bottoms",
+      "price": 2371.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-25-26_S9_PM_9_B12503SB0501_Merlot_JG_IM_17-42-12_34603-7_ES_ES_ES_SG_JA.jpg?v=1776121882",
+      "colors": [
+        "Merlot"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Cool Mint, Merlot And Steel. Butter Soft Soft Brush Flare Legging 33\" Inseam Foldover Stretch Ultra Breathable Self: 82% Polyester 18% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545489264764",
+      "categoryId": "cat-new-arrivals-men",
+      "name": "ActiveNylon™ Half Zip Pullover Jacket - Black",
+      "productType": "Mens Nova Sport Tops",
+      "price": 2910.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-31-26_S7_64_B125MSP2206_Black_AB_MC_14-53-58_60261-4_1__EH_ES_ES_JA.jpg?v=1776189177",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXXL",
+        "XXL"
+      ],
+      "description": "Available In Black, Moss, Oat Milk And Soft Indigo. Active Nylon Moisture Wicking Quick Dry Half-Zip Jacket Mock Neck Zippered Pockets Velcro Wrist Closures Back Vent Self/Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546411651196",
+      "categoryId": "cat-new-arrivals-kids",
+      "name": "Mini Love To Sweat Active Legging Set - Yellow",
+      "productType": "Kids Sets",
+      "price": 2317.16,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/88768K_Yellow_JR_V1.jpg?v=1786736350",
+      "colors": [
+        "Yellow"
+      ],
+      "sizes": [
+        "7/8",
+        "10/12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Lavender, Red, Royal And Yellow. 2 Piece Ensemble Zip Jacket Long Sleeve Mock Neck Zipper Hand Pockets Leggings Headband Included Self: 75% Nylon 25% Spandex Model Wears Size 10/12 Imported"
+    },
+    {
+      "id": "p-6547095224444",
+      "categoryId": "cat-new-arrivals-nova-sport",
+      "name": "CoreFleece Relaxed Hoodie - Smokey Olive",
+      "productType": "Mens Nova Sport Tops",
+      "price": 2587.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-18-26_S2_PM_32_B426MSP2207_SmokeyOlive_JG_AM_17-51-16_7255-10_PI_BH.jpg?v=1796424472",
+      "colors": [
+        "Smokey Olive"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Eclipse Navy, Espresso, Lunar Dust, Rich Black, Smokey Olive And Stone. Core Fleece 450 GSM Ribbed Cuffs And Hem Kangaroo Pocket Hood 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541346799740",
+      "categoryId": "cat-new-arrivals-accessories",
+      "name": "Golden Disco Doll Handbag - Gold",
+      "productType": "Handbags",
+      "price": 1778.16,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-11-24_S3_50_L21095_Gold_P_AZ_SS_13-30-17_35103_CM.jpg?v=1774044412",
+      "colors": [
+        "Gold"
+      ],
+      "sizes": [
+        "OS"
+      ],
+      "description": "Available In Gold. Novelty Handbag Beaded Design Round Imported"
+    },
+    {
+      "id": "p-10057292817",
+      "categoryId": "cat-women",
+      "name": "Sammie High Rise Pants - Black",
+      "productType": "Pants",
+      "price": 970.2,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-19-23Studio2_CXB_RL_16-29-43_45_YP3349S_Black_20183_MP.jpg?v=1695743841",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Chocolate And Red. Faux Leather 2 Front Faux Pockets 2 Back Functional Pockets High Rise Skinny Leg Coated Fabric 29 1/2 inseam. Based on a size Small Self: 70% Rayon 25% Nylon 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6540290130044",
+      "categoryId": "cat-jeans",
+      "name": "Remi Ripped Stretch Baggy Jeans - Medium Wash",
+      "productType": "Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/02-07-24_S2_38_FNCRGHFL01AT_MediumWash_KJ_RL_14-56-51_7165_PXF.jpg?v=1707519889",
+      "colors": [
+        "Medium Wash"
+      ],
+      "sizes": [
+        "00",
+        "0",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Grey And Medium Wash. Available In Petite 31\" Inseam, Regular 34\" Inseam, and Tall 37\" Inseam Straight Leg Jean Medium Stretch Ripped 5 Pocket 11\" High Rise Disclaimer: Due To The Specialized Wash and Distressing Process, Each Garment Is Unique 93% Cotton 5% Polyester 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538332045436",
+      "categoryId": "cat-dresses",
+      "name": "Vibes On Vibes One Shoulder Dress - Black",
+      "productType": "Dresses",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/01-30-23Studio3_RT_RS_13-39-40_7_SHD1267_Black_P_6310_ES.jpg?v=1675205814",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. Mini Dress One Shoulder Long Sleeve Cut Out Double Lined Stretch Self: 96% Polyester 4% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545131110524",
+      "categoryId": "cat-matching-sets",
+      "name": "Deliah Lace Pant Set - Black",
+      "productType": "Matching Sets",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/12-05-25_S5_16_BT1063SET_Black_AB_DJ_15-58-46_12099_PXF.jpg?v=1765132322",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. 2 Piece Ensemble Shirt And Wide Leg Pant Set Stretch 34\" Inseam Elastic Waistband Self: 95% Polyester 5% Spandex Contrast: 92% Nylon 8% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546293653628",
+      "categoryId": "cat-all-tops",
+      "name": "Sunday Lounge Fleece Hooded Long Jacket - Brown",
+      "productType": "Outerwear",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/HF26E650_Brown_JR_V1.jpg?v=1787587340",
+      "colors": [
+        "Brown"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Brown, Heather Grey And Olive. Fleece Fabric Hooded Straw String Detail Zipper Detail Self: 70% Polyester 30% Cotton Contrast: 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1321526427772",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Relaxed Vibe Joggers - Heather Grey",
+      "productType": "Pants",
+      "price": 646.8,
+      "compareAtPrice": 1346.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/02-26-20_Studio_1_JP_OM_11-07-52_5__J415_HeatherGrey_3662_NT.jpg?v=1641846817",
+      "colors": [
+        "Heather Grey"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey, Marled Black, Navy, Olive, Pink, Plum And Red. Fleece Jogger Drawstring/Elasticized Waistband Mid-Rise Functional Front & Back Pockets Elasticized Ankle Hem Pair With Our \"Relaxed Vibe Solid Hoodie\" 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6543981510780",
+      "categoryId": "cat-jackets",
+      "name": "Rebel Hearts Faux Fur Coat - Red",
+      "productType": "Luxe",
+      "price": 13474.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-13-25_S5_20_GW25K5320_Red_ZSR_AE_DR_13-34-52_19030_SKS.jpg?v=1763397624",
+      "colors": [
+        "Red"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Red. Faux Fur Coat Long Sleeve Collared Pockets Front Hook And Eye Closure Lined Non Stretch Shell: 100% Polyester Lining: 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1321846407292",
+      "categoryId": "cat-sweaters",
+      "name": "Keep It Chic Sweater - Taupe",
+      "productType": "Sweaters",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/07-29-20Studio4_CE_CP_10-29-33_10_90451N_Taupe_42439_JK.jpg?v=1596059851",
+      "colors": [
+        "Taupe"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Taupe. Sweater Slightly Off Shoulder Bubble Sleeve Surplice Front 100% Acrylic Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545737384060",
+      "categoryId": "cat-shoes",
+      "name": "Steve Madden Mavis Suede Wedge Sneakers - Taupe",
+      "productType": "Shoes",
+      "price": 5929.0,
+      "compareAtPrice": 8621.3,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/02-10-26_S9_30_MAVISS_Taupe_ZSR_LR_IM_11-48-05_18080_PXF.jpg?v=1771264302",
+      "colors": [
+        "Taupe"
+      ],
+      "sizes": [
+        "5.5",
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "11"
+      ],
+      "description": "Available In Blue/combo, Taupe And Wheat. 1 inch hidden wedge Textile, suede, and synthetic upper material Synthetic lining Synthetic sock Synthetic sole Imported"
+    },
+    {
+      "id": "p-10012222161",
+      "categoryId": "cat-bottoms",
+      "name": "Tasha Dressy High Rise Pants - Black",
+      "productType": "Pants",
+      "price": 1563.1,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/Fashion_Nova_12-04-17-309.jpg?v=1717695671",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Brown, Burgundy, Charcoal, Eggplant, Light Pink, Mustard, Navy And Olive. High Rise Moderate Stretch Dressy Trouser Pants 2 Front Pockets Faux Back Pockets Wide Leg Belt Loops 33 inseam. Based on a size Small 65% Polyester 30% Rayon 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-92057206801",
+      "categoryId": "cat-mens",
+      "name": "Tyson Hoodie - Black",
+      "productType": "Mens Fleece Tops",
+      "price": 970.2,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_10_NMKT40418_Black_AE_AM_20-41-01_0398-9_AB.jpg?v=1793995086",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Chocolate, Heather Grey, Hunter Green, Mocha, Navy, Olive, Plum, Red, Tan And White. Model Height: 6'1 Wearing Large Big & Tall: Height 6'3 - Wearing XXXL Hoodie With Drawstring Kangaroo Pocket 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546859655292",
+      "categoryId": "cat-mens-tops",
+      "name": "410 Relaxed Hoodie - Sand",
+      "productType": "Mens Fleece Tops",
+      "price": 1563.1,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-12-26_S9PM_44_P526MFT3739_Sand_RK_AM_18-38-25_0283-4_CM_BL.jpg?v=1792429621",
+      "colors": [
+        "Sand"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Brown, Heather Grey, Navy, Purple And Sand. 410 GSM Hoodie Relaxed Fit Kangaroo Pocket Long Sleeves Pair With \"410 Relaxed Jogger - Sand\" Pair With \"410 Relaxed Cargo Sweatpant - Sand\" Pair With \"410 Relaxed Sweatpant - Sand\" 80% Cotton, 20% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537392095356",
+      "categoryId": "cat-mens-graphics",
+      "name": "GOAT Essential Hoodie - Black",
+      "productType": "Mens Graphic Tees",
+      "price": 2424.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/SPDN1026M_Black_JR_V2_FL_1_Front_MWA_PI.jpg?v=1798055577",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'1 Wearing Large Available In Black. Hood With Drawstring Long Sleeve Kangaroo Pocket Print Screen Pair With \"Goat Essential Joggers\" Disclaimer: Due To The Printing Process A Difference In Saturation May Occur.Each Garment Is Unique. 70% Cotton 30% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538099228796",
+      "categoryId": "cat-mens-jeans",
+      "name": "About Fray Stacked Skinny Flare Jeans - Light Wash",
+      "productType": "Mens Jeans",
+      "price": 1563.1,
+      "compareAtPrice": 3233.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/03-03-23Studio5_BN_DJ_10-29-52_31_GFN11_LightWash_P_20937_WG.jpg?v=1678136611",
+      "colors": [
+        "Light Wash"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black Wash, Light Wash And Vintage Blue Wash. Stacked Skinny Flared Fit Stretch Denim Zip Fly Button Closure 5 Pocket Body Open Hem Fray Detail Disclaimer: Due To The Specialized Distressing and Wash Process, Each Garment Is Unique. To Keep The Aesthetic Of This Garment, Please Follow The Care Instructions Carefully. 50% Cotton 36%..."
+    },
+    {
+      "id": "p-6537569435772",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Uncompromising Faux Leather Jacket - Black/combo",
+      "productType": "Mens Jackets",
+      "price": 3233.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/12-15-22Studio5_RT_DJ_10-12-34_28_82203_Blackcombo_0478_ES.jpg?v=1671218931",
+      "colors": [
+        "Black/combo"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'4 - Wearing Large Big and Tall: Height 6'5 - Wearing XXXL Available In Black/combo. Fold Down Collar Front Button Closure Side Hand Pockets Shell/Coating: 100% Polyurethane Backing: 86% Polyester 9%Viscose 5% Cotton Lining: 100% Polyester Ribbing: 97% Polyester 3% Elastane Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1319220248700",
+      "categoryId": "cat-mens-pants-1",
+      "name": "Kyle Slim Cargo Pants - Black",
+      "productType": "Mens Pants",
+      "price": 1347.5,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-06-24_s7_58_FNP0235_Black_P_ID_DJ_14-12-11_46426_CM.jpg?v=1724457398",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black. Button Closure Zip Fly Side Pockets Back Pockets Cargo Pockets Slim Fit 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539246764156",
+      "categoryId": "cat-kids",
+      "name": "Mini Paparazzi II Legging Set - Black",
+      "productType": "Kids Sets",
+      "price": 646.8,
+      "compareAtPrice": 1239.16,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-31-23Studio6_TK_DB_15-27-40_33_FN159TMG_Black_16246_MP.jpg?v=1691104424",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "2/3",
+        "4/5",
+        "6/6X",
+        "7/8",
+        "10/12",
+        "14/16"
+      ],
+      "description": "Available In Black, Burgundy, Fuchsia, Mauve And Mocha. Legging Set Solid Long Sleeve Top Legging With Elastic Waist Mommy & Me Takedown Of \"Paparazzi Legging Set\" Top And Bottom: 95% Cotton 5% Spandex Made In China"
+    },
+    {
+      "id": "p-6541193183356",
+      "categoryId": "cat-girls",
+      "name": "Mini Always Ready For Fun Puffer Coat - Fuchsia",
+      "productType": "Kids Jackets & Coats",
+      "price": 862.4,
+      "compareAtPrice": 1778.16,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-21-24_S6_14_J42_Fuchsia_RA_JS_10-44-51_45800_BH.jpg?v=1724338749",
+      "colors": [
+        "Fuchsia"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "6X",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Fuchsia. Puffer Coat Sherpa Lined Faux Fur Hood Trim Zip Up Front Pockets Long Sleeve 100% Polyester Imported"
+    },
+    {
+      "id": "p-6541126336636",
+      "categoryId": "cat-boys",
+      "name": "Mini Party Animal Stretch Denim Skinny Jeans - Light Wash",
+      "productType": "Kids Pants & Jeans",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-01-24_S6_46_BDP705_LightWash_TK_AP_14-20-37_53068_BH.jpg?v=1722640806",
+      "colors": [
+        "Light Wash"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "description": "Available In Light Wash. Denim Jean Skinny 5 Pocket Stretch Button Closure Distressed Rip and Repair Denim Zig Zag Stitches 98% Cotton 2% Elastane Model Wears Size 10 Imported"
+    },
+    {
+      "id": "p-6536328151164",
+      "categoryId": "cat-kids-nova-deals",
+      "name": "Mini Good Girl Pleated Skirt - Black",
+      "productType": "Kids Shorts & Skirts",
+      "price": 754.6,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/MiniGoodGirlPleatedSkirt-Black_mer_2_2.jpg?v=1706212937",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6X",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "description": "Available In Black, Fuchsia, Kelly Green, Leopard, Navy And Red. Pleated Skirt High Waist Pull On Built In Shorts Stretch Mommy And Me \"When Good Meets Bad Pleated Mini Skort\" Shell: 65% Rayon 30% Polyester 5% Spandex Lining: 95% Polyester 5% Spandex Imported"
+    },
+    {
+      "id": "p-6541470171260",
+      "categoryId": "cat-kids-sale",
+      "name": "Mini Radical At Most Fleece Sweatshirt - Sand",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 241.47,
+      "compareAtPrice": 1508.66,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-27-24_S6_31_FNX704018_Sand_RA_AA_13-44-29_58172_PXF.jpg?v=1727728749",
+      "colors": [
+        "Sand"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10/12",
+        "14/16",
+        "18"
+      ],
+      "description": "Available In Sand. Crew Neck Fleece Sweatshirt Screen Print Long Sleeves Model Wears Size 10/12 60% Cotton, 40% Polyester Imported"
+    },
+    {
+      "id": "p-6545343971452",
+      "categoryId": "cat-new-arrivals-women",
+      "name": "ButterSoft 3″ Foldover Biker Short - Merlot",
+      "productType": "Nova Sport Bottoms",
+      "price": 1293.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-25-26_S9_PM_2_B12503SB0502_Merlot_JG_IM_16-45-02_34600-1_SG_JA.jpg?v=1776113772",
+      "colors": [
+        "Merlot"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Merlot, Oat Milk, Stone And White. Butter Soft Soft Brush 3\" Inseam Foldover Waistband Ultra Breathable Stretch Self: 82% Polyester 18% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545643339900",
+      "categoryId": "cat-new-arrivals-men",
+      "name": "DryCore™ Active Polo Shirt - Black",
+      "productType": "Mens Nova Sport Tops",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-15-26_S6_72_B125MSP2204_Black_LB_MC_15-29-07_35287-15_AB_AB_JA.jpg?v=1781028384",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Oat Milk, Soft Indigo And Taupe. Dry Core Ribbed Polo Boxy Fit 28.5\" Body Length Moisture Wicking Quick Dry Tonal Logo Stretch Self: 93% Polyester 7% Spandex Contrast: 98% Polyester 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546714820732",
+      "categoryId": "cat-new-arrivals-kids",
+      "name": "Mini Miles Morales NY Short Sleeve Tee - Charcoal",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 915.76,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/25MVMM00025A002_Charcoal_JR_V1.jpg?v=1786994442",
+      "colors": [
+        "Charcoal"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Available In Charcoal. Short Sleeve Tee \"Miles Morales New York\" Verbiage Spiderman Graphic 100% Cotton Model Wears Size M XS = 4/5, S = 6/7, M = 8/10, L = 12/14, XL = 16/18 Imported"
+    },
+    {
+      "id": "p-6546780553340",
+      "categoryId": "cat-new-arrivals-nova-sport",
+      "name": "CoreFleece Relaxed Wide Leg Sweatpant - Black Cherry",
+      "productType": "Nova Sport Bottoms",
+      "price": 2587.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-12-26_S1_85_B426SB4111_BlackCherry_AB_SS_4-49_PM_5699-7_PI_MWA.jpg?v=1796757183",
+      "colors": [
+        "Black Cherry"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black Cherry And Eclipse Navy. Core Fleece 31\" Inseam Detailed Side Piping Elasticated Waistband With Adjustable Drawstrings Two Side Pockets Wide Straight Leg Design 450 GSM 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541519519868",
+      "categoryId": "cat-new-arrivals-accessories",
+      "name": "Electra Handbag 2.0 Handbag - Gold",
+      "productType": "Handbags",
+      "price": 1508.66,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-18-24_S10_8_ZD040160B_Gold_CXB_09-49-19_0804_SG_ES.jpg?v=1741295850",
+      "colors": [
+        "Gold"
+      ],
+      "sizes": [
+        "OS"
+      ],
+      "description": "Available In Burgundy And Gold. Cylinder Shape Metallic/Mirror Finish Snap Button Closure Abstract Top Handle Detachable Crossbody Strap Imported"
+    },
+    {
+      "id": "p-9646081617",
+      "categoryId": "cat-women",
+      "name": "Kallan Knit Dress - Black",
+      "productType": "Dresses",
+      "price": 754.6,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/KallanKnitDress-Black_MER.jpg?v=1764784386",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Blue, Brown, Hunter Green, Pink, Plum, Red, Taupe And White. Ribbed Dress V Neckline Ankle Length Long Sleeve Knit 80% Viscose 20% Nylon Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537319219324",
+      "categoryId": "cat-jeans",
+      "name": "Topanga 90's Ripped Straight Leg Jeans - Medium Wash",
+      "productType": "Jeans",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/07-25-22Studio3_RT_RL_11-44-06_7_WV18131RSM_MediumWash_24649_PB.jpg?v=1776449742",
+      "colors": [
+        "Medium Wash"
+      ],
+      "sizes": [
+        "0",
+        "00",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Black Wash And Medium Wash. Straight Leg Jean Non Stretch Denim Ripped Hidden Button Fly 5 Pocket 31.5\" Inseam 12\" High Rise Disclaimer: Due To The Distressing Process, Each Garment Is Unique 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1321309864060",
+      "categoryId": "cat-dresses",
+      "name": "Center Of The Party Ruched Mini Dress - Black",
+      "productType": "Dresses",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/06-30-20_JP_DJ_10-44-41_8_73204_Black_P_3828_JK.jpg?v=1756944726",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. Ruched Mini Dress Rhinestone Straps Hidden Back Zipper Stretch Shell: 95% Polyester 5% Spandex Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545006657660",
+      "categoryId": "cat-matching-sets",
+      "name": "Yasmin Satin Lace Pant Set - Brown",
+      "productType": "Matching Sets",
+      "price": 3502.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/12-09-25_S7_22_81931BG_Brown_AE_RL_15-02-36_4112_PXF.jpg?v=1765394900",
+      "colors": [
+        "Brown"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Brown. 2 Piece Ensemble Tank Top And Wide Leg Pant Set Non Stretch Adjustable Straps Lace Detail 34\" Inseam Top Self: 100% Polyester Top Contrast: 100% Nylon Bottom Self: 100% Nylon Bottom Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546407686268",
+      "categoryId": "cat-all-tops",
+      "name": "Jolie Cozy Fleece Trench - Stone",
+      "productType": "Outerwear",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/HF25F370_Stone_JR_V1.jpg?v=1788300888",
+      "colors": [
+        "Stone"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Heather Grey, Stone And Taupe. Fleece Fabric Hooded Drawstring Detail Open Front Self: 70% Polyester 30% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1319209894012",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Stole Your Boyfriend's Oversized Jogger - Nude",
+      "productType": "Pants",
+      "price": 754.6,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/10-12-22Studio7_ME_RL_14-56-40_11_WNMB10218_Nude_P_20631_ES_1ad621f6-9296-4c72-8e41-05c797349697.jpg?v=1665682936",
+      "colors": [
+        "Nude"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Chocolate, Heather Grey, Nude, Olive, Pink, Red, Sage And White. Pair with \"Stole Your Boyfriend's Oversized Hoodie\" Jogger With Drawstring Three Pockets 80% Cotton 20% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546760630396",
+      "categoryId": "cat-jackets",
+      "name": "Stay Awhile Faux Fur Coat - Ivory/combo",
+      "productType": "Luxe",
+      "price": 12396.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/GW26K8188_Ivory_combo_JR_V2.jpg?v=1793228220",
+      "colors": [
+        "Ivory/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Ivory/combo. Faux Fur Coat Long Sleeve Collared Front Hook And Eye Closure Lined Non Stretch Self: 100% Polyester Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539039408252",
+      "categoryId": "cat-sweaters",
+      "name": "Katja Color Block Cropped Cardigan - Brown/combo",
+      "productType": "Sweaters",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-31-23Studio1_CB_SS_10-18-37_11_RAE1662_Browncombo_6602_PXF.jpg?v=1691537240",
+      "colors": [
+        "Brown/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black/combo And Brown/combo. Cardigan Sweater Long Sleeve Button Front Color Block 67% Polyester 33% Acrylic Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545709465724",
+      "categoryId": "cat-shoes",
+      "name": "Steve Madden Hadyn Leather Sandals - Black",
+      "productType": "Shoes",
+      "price": 3770.31,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/01-09-26_S3_12_HADYNS_Black_KJ_IM_14-28-10_26788_PXF_ES_VV.jpg?v=1768404649",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "11"
+      ],
+      "description": "Available In Black And Cognac. Slip-on style Cutout details on strap .75 inch heel height Leather upper material Balance Man Made Synthetic lining Synthetic sock Synthetic sole Fit tip: If you are in between sizes, size up a half-size Imported"
+    },
+    {
+      "id": "p-9979735377",
+      "categoryId": "cat-bottoms",
+      "name": "Victoria High Waisted Dress Pants - Taupe",
+      "productType": "Pants",
+      "price": 1078.0,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/VictoriaHighWaistedDressPants-Taupe_MER.jpg?v=1629762246",
+      "colors": [
+        "Taupe"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Caffe, Charcoal, Chocolate, Hunter Green, Navy, Oatmeal, Periwinkle, Royal, Taupe, Turquoise And White. High-Rise Crepe Knit Pintuck on Front Back Hidden Zipper 35 inseam. Based on a size Small 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-91870789649",
+      "categoryId": "cat-mens",
+      "name": "Tyson Jogger - Black",
+      "productType": "Mens Pants",
+      "price": 862.4,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-20-26_S9_67_NMKB10218_Black_JG_PC_12-58-51_0373-13_PXF.jpg?v=1788198304",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'1 - Waist: 32 - Wearing Large Big & Tall: Height 6'3 - Waist: 42 - Wearing XXXL Available In Black, Burgundy, Charcoal, Chocolate, Heather Grey, Hunter Green, Mocha, Navy, Olive, Plum, Red, Tan And White. Elastic Waist With Drawstring Side Hand Pockets Back Patch Pocket Ribbed Cuff At Bottom Of Leg Disclaimer: Due To The..."
+    },
+    {
+      "id": "p-6546861719676",
+      "categoryId": "cat-mens-tops",
+      "name": "410 Relaxed Quarter Zip Sweatshirt - Heather Grey",
+      "productType": "Mens Fleece Tops",
+      "price": 1563.1,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_3_P526MFT3731_HeatherGrey_AE_AM_17-58-42_0169-8_BH_YB_BL.jpg?v=1792530119",
+      "colors": [
+        "Heather Grey"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Burgundy, Heather Grey, Light Blue And Navy. 410 GSM Quarter Zip Relaxed Fit Ribbed Cuffs Long Sleeves 80% Cotton 20% Polyester Pair With \"410 Relaxed Shorts - Heather Grey\" Pair With \"410 Relaxed Jogger - Heather Grey\" Pair With \"410 Relaxed Sweatpants - Heather Grey\" Pair With \"410 Relaxed Cargo Sweatpants -Heather Grey\" Imported..."
+    },
+    {
+      "id": "p-6537581002876",
+      "categoryId": "cat-mens-graphics",
+      "name": "Paid In Full The American Dream Short Sleeve Tee - Black",
+      "productType": "Mens Graphic Tees",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-11-22Studio4_MS_RL_09-54-39_24_TSM53UTMRX_Black_P_5386_PLUS_EH_FL_1_Front_MWA_PI.jpg?v=1797980788",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'4 - Wearing Large Big and Tall Height : 6'3 - Wearing XXXL Available In Black. Crew Neck Short Sleeve Print Screen Disclaimer: Due To The Printing and WashProcess, Each Garment Is Unique. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537108488316",
+      "categoryId": "cat-mens-jeans",
+      "name": "Carried Cargo Stacked Skinny Flared Jeans - Black",
+      "productType": "Mens Jeans",
+      "price": 2694.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-01-26_S1_31_FNMN426_Black_ZSR_JG_PC__9-57_AM_0202-6_SG.jpg?v=1793396259",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Model Height: 6'4 - Waist: 34 Big and Tall Height : 6'3 - Waist: 42 Available In Black. Stretch Fabric Stacked Flared Fit 5 Body Pocket Zip Fly Button Closure Contrast Panel Cargo Pockets Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. Self: 98% Cotton 2% Spandex Contrast: 98% Cotton 2% Spandex Imported Available In Plus..."
+    },
+    {
+      "id": "p-91562672145",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Cobain Denim Jacket - Black",
+      "productType": "Mens Jackets",
+      "price": 1078.0,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/MPDJ1_Black_JR_V1.jpg?v=1795193228",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'2 - Wearing Large Big & Tall: Height 6'3- Wearing XXXLEveryone needs at least one go-to denim jacket. This one's yours, and lucky for you, you can get it in three colors. Functional pockets, functional buttons, functional style. Available In Light Blue Wash And Black Traditional Fold Down Collar Front Button Closure Front Buttoned..."
+    },
+    {
+      "id": "p-94912544785",
+      "categoryId": "cat-mens-pants-1",
+      "name": "Mac Chino Skinny 5 Pocket Pants - Black",
+      "productType": "Mens Pants",
+      "price": 1185.8,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-20-26_S9_100_94981_Black_ZSR_KP_PC_14-59-54_0545-8_BH.jpg?v=1796063640",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black, Charcoal, Cream, DarkBrown, Khaki And Navy. Model Height: 6'2 - Waist: 32 - Wearing Large Big and Tall: Height 6'3 - Waist 42 - Wearing XXXL Button Closure Zip Fly 5-Pocket Detail Skinny Fit 32' Inseam 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539222286460",
+      "categoryId": "cat-kids",
+      "name": "Mini Hello Kitty Walking Along Short Sleeve Tee - Pink",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 915.76,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/06-22-23Studio6_TK_JH_11-37-32_23_G5000BGHK1481_Pink_P_5327_CM.jpg?v=1687883783",
+      "colors": [
+        "Pink"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Available In Pink. Screen Top Short Sleeve Hello Kitty License Graphic T-Shirt Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. 100% Cotton Imported"
+    },
+    {
+      "id": "p-6541148684412",
+      "categoryId": "cat-girls",
+      "name": "Mini Loyalty Puffer Jacket - Pink",
+      "productType": "Kids Jackets & Coats",
+      "price": 1078.0,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-26-24_S6_21_1805_Pink_RA_JS_11-33-22_47206_CM.jpg?v=1763490938",
+      "colors": [
+        "Pink"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "6X",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Brown, Chocolate, Olive, Orange, Pink, Red And Royal. Puffer Coat Hooded Hoodie is Zipper Removable Long Sleeve Zip Up Side Pockets Quilted 100% Polyester Model Wears Size 10 Imported"
+    },
+    {
+      "id": "p-6541126598780",
+      "categoryId": "cat-boys",
+      "name": "Mini Unforgettable CamoPrint Moto Jeans - Camouflage",
+      "productType": "Kids Pants & Jeans",
+      "price": 1778.16,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-01-24_S6_44_BDP709_Camouflage_TK_AP_14-10-05_34043_SL.jpg?v=1752598194",
+      "colors": [
+        "Camouflage"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "description": "Available In Camouflage. Moto Jeans Camo Stretch Button Closure 5 Pocket 81% Cotton 17% Polyester 2% Elastane Model Wears Size 10 Imported"
+    },
+    {
+      "id": "p-6540423299196",
+      "categoryId": "cat-kids-nova-deals",
+      "name": "Mini Fly Vibes Jogger Pant - Charcoal",
+      "productType": "Kids Pants & Jeans",
+      "price": 646.8,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-30-23Studio6_RA_AA_14-14-53_44_RB3B11_Charcoal_38559_MP.jpg?v=1701799382",
+      "colors": [
+        "Charcoal"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10/12",
+        "14/16",
+        "18"
+      ],
+      "description": "Available In Black, Charcoal, Heather Grey, Navy And Olive. Joggers Side Pockets Solid Cargo Elastic Waist Model Wears Size 10 100% Polyester Imported"
+    },
+    {
+      "id": "p-6543099723900",
+      "categoryId": "cat-kids-sale",
+      "name": "Mini Dobermann Printed Boxy Short Sleeve Shirt - Blue/combo",
+      "productType": "Kids Button Downs",
+      "price": 160.62,
+      "compareAtPrice": 1239.16,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-19-25_S6_36_KDF01V520012_Bluecombo_JG_AP_15-05-22_87571_PXF.jpg?v=1747771370",
+      "colors": [
+        "Blue/combo"
+      ],
+      "sizes": [
+        "8/10",
+        "12/14",
+        "16/18"
+      ],
+      "description": "Available In Blue/combo. Button Down Shirt Short Sleeve Collar All Over Dobermann Print 100% Cotton Model Wears Size 8/10 Daddy and Me Takedown Of \"Dobermann Printed Boxy Short Sleeve Shirt\" Imported"
+    },
+    {
+      "id": "p-6545344299132",
+      "categoryId": "cat-new-arrivals-women",
+      "name": "CloudForm™ Racer Back Sports Top - Pistachio",
+      "productType": "Nova Sport Tops",
+      "price": 1832.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-23-26_S9_3_B12503SP1208_Pistachio_JG_IM_08-41-15_0082-4_EH_ES_JA.jpg?v=1778517139",
+      "colors": [
+        "Pistachio"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Beige, Black, Iris And Pistachio. Cloud Form Mid Compression Moisture Wicking Ultra Soft Body Smoothing Built In Shelf Bra Removable Bra Pads Racer Back Stretch Self: 67% Nylon 33% Spandex Lining: 87% Nylon 13% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545736663164",
+      "categoryId": "cat-new-arrivals-men",
+      "name": "Lightweight Nylon RipStop Running Shorts - Moss",
+      "productType": "Mens Nova Sport Bottoms",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-28-26_S2_25_PDSNSMCDL013_Moss_JG_PC_10-10-05_1646-17_ES_ES_JA_6bcdb9b6-e7b4-486e-91d4-29291bd8b5b6.jpg?v=1781031247",
+      "colors": [
+        "Moss"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXXL",
+        "XXL"
+      ],
+      "description": "Available In Moss And Steel. Lightweight Nylon Quick Dry Moisture Wicking Adjustable Bungee Drawstring Built In Compression Shorts Two Front Pockets Compressive Inner Short Color Block Design Self: 87% Nylon 13% Spandex Lining: 86% Polyester 14% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545916919932",
+      "categoryId": "cat-new-arrivals-kids",
+      "name": "Mini He's Got Games To Play Varsity Jacket - Black/White",
+      "productType": "Kids Jackets & Coats",
+      "price": 646.8,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/RBH671_Black_White_JR_V1.jpg?v=1788540909",
+      "colors": [
+        "Black/White"
+      ],
+      "sizes": [
+        "4/5",
+        "6/7",
+        "8/10",
+        "12/14",
+        "16/18"
+      ],
+      "description": "Available In Black/White, Green/combo And Red/combo. Varsity Jacket Long Sleeve Snap Button Up Front Closure Patch Detail Pockets Fleece Self: 100% Polyester Model Wears Size 8/10 Imported"
+    },
+    {
+      "id": "p-6546820268156",
+      "categoryId": "cat-new-arrivals-nova-sport",
+      "name": "ProStretch™ 25″ High Rise Legging - Carbon",
+      "productType": "Nova Sport Bottoms",
+      "price": 2371.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-12-26_S1_150_B12503SB1308_Carbon_AB_SS_8-07_PM_6045-5_PI_MWA.jpg?v=1796337342",
+      "colors": [
+        "Carbon"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Carbon, Desert Dune, Espresso, Midnight Sky And Midnight Teal. Pro Stretch 25\" Inseam High Stretch Abrasion Resistant Moisture Wicking Quick Dry Ultra Breathable Four Way Stretch Self: 81% Nylon 19% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541693681788",
+      "categoryId": "cat-new-arrivals-accessories",
+      "name": "Self Reflection Clutch - Gold",
+      "productType": "Handbags",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/01-26-26_Self_Reflection_Clutch_Gold_075_JR.jpg?v=1774539133",
+      "colors": [
+        "Gold"
+      ],
+      "sizes": [
+        "OS"
+      ],
+      "description": "Available In Gold And Silver. Clutch Magnetic Closure Detachable Crossbody Strap Metallic/ Mirror Finish Imported"
+    },
+    {
+      "id": "p-1320216002684",
+      "categoryId": "cat-women",
+      "name": "Flex Game Strong Super High Rise Skinny Jeans - Light Wash",
+      "productType": "Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/06-05-19_Studio_1_OD_13-55-59_26__FNF8180D_LightBlueWash_3846_JD.jpg?v=1660168357",
+      "colors": [
+        "Light Wash"
+      ],
+      "sizes": [
+        "0",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "14 Plus",
+        "15",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Black, Dark Blue Wash And Light Wash. Available In Petite 27\" Inseam, Regular 30\" Inseam, & Tall 33\" Inseam Skinny Jean High Stretch Faux Front Pockets Functional Back Pockets 12\" High Rise Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. 55% Cotton 24% Rayon 20% Polyester 1% Elastane Imported Available In Plus..."
+    },
+    {
+      "id": "p-6539701682300",
+      "categoryId": "cat-jeans",
+      "name": "Margot Stretch Trouser Jeans - Dark Wash",
+      "productType": "Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-03-23Studio2_CC_RL_12-11-06_10_U482_DarkWash_21169_PXF.jpg?v=1696632449",
+      "colors": [
+        "Dark Wash"
+      ],
+      "sizes": [
+        "0",
+        "00",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Black, Dark Wash, Medium Wash, Vintage Wash And White. Available in Regular 33\" Inseam and Tall 36\" Inseam Wide Leg Jean High Stretch Trouser Pockets Dart Detail 11\" High Rise Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. 51% Cotton 34% Viscose 14% Polyester 1% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539242995836",
+      "categoryId": "cat-dresses",
+      "name": "Raelynn Mesh Mini Dress - Black",
+      "productType": "Dresses",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/06-12-23Studio2_KJ_RL_13-53-29_11_10190D_Black_R_35474_JB.jpg?v=1687205887",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. Velvet Burnout Mini Dress Mandarin Collar Cut Outs Rhinestone Button Detail Long Sleeves Slit Skirt Lined Stretch Disclaimer: Placement Of Burnout Will Vary. Self / Lining 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545792925820",
+      "categoryId": "cat-matching-sets",
+      "name": "Gina Lace Capri Set - Black",
+      "productType": "Matching Sets",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-02-26_S4_6_25GWQ19258AB_Black_AB_AC_12-53-01_25117_PXF.jpg?v=1775251053",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. 2 Piece Ensemble Top And Lace Capri Boning Stretch Lined Disclaimer: Pattern Placement May Vary. Top Shell 1 : 90% Nylon 10% Spandex Top Shell 2 : 85% Polyester 15% Spandex Top Contrast : 100% Polyester Bottom Shell : 90% Nylon 10% Spandex Bottom Contrast : 100% Polyester Imported"
+    },
+    {
+      "id": "p-6541517357180",
+      "categoryId": "cat-all-tops",
+      "name": "Cloud Hopping Faux Leather Puffer Jacket - Brown",
+      "productType": "Jackets & Coats",
+      "price": 3772.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-29-24_S1_17_LT60790BFN_Brown_KT_AP_13-30-45_130791_PXF.jpg?v=1725395902",
+      "colors": [
+        "Brown"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Brown. Faux Leather Jacket Puffer Filled Jacket Washed Faux Leather Oversized Collar Cold Weather Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. Shell: 100% Polyurethane Backing/Lining/Filling: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1319478263932",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Relaxed Vibe Joggers - Plum",
+      "productType": "Pants",
+      "price": 646.8,
+      "compareAtPrice": 1346.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/09-12-19_Studio_1_DV_KYS_14-12-13_15__JU040_Plum_P_3605_WG_3b5f6dc3-02a1-4c7c-b893-592fde6ed724.jpg?v=1641846850",
+      "colors": [
+        "Plum"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey, Marled Black, Navy, Olive, Pink, Plum And Red. Fleece Jogger Drawstring/Elasticized Waistband Mid-Rise Functional Front & Back Pockets Elasticized Ankle Hem Pair With Our \"Relaxed Vibe Solid Hoodie\" 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6543959326844",
+      "categoryId": "cat-jackets",
+      "name": "Soft Statement Faux Fur Coat - Cream",
+      "productType": "Luxe",
+      "price": 12396.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-13-25_S5_51_C47341_Cream_ZSR_AE_DR_15-21-53_19599_SKS.jpg?v=1763398832",
+      "colors": [
+        "Cream"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Chocolate And Cream. Faux Fur Coat Long Sleeve Collared Contrast Fur Trim Pockets Front Hook And Eye Closure Lined Non Stretch Self: 100% Polyester Lining: 97% Polyester 3% Spandex Faux Fur Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541400539260",
+      "categoryId": "cat-sweaters",
+      "name": "Sweet Sensation Cropped Cardigan - Taupe",
+      "productType": "Sweaters",
+      "price": 862.4,
+      "compareAtPrice": 1939.86,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-12-24_S2_36_ZDHL231228V16_Taupe_CXB_RL_15-06-06_6677_CM_SL.jpg?v=1733334220",
+      "colors": [
+        "Taupe"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Blue, Brown, Grey, Taupe, Teal, White And Yellow. Cardigan Sweater Heathered Long Sleeve Crew Neck Button Down Ribbed Hem 88% Polyester 10% Wool 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545709400188",
+      "categoryId": "cat-shoes",
+      "name": "Steve Madden Hadyn Leather Sandals - Cognac",
+      "productType": "Shoes",
+      "price": 3770.31,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/01-09-26_S3_14_HADYNS_Cognac_ZSR_KJ_IM_14-44-11_26311_PXF_ES.jpg?v=1768621540",
+      "colors": [
+        "Cognac"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "11"
+      ],
+      "description": "Available In Black And Cognac. Slip-on style Cutout details on strap .75 inch heel height Leather upper material Balance Man Made Synthetic lining Synthetic sock Synthetic sole Fit tip: If you are in between sizes, size up a half-size Imported"
+    },
+    {
+      "id": "p-63185125393",
+      "categoryId": "cat-bottoms",
+      "name": "Victoria High Waisted Dress Pants - White",
+      "productType": "Pants",
+      "price": 1078.0,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-19-23Studio2_KJ_RL_15-52-37_13_P9683_White_P_23140_CM.jpg?v=1716941578",
+      "colors": [
+        "White"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Caffe, Charcoal, Chocolate, Hunter Green, Navy, Oatmeal, Periwinkle, Royal, Taupe, Turquoise And White. High-Rise. Crepe Knit Pintuck On Front Back Hidden Zipper Dressy Pant 35 Inseam. Based On A Size Small 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539856216188",
+      "categoryId": "cat-mens",
+      "name": "Dope Dreams Short Sleeve Tee - Off White",
+      "productType": "Mens Screen Tops",
+      "price": 1077.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/FNP1239DOPE_OffWhite_JR_V1_FL_1_Front_MWA_PI.jpg?v=1798044909",
+      "colors": [
+        "Off White"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Off White. Crew Neck Short Sleeve Screen Print Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. Print Placement Will Vary. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546861555836",
+      "categoryId": "cat-mens-tops",
+      "name": "410 Relaxed Quarter Zip Sweatshirt - Navy",
+      "productType": "Mens Fleece Tops",
+      "price": 1563.1,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_25_P526MFT3731_Navy_AE_AM_19-46-06_0324-6_BH_BL.jpg?v=1792533812",
+      "colors": [
+        "Navy"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Burgundy, Heather Grey, Light Blue And Navy. 410 GSM Quarter Zip Relaxed Fit Ribbed Cuffs Long Sleeves 80% Cotton 20% Polyester Pair With \"410 Relaxed Jogger - Navy\" Pair With \"410 Relaxed Sweatpants - Navy\" Pair With \"410 Relaxed Cargo Sweatpants - Navy\" Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537907994748",
+      "categoryId": "cat-mens-graphics",
+      "name": "Eighty Eight Champs Oversized Short Sleeve Tee - Grey",
+      "productType": "Mens Graphic Tees",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/02-20-23Studio5_BN_DJ_11-33-19_28_FN88_Grey_7705_PLUS_FL_1_Front_MWA_PI_3120f7fa-f12f-42b4-a9d7-700e9f7b7895.jpg?v=1797609418",
+      "colors": [
+        "Grey"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'4 - Wearing Large Big & Tall: Height 6'5 - Wearing XXXL Available In Grey. Crew Neck Short Sleeve Vintage Wash Print Screen Disclaimer: Due To The Specialized Dye And Printing Process A Difference In Saturation May Occur. Each Garment Is Unique 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539973787772",
+      "categoryId": "cat-mens-jeans",
+      "name": "Warsaw Stacked Slim Flare Jeans - Light Blue",
+      "productType": "Mens Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-15-24_S7_29_ZDF01D410003_LightBlue_P_KF_DJ_10-39-08_38242_PXF.jpg?v=1710962105",
+      "colors": [
+        "Light Blue"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Light Blue. Stacked Slim Flared Fit Textured All Over Zip Fly Button Closure 5 Pockets Detail Pair With \"Warsaw Denim Trucker Jacket\" Pair With \"Warsaw Cropped Work Jacket\" Disclaimer: Pattern Placement May Vary. Disclaimer: Due To The Specialized Distressing and Wash Process, Each Garment Is Unique. 80% Cotton, 20% Polyester Imported..."
+    },
+    {
+      "id": "p-1320658960508",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Jaden Long Puffer Jacket - Black",
+      "productType": "Mens Outerwear",
+      "price": 1563.1,
+      "compareAtPrice": 3772.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/HD19J104_Black_JR_V1.jpg?v=1792685900",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black. Hood Full Zip Closure Side Hand Pocket Shell: 100% Polyester Lining: 100% Polyester Filling: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-95057084433",
+      "categoryId": "cat-mens-pants-1",
+      "name": "Hunter Slim Cargo Pants - Khaki",
+      "productType": "Mens Pants",
+      "price": 1347.5,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-10-25_S7_11_KCCARGO_Khaki_KF_DJ_11-25-45_106276_PXF.jpg?v=1744408590",
+      "colors": [
+        "Khaki"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Camouflage And Khaki. Button Closure Draw cord Zip Fly Side Hand Pockets Cargo Pockets Back Pockets Ankle Zipper Slim Fit 31 Inseam 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539302568060",
+      "categoryId": "cat-kids",
+      "name": "Mini Dancing Queen II Flare Jeans - Medium Wash",
+      "productType": "Kids Pants & Jeans",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/MiniDancingQueenIIFlareJeans-MediumWash_MER_3.jpg?v=1707766775",
+      "colors": [
+        "Medium Wash"
+      ],
+      "sizes": [
+        "4",
+        "4/5",
+        "5",
+        "6",
+        "6/6X",
+        "6X",
+        "7",
+        "7/8",
+        "8",
+        "10",
+        "10/12",
+        "12",
+        "14",
+        "14/16",
+        "16"
+      ],
+      "description": "Available In Medium Wash. Flare Jeans High Rise Stretch Denim Solid 5 Pocket Button Closure Zip Fly Disclaimer: Due To The Specialized Wash and Distressing Process, Each Garment Is Unique. 55% Cotton 37% Polyester 7% Lyocell 1% Spandex Imported"
+    },
+    {
+      "id": "p-6541148553340",
+      "categoryId": "cat-girls",
+      "name": "Mini Be Adventurous Puffer Jacket - Black/Pink",
+      "productType": "Kids Jackets & Coats",
+      "price": 808.5,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-26-24_S6_3_201911_BlackPink_RA_JS_09-43-11_46747_CM.jpg?v=1724778168",
+      "colors": [
+        "Black/Pink"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "6X",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Black/Pink. Puffer Coat Hooded Hoodie is Zipper Removable Long Sleeve Zip Up Side Pockets Quilted 100% Polyester Model Wears Size 10 Imported"
+    },
+    {
+      "id": "p-6537031745660",
+      "categoryId": "cat-boys",
+      "name": "Mini Ice Cube It Was A Good Day Tee - White",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 915.76,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/10-27-22Studio6_CE_DJ_16-28-06_53_ICB115522_White_1815_PB.jpg?v=1666982676",
+      "colors": [
+        "White"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In White. Ice Cube Graphic Tee \"It Was A Good Day\" Verbiage Short Sleeve Crew Neck Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. 100% Cotton Imported"
+    },
+    {
+      "id": "p-6540423200892",
+      "categoryId": "cat-kids-nova-deals",
+      "name": "Mini Fly Vibes Jogger Pant - Heather Grey",
+      "productType": "Kids Pants & Jeans",
+      "price": 646.8,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-30-23Studio6_RA_AA_14-49-50_48_RB3B11_HeatherGrey_63278_MP.jpg?v=1701799557",
+      "colors": [
+        "Heather Grey"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10/12",
+        "14/16",
+        "18"
+      ],
+      "description": "Available In Black, Charcoal, Heather Grey, Navy And Olive. Joggers Side Pockets Solid Cargo Elastic Waist Model Wears Size 10 100% Polyester Imported"
+    },
+    {
+      "id": "p-6543104737404",
+      "categoryId": "cat-kids-sale",
+      "name": "Mini Finezza Embellished Straight Leg Jeans - Charcoal",
+      "productType": "Kids Pants & Jeans",
+      "price": 430.12,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-24-25_S3_40_DCD704830_Charcoal_ZSR_AF_JR_15-24-44_83544_PXF.jpg?v=1761596779",
+      "colors": [
+        "Charcoal"
+      ],
+      "sizes": [
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Charcoal. Straight Leg Jeans \"Finezza\" Verbiage 5 Pocket Detail Front Zipper And Button Closure Rhinestone Detail 83% Cotton 15% Polyester 2% Spandex Model Wears Size 10 Imported"
+    },
+    {
+      "id": "p-6545344331900",
+      "categoryId": "cat-new-arrivals-women",
+      "name": "CloudForm™ Strappy Back Sports Bra - Pistachio",
+      "productType": "Nova Sport Tops",
+      "price": 1832.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-01-26_Nova-Pistachio_LOOK_1_RA_SR_09-45-08_5627_ES_MH.jpg?v=1778696423",
+      "colors": [
+        "Pistachio"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Brown, Iris, Opal Blue, Pistachio And Yellow. Cloud Form Mid Compression Moisture Wicking Ultra Soft Body Smoothing Removable Bra Pads Spaghetti Straps Strappy Back 4.5\" Front Length Stretch Self: 67% Nylon 33% Spandex Lining: 87% Nylon 13% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545736695932",
+      "categoryId": "cat-new-arrivals-men",
+      "name": "Lightweight Nylon RipStop Running Shorts - Steel",
+      "productType": "Mens Nova Sport Bottoms",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-28-26_S2_29_PDSSMCDL011A_Steel_LB_AC_10-22-43_PLUS_32793-21_ES_ES_JA.jpg?v=1781031639",
+      "colors": [
+        "Steel"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXXL",
+        "XXL"
+      ],
+      "description": "Available In Moss And Steel. Lightweight Nylon Quick Dry Moisture Wicking Adjustable Bungee Drawstring Built In Compression Shorts Two Front Pockets Compressive Inner Short Color Block Design Self: 87% Nylon 13% Spandex Lining: 86% Polyester 14% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545916821628",
+      "categoryId": "cat-new-arrivals-kids",
+      "name": "Mini He's Got Games To Play Varsity Jacket - Red/combo",
+      "productType": "Kids Jackets & Coats",
+      "price": 539.0,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/RBH671_Red_combo_JR_V1.jpg?v=1788897951",
+      "colors": [
+        "Red/combo"
+      ],
+      "sizes": [
+        "4/5",
+        "6/7",
+        "8/10",
+        "12/14",
+        "16/18"
+      ],
+      "description": "Available In Black/White, Green/combo And Red/combo. Varsity Jacket Long Sleeve Patch Detail Fleece Self: 100% Polyester Model Wears Size 8/10 Imported"
+    },
+    {
+      "id": "p-6546781339772",
+      "categoryId": "cat-new-arrivals-nova-sport",
+      "name": "CoreFleece Cinched Waist Full Zip Jacket - Black Cherry",
+      "productType": "Nova Sport Tops",
+      "price": 2371.6,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-12-26_S1_87_B426SP4124_BlackCherry_AB_SS_4-55_PM_5710-5_PI_MWA_SG_BL.jpg?v=1796924703",
+      "colors": [
+        "Black Cherry"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black Cherry. Core Fleece Full Front Zipper Two Side Seam Pockets Hood Cinched Waist Design Raised Rubber Nova Logo 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541912408188",
+      "categoryId": "cat-new-arrivals-accessories",
+      "name": "Vivienne Crossbody Bag - Gold",
+      "productType": "Handbags",
+      "price": 1508.66,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-21-24_S5_16_HBG2439FN_Gold_AZ_DO_11-27-03_0203_PXF.jpg?v=1732305335",
+      "colors": [
+        "Gold"
+      ],
+      "sizes": [
+        "OS"
+      ],
+      "description": "Available In Gold. Crossbody Handbag Fold Over Closure Hardware Detail Metallic Imported"
+    },
+    {
+      "id": "p-8697554321",
+      "categoryId": "cat-women",
+      "name": "Sunshine See Through Cover Up Pant - Black",
+      "productType": "Swimwear",
+      "price": 915.76,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/Sunshine_See_Through_Cover_Up_Pant_-_Black_RG.jpg?v=1776449685",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Chocolate, Leopard And White. Power Mesh Pant Ruffle Side High Waist Not Lined Final Sale Disclaimer: Recommended For Pool Side Use -Not Water Resistant 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538220208252",
+      "categoryId": "cat-jeans",
+      "name": "Fairfax High Rise Stretch Cargo Jeans - Acid Wash Grey",
+      "productType": "Jeans",
+      "price": 2424.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/5-27-25__085_fairfax_high_rise_stretch_cargo_jeans_wash_WG_JR.jpg?v=1750810008",
+      "colors": [
+        "Acid Wash Grey"
+      ],
+      "sizes": [
+        "0",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Acid Wash Grey And Light Wash. Cargo Jean Medium Stretch Cargo Pockets Adjustable Ankle Toggles 31.5\" Inseam 10\" Mid Rise Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. 64% Cotton 28% Polyester 6% Viscose 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541396672636",
+      "categoryId": "cat-dresses",
+      "name": "Lola Metallic Mini Dress - Wine",
+      "productType": "Dresses",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/06-04-24_S1_22_KJGD4032810_Wine_RA_RL_13-28-08_83095_CM.jpg?v=1717776144",
+      "colors": [
+        "Wine"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Available In Wine. Metallic Micro Mini Dress Cowl Neckline Halter Cut Out Hardware Draped Asymmetrical Hem Stretch Length = 31\" 56% Polyester 35% Metallic Yarn 9% Spandex Imported"
+    },
+    {
+      "id": "p-6545297965180",
+      "categoryId": "cat-matching-sets",
+      "name": "Romania Satin Pant Set - Brown",
+      "productType": "Matching Sets",
+      "price": 3233.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/12-12-25_S2_32_25GWQ19050AB_Brown_KK_PC_14-42-42_3185_SKS.jpg?v=1765913651",
+      "colors": [
+        "Brown"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Brown. 2 Piece Ensemble Blouse And Pant Set Stretch 3/4\" Sleeve Pockets Wide Leg 33\" Inseam Self/Lining: 100% Polyester Imported"
+    },
+    {
+      "id": "p-6541382811772",
+      "categoryId": "cat-all-tops",
+      "name": "Snow Bunny Faux Fur Sweater - Black/combo",
+      "productType": "Sweaters",
+      "price": 2317.16,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-12-24_S2_9_ZDMD8909_Blackcombo_CXB_RL_13-53-27_7222_BH.jpg?v=1726259102",
+      "colors": [
+        "Black/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black/combo. Pullover Sweater Detachable Fur Trim Long Sleeve Off Shoulder Cropped Ribbed Self: 52% Viscose 25% Nylon 23% Polyester Faux Fur: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1318814580860",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Relaxed Vibe Joggers - Red",
+      "productType": "Pants",
+      "price": 646.8,
+      "compareAtPrice": 1346.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/10-14-22Studio4_MS_IM_12-07-13_20_P100_Red_R_28664_PB.jpg?v=1666044893",
+      "colors": [
+        "Red"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey, Marled Black, Navy, Olive, Pink, Plum And Red. Fleece Jogger Drawstring/Elasticized Waistband Mid-Rise Functional Front & Back Pockets Elasticized Ankle Hem Pair With Our \"Relaxed Vibe Solid Hoodie\" Self 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6544521035900",
+      "categoryId": "cat-jackets",
+      "name": "Wrap Me Up Faux Fur Coat - Brown/combo",
+      "productType": "Luxe",
+      "price": 12396.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-17-25_S5_26_B12503LX4101_Browncombo_AE_AC_13-16-38_21430_PXF.jpg?v=1763572585",
+      "colors": [
+        "Brown/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Brown/combo. Faux Fur Coat Long Sleeve Collared Tie Waist Belt Pockets Lined Non Stretch Self: 100% Polyester Lining: 100% Polyester Belt: 100% Polyester Faux Fur Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539044126844",
+      "categoryId": "cat-sweaters",
+      "name": "Cool Girl Mood Bolero Sweater - Black",
+      "productType": "Sweaters",
+      "price": 754.6,
+      "compareAtPrice": 1562.56,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-02-23Studio2_KJ_RL_14-20-39_10_AA80587_Black_P_46741_SG.jpg?v=1691540309",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Butter Yellow And Taupe. Bolero Sweater Shimmer Long Sleeve Cable Knit Cropped Self: 100% Acrylic Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546105860220",
+      "categoryId": "cat-shoes",
+      "name": "Steve Madden Calico Leather Tabi Ballet Flat - Black",
+      "productType": "Shoes",
+      "price": 6465.31,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-01-26_S2_22_CALICO_Black_KJ_JS_13-25-03_11015_CM_CM.jpg?v=1776384155",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "11"
+      ],
+      "description": "Available In Black. Tabi Toe Detail 0.25 inch heel height Leather upper material Textile lining Synthetic sock Synthetic sole Imported Imported"
+    },
+    {
+      "id": "p-10012222225",
+      "categoryId": "cat-bottoms",
+      "name": "Tasha Dressy High Rise Pants - Charcoal",
+      "productType": "Pants",
+      "price": 1563.1,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/Fashion_Nova_12-04-17-274.jpg?v=1704490108",
+      "colors": [
+        "Charcoal"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Brown, Burgundy, Charcoal, Eggplant, Light Pink, Mustard, Navy And Olive. High Rise Full Stretch Dressy Trouser Pants Pleated Leg Detail 2 Front Pockets Wide Leg Belt Loops 33 inseam. Based on a size Small Self: 65% Polyester 30% Rayon 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538737877116",
+      "categoryId": "cat-mens",
+      "name": "Show Up Short Sleeve Cuban Shirt - Black",
+      "productType": "Mens Shirts",
+      "price": 970.2,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/NSKT4509_Black_JR_V1.jpg?v=1791219908",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'2 - Wearing Large Big & Tall: Height 6'3- Wearing XXXL Available In Black, Burgundy, Chocolate, Green, Grey, Navy, Off White, Pink, Red, Stone And White. Cuban Collar Short Sleeve Front Button Closure Left Chest Pocket 96% Polyester, 4% Elastane Pair With \"Show Up Slim Slit Pants\" Or \"Show Up Basketball Short\" Imported Available In..."
+    },
+    {
+      "id": "p-6546865782908",
+      "categoryId": "cat-mens-tops",
+      "name": "410 Relaxed Zip Hoodie - Black",
+      "productType": "Mens Fleece Tops",
+      "price": 1886.5,
+      "compareAtPrice": 2963.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_12_P526MFT3740_Black_AE_AM_18-36-27_0232-7_CM_BL.jpg?v=1792531960",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black And Heather Grey. 410 GSM Zip Up Hoodie Relaxed Fit Front Full Zipper Closure Side Hand Pockets Long Sleeves Pair With \"410 Relaxed Shorts - Black\" Pair With \"410 Relaxed Jogger - Black\" Pair With \"410 Relaxed Cargo Sweatpants - Black\" Pair With \"410 Relaxed Sweatpants - Black\" 80% Cotton, 20% Polyester Imported Available In..."
+    },
+    {
+      "id": "p-6538129703036",
+      "categoryId": "cat-mens-graphics",
+      "name": "Stay United Oversized Short Sleeve Tee - Grey",
+      "productType": "Mens Graphic Tees",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-25-23Studio8_DD_IM_09-39-58_15_FNSTAY_Grey_0084_PLUS_JB_FL_1_Back_MWA_PI.jpg?v=1797610127",
+      "colors": [
+        "Grey"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'1 - Wearing Large Big and Tall: Height 6'5 - Wearing XXL Available In Cream And Grey. Crew Neck Short Sleeve Vintage Wash Print Screen Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6536632860796",
+      "categoryId": "cat-mens-jeans",
+      "name": "Cornell Ripped Skinny Jeans - White",
+      "productType": "Mens Jeans",
+      "price": 970.2,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-20-26_S9_14_MPDS1_White_ZSR_KP_PC_08-45-03_0077-6_SG.jpg?v=1795536578",
+      "colors": [
+        "White"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black, Black Wash, Dark Wash, Grey, Jet Black, Light Blue Wash, Rinse Blue Wash, Vintage Blue Wash, Vintage Dark Wash, Vintage Wash And White. Model Height: 6'2 Large - Waste size 32 Big & Tall: Height 6'3 - Waist Size 42 5 Pocket Detail Zip Fly Skinny Fit Knee Rips 33\" Inseam Disclaimer: Due To The Distressing Process, Each Garment..."
+    },
+    {
+      "id": "p-1322391470204",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Wesley Packable Puffer Jacket - Black",
+      "productType": "Mens Outerwear",
+      "price": 1078.0,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-18-23Studio7_CC_DJ_14-36-49_38_FNMM314_Black_P_47132_MP.jpg?v=1763489597",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Olive, Red And Tan. Funnel Neck Front Zipper Closure Side Zipper Pockets Packable Jacket Shell: 100% Nylon Lining: 100% Polyester Filling: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6540848562300",
+      "categoryId": "cat-mens-pants-1",
+      "name": "Kyle Straight Cargo Pants - Khaki",
+      "productType": "Mens Pants",
+      "price": 1347.5,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/ZDF01T420016_Khaki_JR_V1.jpg?v=1793738883",
+      "colors": [
+        "Khaki"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black And Khaki. Stright Fit Button Closure Zip Fly Cargo Pockets Side Hand Pockets Back Pockets 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6536686665852",
+      "categoryId": "cat-kids",
+      "name": "Mini Stole Your Toys Oversized Hoodie - Chocolate",
+      "productType": "Kids Sweatshirts & Hoodies",
+      "price": 646.8,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-07-23Studio6_RA_AA_13-14-27_16_ZDKWMKT40418_Olive_P_32338_CM_SL_20208714776700_GIRLS_b32e0391-7603-41c2-8706-a2f7337aca36.jpg?v=1789425896",
+      "colors": [
+        "Chocolate"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey And Olive. Oversized Fit Long Sleeve Front Kangaroo Pocket \"Mini Stole Your Toys Oversized Jogger\" Sold Separately 60% Cotton 40% Polyester Imported"
+    },
+    {
+      "id": "p-6541699776636",
+      "categoryId": "cat-girls",
+      "name": "Mini Made It Out Of Something Fray Jean - Black/combo",
+      "productType": "Kids Pants & Jeans",
+      "price": 646.8,
+      "compareAtPrice": 1993.76,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-21-24_S6_7_FNK1012002_Blackcombo_RA_JS_09-54-21_45670_BH.jpg?v=1724338352",
+      "colors": [
+        "Black/combo"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "6X",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Black/combo And Medium Wash. Fray Jean Tie Dye 5 Pocket 98% Cotton 2% Spandex Model Wears Size 10 Imported"
+    },
+    {
+      "id": "p-6540858589308",
+      "categoryId": "cat-boys",
+      "name": "Mini Forget About The Rest Skinny Jean - Olive",
+      "productType": "Kids Pants & Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-20-24_S8_24_FNB4444BWWCAR_Olive_KT_AA_13-49-30_83806_SG.jpg?v=1716333978",
+      "colors": [
+        "Olive"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "description": "Available In Olive. Skinny Cargo Jean Cargo Pockets Distressed Detail Model Wears Size 10 98%COTTON,2%SPANDEX Imported"
+    },
+    {
+      "id": "p-6535841775740",
+      "categoryId": "cat-kids-nova-deals",
+      "name": "Mini Stole Your Toys Oversized Jogger - Black",
+      "productType": "Kids Pants & Jeans",
+      "price": 646.8,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-07-22SquadGoals_SN_14-23-33_1__5264_JB_MH_20181110816892_BOYS_ef07f143-4ccf-4e88-a58f-81c960c1a830.jpg?v=1789423339",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey, Nude And Olive. Oversized Jogger Faux Drawstring Pockets Match With Tyson Jogger \"Mini Stole Your Toys Oversized Hoodie\" sold separately 60% Cotton 40% Polyester Imported"
+    },
+    {
+      "id": "p-6543477866620",
+      "categoryId": "cat-kids-sale",
+      "name": "Mini Hard At Work Patchwork Straight Leg Jeans - Black",
+      "productType": "Kids Pants & Jeans",
+      "price": 322.32,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/06-26-25_S6_8_B14280_Black_AE_MC_11-25-53_106997_PXF.jpg?v=1755719959",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Available In Black. Straight Leg Jeans Plaid Patchwork Detail 5 Pocket Detail Front Zipper And Button Closure 66% Cotton 32% Polyester 2% Spandex Model Wears Size M XS = 4/5, S = 6/7, M = 8/10, L = 12/14, XL = 16/18 Imported"
+    },
+    {
+      "id": "p-6545344561276",
+      "categoryId": "cat-new-arrivals-women",
+      "name": "CloudForm™ 3″ Invisible Scrunch Biker Short - Pistachio",
+      "productType": "Nova Sport Bottoms",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-01-26_Nova-Pistachio_LOOK_3_RA_SR_10-53-38_5979_ES_MH.jpg?v=1778696535",
+      "colors": [
+        "Pistachio"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Brown, Buttermilk, Iris, Midnight Orchid And Pistachio. Cloud Form Biker Short Mid Compression Moisture Wicking Ultra Soft Body Smoothing Invisible Butt Scrunch Detail 3\" Inseam Stretch Front Seam Free 67% Nylon 33% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545737449596",
+      "categoryId": "cat-new-arrivals-men",
+      "name": "Lightweight Reflective Running Tank - Moss",
+      "productType": "Mens Nova Sport Tops",
+      "price": 1509.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_2_PDSNSMCDL001_Moss_AE_AM_16-54-10_0074-8_PI_PI_CM_JA.jpg?v=1793724050",
+      "colors": [
+        "Moss"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXXL",
+        "XXL"
+      ],
+      "description": "Available In Black And Moss. Light Weight Quick Dry Moisture Wicking Silver Reflective Shoulder Detail Silver Reflective Logo Tank Design Self: 87% Nylon 13% Spandex Contrast: 86% Nylon 14% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546007130236",
+      "categoryId": "cat-new-arrivals-kids",
+      "name": "Mini Confidence Is Key Fleece Cargo Open Bottom Pants - Black",
+      "productType": "Kids Pants & Jeans",
+      "price": 646.8,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/ATB60_Black_JR_V1.jpg?v=1790194162",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "4",
+        "4/5",
+        "5/6",
+        "6/7",
+        "7",
+        "8/10",
+        "12/14",
+        "16/18"
+      ],
+      "description": "Available In Black, Charcoal, Navy, Olive And Red. Open Bottom Pants Cargo Pockets Fleece Pair With \"Mini Confidence Is Key Fleece Zip Hoodie\" Model Wears Size 8/10 100% Polyester Imported"
+    },
+    {
+      "id": "p-6546705023100",
+      "categoryId": "cat-new-arrivals-nova-sport",
+      "name": "ProStretch™ Long Sleeve Top - Black Cherry",
+      "productType": "Nova Sport Tops",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-12-26_S1_81_B426SP1335_BlackCherry_AB_SS_4-36_PM_5678-11_PI_MWA_BL.jpg?v=1796924522",
+      "colors": [
+        "Black Cherry"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black Cherry, Desert Dune, Eclipse Navy, Midnight Sky And Rose Mauve. Pro Stretch Light Weight Abrasion Resistant Moisture Wicking Quick Dry Ultra Breathable Ultra Soft Four Way Stretch Long Sleeve Hip Length Silver Reflective Nova Logo 81% Nylon 19% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6542403829884",
+      "categoryId": "cat-new-arrivals-accessories",
+      "name": "Cooler Clutch - Gold",
+      "productType": "Handbags",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/02-18-25_S6_92_LM8901_Gold_ZSR_CZ_JS_14-44-26_28936_PXF.jpg?v=1740020506",
+      "colors": [
+        "Gold"
+      ],
+      "sizes": [
+        "OS"
+      ],
+      "description": "Available In Gold And Red. Clutch Handbag Hard Case Removeable Strap Dimensions: 8x2.5x7 in Imported"
+    },
+    {
+      "id": "p-950117188",
+      "categoryId": "cat-women",
+      "name": "Spree Dress - Black",
+      "productType": "Dresses",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/SpreeDress-Black_MER.jpg?v=1639442336",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Go on the spree without the splurge! Our maxi-length Spree Dress in black features a deep V neckline, slightly padded shoulders, long sleeves and a high double slit to best accentuate your super sexy shape. Deep V Neckline Padded Shoulders Maxi Length Double Slit Long Sleeve Raw Hem 94% Polyester 6% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6540289998972",
+      "categoryId": "cat-jeans",
+      "name": "Remi Ripped Stretch Baggy Jeans - Grey",
+      "productType": "Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/01-20-24_S2_24_FNCRGHFL01AT_Grey_KJ_RL_12-35-23_28780_PXF.jpg?v=1706129623",
+      "colors": [
+        "Grey"
+      ],
+      "sizes": [
+        "0",
+        "00",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Grey And Medium Wash. Straight Leg Jean Medium Stretch Ripped 5 Pocket 34\" Inseam 11\" High Rise Disclaimer: Due To The Specialized Wash and Distressing Process, Each Garment Is Unique 93% Cotton 6% Polyester 1% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538891395196",
+      "categoryId": "cat-dresses",
+      "name": "Gabbi Cut Out Mini Dress - Black",
+      "productType": "Dresses",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/04-11-23Studio1_TA_AC_10-32-17_9_D13453_Black_33173_SG.jpg?v=1681507034",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. Mini Dress High Neck Sleeveless Hardware Details Cut Outs Double Lined Stretch 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545875828860",
+      "categoryId": "cat-matching-sets",
+      "name": "Jules Lace Mesh Pant Set - Black",
+      "productType": "Matching Sets",
+      "price": 2694.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/06-03-26_S4_18_82205SK_Black_ZSR_AB_IM_10-49-06_30506_PXF.jpg?v=1780690767",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black. 2 Piece Ensemble Cami And Wide Leg Pant Set Adjustable Straps Stretch Elastic Waistband Short Lining 33\" Inseam Final Sale Self : 95% Polyester 5% Spandex Top Contrast: 100% Polyester Bottom Lining : 100% Polyester Imported"
+    },
+    {
+      "id": "p-6539043537020",
+      "categoryId": "cat-all-tops",
+      "name": "Positive Energy Turtleneck Sweater - Oatmeal",
+      "productType": "Sweaters",
+      "price": 754.6,
+      "compareAtPrice": 1778.16,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-21-23Studio2_TK_RJ_14-12-12_18_AA82483_Oatmeal_52059_BH_KP.jpg?v=1759442790",
+      "colors": [
+        "Oatmeal"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Butter Yellow, Chocolate, Oatmeal And Purple. Pullover Sweater Turtleneck Long Sleeve Self: 100% Acrylic Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6541347324028",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Candice Lounge Flare Pant - Black",
+      "productType": "Lounge",
+      "price": 646.8,
+      "compareAtPrice": 1562.56,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/12-03-24_S2_26_75776_Black_CXB_RL_14-53-20_44318_PXF.jpg?v=1733434411",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Brown, Heather Grey, Olive And Sand. Lounge Pant Elastic Waistband Fleece Drawstring Pockets Stretch Pair With \" Candice Lounge Hoodie\" \" Candice Lounge Crew Neck\" Self: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6543959392380",
+      "categoryId": "cat-jackets",
+      "name": "Soft Statement Faux Fur Coat - Chocolate",
+      "productType": "Luxe",
+      "price": 12396.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-13-25_S5_55_C47341_Chocolate_ZSR_AE_DR_15-33-22_19669_SKS.jpg?v=1763398932",
+      "colors": [
+        "Chocolate"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Chocolate And Cream. Faux Fur Coat Long Sleeve Collared Contrast Fur Trim Pockets Front Hook And Eye Closure Lined Non Stretch Self: 100% Polyester Lining: 97% Polyester 3% Spandex Faux Fur Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538941333628",
+      "categoryId": "cat-sweaters",
+      "name": "Madison Stripe Cropped Cardigan - Black/White",
+      "productType": "Sweaters",
+      "price": 1616.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/07-14-23Studio1_CB_SS__11-30-46_18_90486N_BlackWhite_0534_SG.jpg?v=1689705853",
+      "colors": [
+        "Black/White"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black/White And Ivory/combo. Cardigan Sweater Chevron Stripe Button Front Bubble Sleeve Contrast Trim Cropped 50% Viscose, 28% Polyester, 22% Nylon Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546497470588",
+      "categoryId": "cat-shoes",
+      "name": "Steve Madden Catnyss Heels - Olive",
+      "productType": "Shoes",
+      "price": 7543.3,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/06-10-26_S4_23_CATNYSS_Olive_KJ_JS_11-37-16_34247_MWA.jpg?v=1781287817",
+      "colors": [
+        "Olive"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10",
+        "11"
+      ],
+      "description": "Available In Olive And Pink/combo. Heeled Sandals Strappy Knots Hardware Round Toe Leather 4.25\" Ultra High Heel Imported"
+    },
+    {
+      "id": "p-9952368465",
+      "categoryId": "cat-bottoms",
+      "name": "Victoria High Waisted Dress Pants - Royal",
+      "productType": "Pants",
+      "price": 1078.0,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/06-07-23Studio2_KJ_RL_13-31-25_30_P9683_Royal_P_14062_EH.jpg?v=1750178139",
+      "colors": [
+        "Royal"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Caffe, Charcoal, Chocolate, Hunter Green, Navy, Oatmeal, Periwinkle, Royal, Taupe, Turquoise And White. Crepe Knit High Waist Hidden Back Zipper Dressy Pants Pintuck On Front 35 inseam. Based on a size Small 95% Polyester 5% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6536630009980",
+      "categoryId": "cat-mens",
+      "name": "Tyson Hoodie - Chocolate",
+      "productType": "Mens Fleece Tops",
+      "price": 970.2,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_5_NMKT40418_Chocolate_AE_AM_20-19-37_0369-7_ES_BL.jpg?v=1793994603",
+      "colors": [
+        "Chocolate"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Chocolate, Heather Grey, Hunter Green, Mocha, Navy, Olive, Plum, Red, Tan And White. Hood With Drawstring Long Sleeve Kangaroo Pocket Ribbing On Cuffs And Hem 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546865815676",
+      "categoryId": "cat-mens-tops",
+      "name": "410 Relaxed Zip Hoodie - Heather Grey",
+      "productType": "Mens Fleece Tops",
+      "price": 1886.5,
+      "compareAtPrice": 2963.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_5_P526MFT3740_HeatherGrey_AE_AM_18-06-39_0182-7_SG_BL.jpg?v=1792530180",
+      "colors": [
+        "Heather Grey"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black And Heather Grey. 410 GSM Zip Up Hoodie Relaxed Fit Front Full Zipper Closure Side Hand Pockets Long Sleeves Pair With \"410 Relaxed Shorts - Heather Grey\" Pair With \"410 Relaxed Jogger - Heather Grey\" Pair With \"410 Relaxed Cargo Sweatpants - Heather Grey\" Pair With \"410 Relaxed Sweatpants - Heather Grey\" 80% Cotton, 20%..."
+    },
+    {
+      "id": "p-6538665951356",
+      "categoryId": "cat-mens-graphics",
+      "name": "Unknown Future Short Sleeve Tee - Black",
+      "productType": "Mens Graphic Tees",
+      "price": 1077.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/03-08-23Studio5_DD_DJ_11-03-46_38_SPDN2239M_Black_P_1108_JB.jpg?v=1678812529",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'4 - Wearing Large Big and Tall: Height 6'5 - Wearing XXXL Available In Black. Crew Neck Short Sleeve Print Screen Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. Print Placement Will Vary. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537547939964",
+      "categoryId": "cat-mens-jeans",
+      "name": "Ready To Unwind Stacked Skinny Jeans - Black Wash",
+      "productType": "Mens Jeans",
+      "price": 2155.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/01-24-23Studio8_DM_DJ_15-12-19_95_FNMH1260_BlackWash_P_6609_EH.jpg?v=1675123839",
+      "colors": [
+        "Black Wash"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black Wash. Stacked Skinny Fit Stretch Denim 5 Pocket Zip Fly Button Closure Disclaimer: Due To The Distressing Process, and Wash Process, Each Garment Is Unique. Self: 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6535335936124",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Nixer Puffer Jacket - Tan",
+      "productType": "Mens Outerwear",
+      "price": 1347.5,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/09-25-24_S7_28_FNMM316_Tan_P_KJ_DJ_10-33-44_11998_PXF.jpg?v=1727716166",
+      "colors": [
+        "Tan"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Navy And Tan. Full Zip Closure Side Hand Pockets Shell: 100% Nylon Padding/ Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539187748988",
+      "categoryId": "cat-mens-pants-1",
+      "name": "Mac Chino Skinny 5 Pocket Pants - Cream",
+      "productType": "Mens Pants",
+      "price": 1185.8,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-09-25_S7_4_94981_Cream_ZSR_KJ_DJ_11-07-44_105426_SG.jpg?v=1744310884",
+      "colors": [
+        "Cream"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black, Charcoal, Cream, DarkBrown, Khaki And Navy. Button Closure Zip Fly 5-Pocket Style Skinny Fit 32 Inseam 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6535628259452",
+      "categoryId": "cat-kids",
+      "name": "Mini Boyz N The Hood South Central Tee - White/combo",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 1239.16,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/MiniBoyzNTheHoodSouthCentralTee-Whitecombo_MER_4.jpg?v=1720054034",
+      "colors": [
+        "White/combo"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14"
+      ],
+      "description": "Available In White/combo. T-Shirt Boyz N The Hood Graphic Crew Neck Short Sleeve Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. 100% Cotton Imported"
+    },
+    {
+      "id": "p-6541294927996",
+      "categoryId": "cat-girls",
+      "name": "Mini Slightly Boujee Fleece Set - Red/Black",
+      "productType": "Kids Sets",
+      "price": 1508.66,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/FNG20_Red_Black_V1.jpg?v=1794606314",
+      "colors": [
+        "Red/Black"
+      ],
+      "sizes": [
+        "4/5",
+        "6/6X",
+        "7/8",
+        "10/12",
+        "14/16"
+      ],
+      "description": "Available In Red/Black. Long Sleeve Pullover Fleece Set Hooded Elastic Wasitband Full Stretch \"Slightly Boujee\" Verbiage Kangaroo Pocket Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. Top And Bottom: 100% Polyester Model Wears Size 10/12 Imported"
+    },
+    {
+      "id": "p-6541375570044",
+      "categoryId": "cat-boys",
+      "name": "Mini Won't Do Camo Shirt - Camouflage",
+      "productType": "Kids Button Downs",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-01-24_S6_9_KDF01V410201_Camouflage_TK_AP_12-01-35_52527_SG.jpg?v=1722637041",
+      "colors": [
+        "Camouflage"
+      ],
+      "sizes": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18"
+      ],
+      "description": "Available In Camouflage. Short Sleeve Button Up Fold Down Collar Front Snap Button Closure Side Slit Pair With \"Mini Won't Do Camo Straight Pants\" Daddy and Me Takedown Of \"Won't Do Camo Shirt\" Model Wears Size 10 98% Cotton 2% Elastane Imported"
+    },
+    {
+      "id": "p-6535841808508",
+      "categoryId": "cat-kids-nova-deals",
+      "name": "Mini Stole Your Toys Oversized Hoodie - Black",
+      "productType": "Kids Sweatshirts & Hoodies",
+      "price": 754.6,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-07-22SquadGoals_SN_13-49-38_1__3831_JB_WG_MH_20181030731900_BOYS_ac25b81b-204e-4522-a9f2-c76f13d7c06d.jpg?v=1789425337",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey And Olive. Oversized Fit Long Sleeve Front Kangaroo Pocket \"Mini Stole Your Toys Oversized Jogger\" sold separately Match With Tyson Hoodie 60% Cotton 40% Polyester Imported"
+    },
+    {
+      "id": "p-6544007561340",
+      "categoryId": "cat-kids-sale",
+      "name": "Mini Baggy Cool It Cowboy Pants - Grey",
+      "productType": "Kids Pants & Jeans",
+      "price": 322.32,
+      "compareAtPrice": 1778.16,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-01-25_S4_21_FNMKT53040K_Grey_AB_AA_13-42-23_10311_PXF.jpg?v=1759783160",
+      "colors": [
+        "Grey"
+      ],
+      "sizes": [
+        "6/7",
+        "8/10",
+        "12/14",
+        "16/18"
+      ],
+      "description": "Available In Grey. Pants Baggy Fit Graphics Front Zipper And Button Details 4 Pocket Detail Shell: 80% Polyester 20% Cotton Model Wears Size 8/10 Daddy and Me Takedown Of \"Baggy Cool It Cowboy Pants\" Imported"
+    },
+    {
+      "id": "p-6545345216636",
+      "categoryId": "cat-new-arrivals-women",
+      "name": "ProStretch™ 25″ Low Rise Legging - Merlot",
+      "productType": "Nova Sport Bottoms",
+      "price": 2048.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/03-25-26_S9_PM_23_B125SB1309_Merlot_JG_IM_18-54-38_0720-5_3__ES_ES_ES_JA.jpg?v=1776113153",
+      "colors": [
+        "Merlot"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Espresso, Merlot, Midnight Sky And Soft Indigo. Pro Stretch Abrasion Resistant Sweat Wicking Quick Dry Ultra Breathable Stretch Pair back with \"ProStretch Crop V-Neck Sports Top\" Low Rise 25\" Inseam Self: 81% Nylon 19% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6545737482364",
+      "categoryId": "cat-new-arrivals-men",
+      "name": "Lightweight Reflective Running Tank - Black",
+      "productType": "Mens Nova Sport Tops",
+      "price": 1509.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/05-28-26_S2_28_PDSNSMCDL001_Black_JG_PC_10-16-26_1683-25_ES_ES_JA.jpg?v=1781031501",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXXL",
+        "XXL"
+      ],
+      "description": "Available In Black And Moss. Light Weight Quick Dry Moisture Wicking Silver Reflective Shoulder Detail Silver Reflective Logo Tank Design Self: 87% Nylon 13% Spandex Contrast: 86% Nylon 14% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546007031932",
+      "categoryId": "cat-new-arrivals-kids",
+      "name": "Mini Confidence Is Key Fleece Zip Hoodie - Charcoal",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 539.0,
+      "compareAtPrice": 1077.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/ATT60_Charcoal_JR_V1.jpg?v=1788969790",
+      "colors": [
+        "Charcoal"
+      ],
+      "sizes": [
+        "4",
+        "4/5",
+        "5/6",
+        "6/7",
+        "7",
+        "8/10",
+        "12/14",
+        "16/18"
+      ],
+      "description": "Available In Black, Charcoal, Navy, Olive And Red. Zip Hoodie Long Sleeve Fleece Pair With \"Mini Confidence Is Key Fleece Cargo Open Bottom Pants\" Model Wears Size 8/10 100% Polyester Imported"
+    },
+    {
+      "id": "p-6546809716860",
+      "categoryId": "cat-new-arrivals-nova-sport",
+      "name": "ProStretch™ High Rise Piped Flare Pant - Brownstone",
+      "productType": "Nova Sport Bottoms",
+      "price": 2587.2,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-12-26_S1_92_B426SB1325_Brownstone_AB_SS_5-09_PM_5740-7_PI_MWA_BH_BL.jpg?v=1796925075",
+      "colors": [
+        "Brownstone"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Brownstone And Eclipse Navy. Pro Stretch 32\" Inseam High Rise Piping Detail On The Side Of Each Leg Wide Waistband Abrasion Resistant Moisture Wicking And Quick Dry Ultra Breathable Ultra Soft Silver Reflective Nova Logo Four Way Stretch 81% Nylon 19% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1321913548924",
+      "categoryId": "cat-new-arrivals-accessories",
+      "name": "Too Busy For You Croc Handbag - Cognac",
+      "productType": "Handbags",
+      "price": 268.42,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/06-05-20Studio3_MA_CP_14-23-26_71_19522CML_Cognac_0176_WG.jpg?v=1591402530",
+      "colors": [
+        "Cognac"
+      ],
+      "sizes": [
+        "OS"
+      ],
+      "description": "Available In Cognac. Top Handle Satchel Crossbody Chain Strap Croc Texture Fold Over Closure Faux Leather Imported"
+    },
+    {
+      "id": "p-6540181471356",
+      "categoryId": "cat-jeans",
+      "name": "Make My Day Stretch Wide Leg Jeans - Light Wash",
+      "productType": "Jeans",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/01-21-24_S2_14_U525_LightWash_KJ_RL_11-37-16_28903_PXF.jpg?v=1770559303",
+      "colors": [
+        "Light Wash"
+      ],
+      "sizes": [
+        "0",
+        "00",
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "14 Plus",
+        "16 Plus",
+        "18 Plus",
+        "20 Plus",
+        "22 Plus"
+      ],
+      "description": "Available In Dark Wash, Light Wash And Vintage Wash. Wide Leg Jean 5 Pocket 11\" High Rise 33\" Inseam High Stretch Disclaimer: Due To The Specialized Wash Process, Each Garment Is Unique. 75% Cotton 23% Polyester 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6542184087676",
+      "categoryId": "cat-dresses",
+      "name": "Jax Double Lined Mini Dress - Mocha",
+      "productType": "Dresses",
+      "price": 1885.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-21-24_S2_4_KJGD4081405_Mocha_CXB_RL_13-23-11_15589_PXF.jpg?v=1729638223",
+      "colors": [
+        "Mocha"
+      ],
+      "sizes": [
+        "XXS",
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "description": "Available In Burgundy And Mocha. Cowl Neck Mini Dress Cowl neckline Halter Double Lined Ruched Tie back Backless Stretch Length = 33\" 65% Polyester 25% Rayon 10% Spandex Imported"
+    },
+    {
+      "id": "p-6545089003644",
+      "categoryId": "cat-matching-sets",
+      "name": "Janet Checkered Lace Trim Pant Set - Black/combo",
+      "productType": "Matching Sets",
+      "price": 2694.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/01-14-26_S2_8_81932BG_Blackcombo_KJ_PC_11-02-36_29779_PXF.jpg?v=1769023532",
+      "colors": [
+        "Black/combo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black/combo. 2 Piece Ensemble Asymmetrical Top And Pant Set Non Stretch Adjustable Straps Lace Trim Elastic Waistband Wide Leg 32.5\" Inseam Disclaimer: Pattern Placement May Vary. Top Self : 100% Polyester Top Contrast : 100% Nylon Bottom Self: 100% Polyester Bottom Lining : 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546409455740",
+      "categoryId": "cat-all-tops",
+      "name": "Sara Super Warm Removable Hood Fur Trim Puffer - Ivory",
+      "productType": "Outerwear",
+      "price": 1185.8,
+      "compareAtPrice": 2694.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/SN1315_Ivory_JR_V1.jpg?v=1794612423",
+      "colors": [
+        "Ivory"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Burgundy, Chocolate, Ivory, Olive And Pink. Nylon Blend Fabric Removable Hooded Fur Trim Zipper Detail Self / Lining / Filling & Faux Fur trim : 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-1320883552380",
+      "categoryId": "cat-activewear-lounge",
+      "name": "Relaxed Vibe Joggers - Navy",
+      "productType": "Pants",
+      "price": 646.8,
+      "compareAtPrice": 1346.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/10-01-20Studio2_MS_SD_14-29-48_36_J415_Navy_8259_RA.jpg?v=1601599904",
+      "colors": [
+        "Navy"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Chocolate, Heather Grey, Marled Black, Navy, Olive, Pink, Plum And Red. Fleece Jogger Drawstring/Elasticized Waistband Mid-Rise Functional Front & Back Pockets Elasticized Ankle Hem Pair With Our \"Relaxed Vibe Solid Hoodie\" 60% Cotton 40% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546778521724",
+      "categoryId": "cat-jackets",
+      "name": "Be Your Muse Faux Fur Coat - Leopard",
+      "productType": "Luxe",
+      "price": 10779.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/1279683011_PI_PI_PI_PLUS_SG.jpg?v=1795626249",
+      "colors": [
+        "Leopard"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Leopard. Faux Fur Coat Long Sleeve Faux Fur Collar Front Hook And Eye Closures Lined Non Stretch Jacket Length From HPS = 56\" Self: 80% Modacrylic 20% Polyester Contrast: 100% Polyester Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539044749436",
+      "categoryId": "cat-sweaters",
+      "name": "Cool Girl Mood Bolero Sweater - Taupe",
+      "productType": "Sweaters",
+      "price": 754.6,
+      "compareAtPrice": 1562.56,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-02-23Studio5_KT_SS_13-55-45_17_AA80587_Taupe_4799_DQ.jpg?v=1691522097",
+      "colors": [
+        "Taupe"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Butter Yellow And Taupe. Bolero Sweater Shimmer Long Sleeve Cable Knit Cropped Self: 100% Acrylic Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546227855484",
+      "categoryId": "cat-shoes",
+      "name": "Steve Madden Morals Stiletto Booties - Wheat",
+      "productType": "Shoes",
+      "price": 9699.3,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/MORALS_Wheat_JR_V1.jpg?v=1787087411",
+      "colors": [
+        "Wheat"
+      ],
+      "sizes": [
+        "6",
+        "6.5",
+        "7",
+        "7.5",
+        "8",
+        "8.5",
+        "9",
+        "9.5",
+        "10"
+      ],
+      "description": "Available In Wheat. Heeled Bootie Lace Up Detail Fold Over Detail Pointed Toe 4\" Ultra High Heel Imported"
+    },
+    {
+      "id": "p-9982089745",
+      "categoryId": "cat-bottoms",
+      "name": "Venetian High Rise Pants - Black",
+      "productType": "Pants",
+      "price": 754.6,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/products/Fashion_Nova_09-21-17_Studio_2-3764.jpg?v=1679001228",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "1X",
+        "2X",
+        "3X"
+      ],
+      "description": "Available In Black, Charcoal, Olive And Taupe. Super High- Rise Side Zipper Millennium Fabric Skinny Leg 28\" Inseam Disclaimer: Plus Only; Runs Small Shop One Size Up 74% Rayon 22% Nylon 4% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-92057894929",
+      "categoryId": "cat-mens",
+      "name": "Tyson Hoodie - Heather Grey",
+      "productType": "Mens Fleece Tops",
+      "price": 970.2,
+      "compareAtPrice": 1885.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/10-06-26_S9PM_3_NMKT40418_HeatherGrey_AE_AM_20-07-24_0354-1_YB.jpg?v=1793994558",
+      "colors": [
+        "Heather Grey"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Black, Burgundy, Charcoal, Chocolate, Heather Grey, Hunter Green, Mocha, Navy, Olive, Plum, Red, Tan And White. Hood With Drawstring Long Sleeve Kangaroo Pocket Ribbing On Cuffs And Hem 60% Cotton 40% Polyester Imported b Available In Plus Sizes"
+    },
+    {
+      "id": "p-6546259345532",
+      "categoryId": "cat-mens-tops",
+      "name": "49ers Blitz Wind Breaker Jacket - Red",
+      "productType": "Mens Casual Jackets",
+      "price": 4311.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/JKMN311FSFFS_Red_JR_V1.jpg?v=1793291659",
+      "colors": [
+        "Red"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Available In Red. Wind Breaker Fit Mock Neck Full Front Zipper Closure Flame Details 49ers Details Ribbed Hem and Cuffs Long Sleeves Side Hand Pockets Pair \"49ers Blitz Wind Breaker Pants - Red\" Self: 100% Nylon Lining: 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6538666737788",
+      "categoryId": "cat-mens-graphics",
+      "name": "Reality Short Sleeve Tee - Brown",
+      "productType": "Mens Graphic Tees",
+      "price": 1077.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/SPDN2253M_Brown_JR_V1_FL_1_Back_MWA_PI.jpg?v=1797868999",
+      "colors": [
+        "Brown"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'4 - Wearing Large Big and Tall: Height 6'5 - Wearing XXXL Available In Brown. Crew Neck Short Sleeve Print Screen Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. Print Placement Will Vary. 100% Cotton Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6540770639996",
+      "categoryId": "cat-mens-jeans",
+      "name": "Black Jack Mike Straight Cargo Jeans - Black Wash",
+      "productType": "Mens Jeans",
+      "price": 1078.0,
+      "compareAtPrice": 2963.96,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/ZDF01D420007_BlackWash_JR_V1.jpg?v=1791225590",
+      "colors": [
+        "Black Wash"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "description": "Available In Black Wash. Straight Fit Button Closure Zip Fly Side Pockets One Back Pocket Cargo Pockets 59% Cotton 32% Polyester 8% Viscose 1% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539368562812",
+      "categoryId": "cat-mens-jackets-outerwear",
+      "name": "Beverly Tweed Shacket - Purple/combo",
+      "productType": "Mens Jackets",
+      "price": 3233.46,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/11-08-23Studio7_TH_IM_15-01-19_84_ZDF01C340024_Purplecombo_23383_JB_468x_9603915f-b31e-4524-87ac-66abeaa73660.webp?v=1700075573",
+      "colors": [
+        "Purple/combo"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Fold Down Collar Chest Pockets Front Button Closure Disclaimer: Pattern Placement May Vary. 100% Polyester Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6537064874108",
+      "categoryId": "cat-mens-pants-1",
+      "name": "All Good Slim Cargo Pants - Black",
+      "productType": "Mens Pants",
+      "price": 1078.0,
+      "compareAtPrice": 2155.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/04-10-25_S7_14_HD22B307_Black_KF_DJ_11-54-41_106329_PXF.jpg?v=1746723400",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "description": "Model Height: 6'2 - Waist: 32 - Wearing Large Available In Black And Charcoal. Stretch Twill Slim Fit Elastic Waistband With Drawstring Front And Back Pockets Cargo Pockets Self: 98% Cotton 2% Spandex Imported Available In Plus Sizes"
+    },
+    {
+      "id": "p-6539251941500",
+      "categoryId": "cat-kids",
+      "name": "Mini Original Trendsetter II Velour Set - Light Blue",
+      "productType": "Kids Sets",
+      "price": 808.5,
+      "compareAtPrice": 1616.46,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/08-21-24_S6_27_FSF96091_HotPink_RA_JS_13-11-52_46148_BH_SL.jpg?v=1733950367",
+      "colors": [
+        "Light Blue"
+      ],
+      "sizes": [
+        "2",
+        "2/3",
+        "3",
+        "4",
+        "4/5",
+        "5",
+        "6",
+        "6/6X",
+        "7",
+        "7/8",
+        "8",
+        "10",
+        "10/12",
+        "12",
+        "14",
+        "14/16",
+        "16"
+      ],
+      "description": "Available In Black, Charcoal, Chocolate, Hot Pink, Light Blue, Mauve And Red. Jogger Set Solid Hooded Detail Zip Up Velour Mommy and Me Takedown Of \"The Original Trendsetter Velour Set\" Top And Bottom: 95% Polyester 5% Spandex Imported"
+    },
+    {
+      "id": "p-6541294862460",
+      "categoryId": "cat-girls",
+      "name": "Mini Expensive And Difficult Fleece Set - Black/Pink",
+      "productType": "Kids Sets",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/FNG33_Black_Pink_V1.jpg?v=1795546693",
+      "colors": [
+        "Black/Pink"
+      ],
+      "sizes": [
+        "4/5",
+        "6/6X",
+        "7/8",
+        "10/12",
+        "14/16"
+      ],
+      "description": "Available In Black/Pink. Long Sleeve Pullover Fleece Set Hooded \"Expensive And Difficult\" Verbiage Elastic Waistband Full Stretch Kangaroo Pocket Disclaimer: Due To The Printing Process A Difference In Saturation May Occur. Each Garment Is Unique. Top And Bottom: 100% Polyester Model Wears Size 10/12 Imported"
+    },
+    {
+      "id": "p-6541124534396",
+      "categoryId": "cat-boys",
+      "name": "Mini Built Different Patch Fleece Hoodie - Black",
+      "productType": "Kids Tops & T-Shirts",
+      "price": 1346.96,
+      "compareAtPrice": null,
+      "imageUrl": "https://cdn.shopify.com/s/files/1/0293/9277/files/FNX703151_Black_JR_V1.jpg?v=1796419977",
+      "colors": [
+        "Black"
+      ],
+      "sizes": [
+        "4",
+        "4/5",
+        "5",
+        "6",
+        "6/7",
+        "7",
+        "8",
+        "8/10",
+        "10/12",
+        "12/14",
+        "14/16",
+        "16/18",
+        "18"
+      ],
+      "description": "Available In Black. Fleece Hoodie Patch Model Wears Size 10/12 100% Polyester Imported"
+    }
+  ]
+}

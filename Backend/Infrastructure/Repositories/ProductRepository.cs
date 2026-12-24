@@ -2,6 +2,7 @@
 using Domain.Entities;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using Service.Filters;
 using Service.Interfaces;
 
@@ -49,7 +50,9 @@ namespace Infrastructure.Repositories
             var query = _dbSet.AsNoTracking().Include(p => p.Category).Include(p => p.Images).AsQueryable();
 
             if (filter.CategoryId.HasValue)
-                query = query.Where(p => p.CategoryId == filter.CategoryId.Value);
+                query = query.Where(p => p.CategoryId == filter.CategoryId.Value
+                    || p.Category!.ParentCategoryId == filter.CategoryId.Value
+                    || p.Category.ParentCategory!.ParentCategoryId == filter.CategoryId.Value);
 
             if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
                 query = query.Where(p => p.Name.Contains(filter.SearchTerm));
@@ -60,13 +63,41 @@ namespace Infrastructure.Repositories
             if (filter.MaxPrice.HasValue)
                 query = query.Where(p => p.Price <= filter.MaxPrice.Value);
 
+            if (!string.IsNullOrWhiteSpace(filter.Facet))
+            {
+                var selected = filter.Facet.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .Select(value => value.ToLowerInvariant().Replace("|", ""))
+                    .Where(value => value.Contains(':'))
+                    .GroupBy(value => value[..value.IndexOf(':')]);
+                foreach (var group in selected)
+                {
+                    var parameter = Expression.Parameter(typeof(Product), "product");
+                    var field = Expression.Property(parameter, nameof(Product.CatalogFacets));
+                    Expression? predicate = null;
+                    foreach (var value in group)
+                    {
+                        var token = Expression.Constant("|" + value + "|");
+                        var contains = Expression.Call(field, nameof(string.Contains), Type.EmptyTypes, token);
+                        predicate = predicate is null ? contains : Expression.OrElse(predicate, contains);
+                    }
+                    if (predicate is not null)
+                        query = query.Where(Expression.Lambda<Func<Product, bool>>(predicate, parameter));
+                }
+            }
+
             if (filter.IsActive.HasValue)
                 query = query.Where(p => p.IsActive == filter.IsActive.Value);
 
             var totalCount = await query.CountAsync(cancellationToken);
 
-            var items = await query
-                .OrderBy(p => p.Name)
+            var ordered = filter.SortBy?.ToLowerInvariant() switch
+            {
+                "price-asc" => query.OrderBy(p => p.Price).ThenBy(p => p.Name),
+                "price-desc" => query.OrderByDescending(p => p.Price).ThenBy(p => p.Name),
+                "newest" => query.OrderByDescending(p => p.CreatedAt),
+                _ => query.OrderBy(p => p.Name)
+            };
+            var items = await ordered
                 .Skip((filter.PageNumber - 1) * filter.PageSize)
                 .Take(filter.PageSize)
                 .ToListAsync(cancellationToken);

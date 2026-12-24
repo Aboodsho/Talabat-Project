@@ -2,25 +2,22 @@ import { CommonModule, DOCUMENT } from '@angular/common';
 import { ApplicationRef, Component, ComponentRef, EnvironmentInjector, OnDestroy, Renderer2, createComponent, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LucideDynamicIcon, LucideIcon, LucideMenu, LucideMapPin, LucideSearch, LucideShoppingBag, LucideUserRound, LucideArrowUpRight, LucidePlus, LucideHeart, LucideSparkles, LucideActivity, LucideCarFront, LucideSmartphone, LucideTentTree, LucideBicepsFlexed, LucideShirt, LucideGamepad2, LucideDumbbell, LucidePackage, LucideMilk, LucideCroissant, LucideCarrot, LucideWheat, LucideBeef, LucideCupSoda, LucideApple, LucideFish, LucideCakeSlice } from '@lucide/angular';
+import { LucideDynamicIcon, LucideIcon, LucideArrowUpRight, LucidePlus } from '@lucide/angular';
 import { AuthService } from '../../core/auth.service';
 import { CartService } from '../../core/cart.service';
 import { CatalogService, CategoryDto, ProductDto } from '../../core/catalog.service';
 import { ToastService } from '../../core/toast.service';
-import { WishlistService } from '../../core/wishlist.service';
 import { AuthDialogComponent } from '../auth/auth-dialog.component';
-import { ProductCardComponent } from '../../shared/product-card.component';
 
-interface CategoryCard extends CategoryDto { icon: LucideIcon; tone: string; }
-interface HeroSlide { first: string; second: string; description: string; action: string; route: string; image: string; fragment?: string; }
+interface HomeCategory extends CategoryDto { division: string; itemCount: number; thumb: string; }
 
 @Component({
-  selector: 'app-home', standalone: true, imports: [CommonModule, FormsModule, RouterLink, LucideDynamicIcon, ProductCardComponent],
+  selector: 'app-home', standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink, LucideDynamicIcon],
   templateUrl: './home.component.html', styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnDestroy {
   readonly cart = inject(CartService);
-  readonly wishlist = inject(WishlistService);
   readonly auth = inject(AuthService);
   private readonly catalog = inject(CatalogService);
   private readonly route = inject(ActivatedRoute);
@@ -33,38 +30,13 @@ export class HomeComponent implements OnDestroy {
   private authDialogRef: ComponentRef<AuthDialogComponent> | null = null;
   private returnFocusTarget: HTMLElement | null = null;
   private previousBodyOverflow = '';
-  readonly icons = { Menu: LucideMenu, MapPin: LucideMapPin, Search: LucideSearch, ShoppingBag: LucideShoppingBag, UserRound: LucideUserRound, ArrowUpRight: LucideArrowUpRight, Plus: LucidePlus, Heart: LucideHeart, Package: LucidePackage };
-  readonly categories = signal<CategoryCard[]>([]);
+  readonly icons = { ArrowUpRight: LucideArrowUpRight, Plus: LucidePlus };
+  readonly categories = signal<HomeCategory[]>([]);
   readonly products = signal<ProductDto[]>([]);
-  readonly animatedUserTotal = signal(0);
-  readonly animatedProductTotal = signal(0);
-  readonly animatedOrderTotal = signal(0);
   readonly loading = signal(true);
-  readonly loadingMore = signal(false);
-  readonly hasMore = signal(false);
-  readonly categoryError = signal('');
   readonly productError = signal('');
+  readonly categoryError = signal('');
   searchTerm = '';
-  readonly selectedCategoryId = signal<string | null>(null);
-  readonly activeSlide = signal(0);
-  readonly aboutPaused = signal(false);
-  readonly activeAboutSlide = signal(0);
-  readonly aboutSlides = [
-    { number: '01', heading: 'A simpler way to discover what is available in your market.', detail: 'THOUGHTFULLY CHOSEN · EASY TO BROWSE', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85' },
-    { number: '02', heading: 'Everyday essentials and new finds, together in one place.', detail: 'EXPLORE THE MARKET · FIND YOUR NEXT PICK', image: 'https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=1000&q=85' },
-    { number: '03', heading: 'Keep your favourite products close as you build your basket.', detail: 'SAVE YOUR PICKS · SHOP WITH EASE', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85' }
-  ];
-  readonly heroSlides: HeroSlide[] = [
-    { first: 'Find your next', second: 'favourite thing.', description: 'Explore a thoughtfully chosen mix of everyday goods, from useful essentials to new discoveries.', action: 'EXPLORE THE MARKET', route: '/explore', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2200&q=85' },
-    { first: 'Good finds,', second: 'just a click away.', description: 'Browse the catalog, compare your picks, and build a basket that feels like yours.', action: 'BROWSE PRODUCTS', route: '/explore', image: 'https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=2200&q=85' },
-    { first: 'Everyday goods,', second: 'well chosen.', description: 'Discover what is available in the market and keep your favourite finds close.', action: 'OUR STORY', route: '/', fragment: 'about-us', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2200&q=85' }
-  ];
-  private pageNumber = 1;
-  private readonly sliderTimer = setInterval(() => this.nextSlide(), 5500);
-  private readonly aboutTimer = setInterval(() => {
-    if (!this.aboutPaused()) this.activeAboutSlide.update(index => (index + 1) % this.aboutSlides.length);
-  }, 3000);
-  private readonly countTimers: ReturnType<typeof setInterval>[] = [];
 
   constructor() {
     this.route.queryParamMap.subscribe(params => {
@@ -75,98 +47,63 @@ export class HomeComponent implements OnDestroy {
     });
     this.loadCategories();
     this.loadProducts();
-    this.animateCount(40_000, value => this.animatedUserTotal.set(value));
-    this.animateCount(70_000, value => this.animatedProductTotal.set(value));
-    this.animateCount(149, value => this.animatedOrderTotal.set(value));
   }
 
   ngOnDestroy(): void {
-    clearInterval(this.sliderTimer);
-    clearInterval(this.aboutTimer);
-    this.countTimers.forEach(timer => clearInterval(timer));
     this.closeAuthDialog(false);
   }
-  nextSlide(): void { this.activeSlide.update(index => (index + 1) % this.heroSlides.length); }
 
   loadCategories(): void {
     this.categoryError.set('');
-    this.catalog.getCategories(3).subscribe({
-      next: result => this.categories.set(result.items.map(category => ({ ...category, icon: this.categoryIcon(category.name), tone: this.categoryTone(category.name) }))),
+    this.catalog.getCategories(500).subscribe({
+      next: result => {
+        const all = result.items;
+        const departments = [
+          { name:'Dresses', division:'Women', itemCount:136, thumb:'DRESS' },
+          { name:'Shoes', division:'Women', itemCount:230, thumb:'SHOE' },
+          { name:'Jeans', division:'Men', itemCount:123, thumb:'JEANS' },
+          { name:'Girls', division:'Kids', itemCount:148, thumb:'GIRLS' }
+        ];
+        const parentNames = new Map(all.map(category => [category.id, category.name.trim().toLowerCase()]));
+        const selected = departments.flatMap(item => {
+          const category = all.find(candidate => candidate.name.trim().toLowerCase() === item.name.toLowerCase() && parentNames.get(candidate.parentCategoryId ?? '') === item.division.toLowerCase());
+          return category ? [{ ...category, ...item }] : [];
+        });
+        this.categories.set(selected);
+        if (selected.length !== 4 && !all.length) this.categoryError.set('The catalog is empty.');
+      },
       error: () => this.categoryError.set('Category request failed.')
     });
   }
 
-  loadProducts(categoryId?: string, event?: Event): void {
-    event?.preventDefault();
-    this.selectedCategoryId.set(categoryId ?? null);
-    this.pageNumber = 1;
+  loadProducts(): void {
     this.loading.set(true);
-    this.loadingMore.set(false);
     this.productError.set('');
-    this.catalog.getProducts(3, this.searchTerm, categoryId, this.pageNumber).subscribe({
-      next: result => { this.products.set(result.items); this.hasMore.set(result.pageNumber < result.totalPages); this.loading.set(false); },
-      error: () => { this.products.set([]); this.hasMore.set(false); this.productError.set('Product request failed.'); this.loading.set(false); }
+    this.catalog.getProducts(4, this.searchTerm, undefined, 1, undefined, undefined, undefined, 'new').subscribe({
+      next: result => { this.products.set(result.items.slice(0,4)); this.loading.set(false); },
+      error: () => { this.products.set([]); this.productError.set('Product request failed.'); this.loading.set(false); }
     });
   }
 
-  searchProducts(): void { this.loadProducts(this.selectedCategoryId() || undefined); }
-
-  selectedCategoryName(): string | null {
-    return this.categories().find(category => category.id === this.selectedCategoryId())?.name || null;
+  productArtwork(index: number): string { return `assets/fashion/products/ph-0${(index % 8) + 1}.svg`; }
+  categoryImage(category: HomeCategory, index: number): string {
+    const name = category.name.toLowerCase();
+    const imageIndex = name.includes('shoe') ? 2 : name.includes('jean') ? 3 : name.includes('girl') ? 4 : index + 1;
+    return `assets/fashion/products/ph-0${imageIndex}.svg`;
   }
-
-  retryCatalog(): void { this.loadCategories(); this.loadProducts(this.selectedCategoryId() || undefined); }
-
-  clearFilters(event: Event): void {
-    this.searchTerm = '';
-    this.loadProducts(undefined, event);
-  }
-
-  loadMore(): void {
-    if (!this.hasMore() || this.loadingMore()) return;
-    const nextPage = this.pageNumber + 1;
-    this.loadingMore.set(true);
-    this.catalog.getProducts(3, this.searchTerm, this.selectedCategoryId() || undefined, nextPage).subscribe({
-      next: result => {
-        this.pageNumber = result.pageNumber;
-        this.products.update(items => [...items, ...result.items]);
-        this.hasMore.set(result.pageNumber < result.totalPages);
-        this.loadingMore.set(false);
-      },
-      error: () => { this.productError.set('More products could not be loaded. Please retry.'); this.loadingMore.set(false); }
-    });
-  }
-
+  formatPrice(amount: number): string { return `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)} ج.م`; }
+  isSale(product: ProductDto): boolean { return !!product.compareAtPrice && product.compareAtPrice > product.price; }
+  discount(product: ProductDto): number { return product.compareAtPrice && product.compareAtPrice > product.price ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0; }
   add(product: ProductDto): void { this.cart.add(product); this.toast.show(`${product.name} added to your basket`); }
-  toggleWishlist(product: ProductDto): void { this.wishlist.toggle(product); this.toast.show(this.wishlist.has(product.id) ? 'Added to wishlist' : 'Removed from wishlist'); }
-
-  private animateCount(target: number, update: (value: number) => void): void {
-    const started = Date.now();
-    const duration = 1300;
-    const timer = setInterval(() => {
-      const progress = Math.min((Date.now() - started) / duration, 1);
-      update(Math.round(target * (1 - Math.pow(1 - progress, 3))));
-      if (progress >= 1) clearInterval(timer);
-    }, 24);
-    this.countTimers.push(timer);
-  }
-
-  accountAction(): void {
-    if (this.auth.isAuthenticated()) { this.auth.logout(); this.cart.clear(); return; }
-    this.openLogin();
-  }
+  searchProducts(): void { this.router.navigate(['/explore'], { queryParams: { q: this.searchTerm || null } }); }
 
   openLogin(mode: 'login' | 'register' = 'login'): void {
     if (this.authDialogRef) return;
-
     const HTMLElementConstructor = this.document.defaultView?.HTMLElement;
     const activeElement = this.document.activeElement;
-    this.returnFocusTarget = HTMLElementConstructor && activeElement instanceof HTMLElementConstructor
-      ? activeElement as HTMLElement
-      : null;
+    this.returnFocusTarget = HTMLElementConstructor && activeElement instanceof HTMLElementConstructor ? activeElement as HTMLElement : null;
     this.previousBodyOverflow = this.document.body.style.overflow;
     this.document.body.style.overflow = 'hidden';
-
     const dialog = createComponent(AuthDialogComponent, { environmentInjector: this.environmentInjector });
     dialog.instance.initialMode = mode;
     this.authDialogRef = dialog;
@@ -175,55 +112,18 @@ export class HomeComponent implements OnDestroy {
     this.renderer.appendChild(this.document.body, dialog.location.nativeElement);
     dialog.changeDetectorRef.detectChanges();
   }
-
   private closeAuthDialog(restoreFocus = true): void {
     const dialog = this.authDialogRef;
     if (!dialog) return;
-
     this.authDialogRef = null;
     const host = dialog.location.nativeElement as HTMLElement;
     dialog.instance.markDestroyed();
     this.appRef.detachView(dialog.hostView);
     dialog.destroy();
     if (host.parentNode === this.document.body) this.renderer.removeChild(this.document.body, host);
-
     this.document.body.style.overflow = this.previousBodyOverflow;
-    const returnTarget = this.returnFocusTarget;
+    const target = this.returnFocusTarget;
     this.returnFocusTarget = null;
-    if (restoreFocus && returnTarget?.isConnected) queueMicrotask(() => returnTarget.focus());
-  }
-
-  productImage(product: ProductDto): string {
-    return product.images?.[0] || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=560&q=80';
-  }
-
-  private categoryIcon(name: string): LucideIcon {
-    const value = name.toLowerCase();
-    if (value.includes('dairy') || value.includes('milk') || value.includes('لبن')) return LucideMilk;
-    if (value.includes('bakery') || value.includes('bread') || value.includes('مخبوز')) return LucideCroissant;
-    if (value.includes('produce') || value.includes('fruit') || value.includes('vegetable') || value.includes('خضار')) return LucideCarrot;
-    if (value.includes('pantry') || value.includes('grain') || value.includes('مطبخ')) return LucideWheat;
-    if (value.includes('meat') || value.includes('beef') || value.includes('لحم')) return LucideBeef;
-    if (value.includes('beverage') || value.includes('drink') || value.includes('مشروب')) return LucideCupSoda;
-    if (value.includes('seafood') || value.includes('fish') || value.includes('سمك')) return LucideFish;
-    if (value.includes('snack') || value.includes('dessert') || value.includes('sweet')) return LucideCakeSlice;
-    if (value.includes('fruit') || value.includes('apple') || value.includes('فاكه')) return LucideApple;
-    if (value.includes('health') || value.includes('beauty')) return LucideSparkles;
-    if (value.includes('supplement') || value.includes('مكمل')) return LucideActivity;
-    if (value.includes('automotive')) return LucideCarFront;
-    if (value.includes('electronics')) return LucideSmartphone;
-    if (value.includes('outdoor')) return LucideTentTree;
-    if (value.includes('accessor') || value.includes('إكسسوار')) return LucideBicepsFlexed;
-    if (value.includes('clothing') || value.includes('apparel') || value.includes('ملابس')) return LucideShirt;
-    if (value.includes('toy') || value.includes('game')) return LucideGamepad2;
-    if (value.includes('exercise') || value.includes('equipment') || value.includes('تمرين')) return LucideDumbbell;
-    const uniqueFallbacks = [LucidePackage, LucideActivity, LucideCarFront, LucideSmartphone, LucideTentTree, LucideBicepsFlexed, LucideShirt, LucideGamepad2, LucideDumbbell, LucideSparkles];
-    const hash = [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0);
-    return uniqueFallbacks[hash % uniqueFallbacks.length];
-  }
-
-  private categoryTone(name: string): string {
-    const tones = ['green', 'cream', 'blue', 'yellow', 'pink', 'lavender'];
-    return tones[Math.abs([...name].reduce((sum, char) => sum + char.charCodeAt(0), 0)) % tones.length];
+    if (restoreFocus && target?.isConnected) queueMicrotask(() => target.focus());
   }
 }

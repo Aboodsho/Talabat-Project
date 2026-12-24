@@ -32,6 +32,7 @@ namespace Service.Features.Products.Queries.User.GetProductById
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
+                CompareAtPrice = product.CompareAtPrice,
                 CategoryName = product.Category?.Name,
                 Images = product.Images.Select(i => i.ImageUrl).ToList(),
                 IsAvailable = product.StockQuantity > 0

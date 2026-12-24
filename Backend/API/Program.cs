@@ -5,6 +5,7 @@ using Infrastructure.Identity;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Serilog;
@@ -149,6 +150,13 @@ namespace API
             // pipeline: right AFTER UseCors, so the 429 response keeps the CORS headers
             app.UseCors(CorsPolicy);
             app.UseRateLimiter();
+
+            // Apply additive catalog schema changes before running idempotent seeders.
+            await using (var databaseScope = app.Services.CreateAsyncScope())
+            {
+                var database = databaseScope.ServiceProvider.GetRequiredService<AppDbContext>();
+                await database.Database.MigrateAsync();
+            }
 
             // seeding role and admin
             await IdentitySeeder.SeedRoleAsync(app.Services);

@@ -11,5 +11,7 @@ namespace Service.DTOs.Category
         public Guid Id { get; set; }
         public string Name { get; set; }=default!;
         public string? Description { get; set; }
+        public Guid? ParentCategoryId { get; set; }
+        public int SortOrder { get; set; }
     }
 }
