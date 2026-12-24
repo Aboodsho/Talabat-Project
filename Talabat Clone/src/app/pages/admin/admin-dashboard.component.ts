@@ -15,7 +15,7 @@ import { ProductReview, ReviewService } from '../../core/review.service';
   template: `
     <main class="admin-page">
       <header class="page-head">
-        <div><small class="eyebrow">NEAR MARKET · ADMINISTRATION</small><h1>Market overview<span>.</span></h1><p>Monitor your catalog and keep orders moving.</p></div>
+        <div><small class="eyebrow">NEAR FASHION · ADMINISTRATION</small><h1>Market overview<span>.</span></h1><p>Monitor your catalog and keep orders moving.</p></div>
         <button class="refresh" type="button" (click)="load()" [disabled]="loading()"><svg [class.spinning]="loading()" [lucideIcon]="icons.Refresh" [size]="16"></svg> REFRESH</button>
       </header>
 
@@ -392,3 +392,4 @@ export class AdminDashboardComponent {
     });
   }
 }
+
