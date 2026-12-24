@@ -1,4 +1,4 @@
-﻿using Domain.Exceptions;
+using Domain.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +14,8 @@ namespace Domain.Entities
         public string? Description { get; private set; }
         public  decimal Price { get; private set; }
         public int StockQuantity { get; private set; }
+        // Pipe-delimited, normalized tokens (for example: |color:black|size:XS|fit:wide-leg|).
+        public string CatalogFacets { get; private set; } = "";
         public bool IsActive { get; private set; }=true;
         public DateTime? DeletedAt { get; private set; }
 
@@ -94,6 +96,15 @@ namespace Domain.Entities
             MarkAsUpdated();
         }
 
+        public void SetCatalogFacets(IEnumerable<string> facets)
+        {
+            CatalogFacets = "|" + string.Join("|", facets
+                .Where(value => !string.IsNullOrWhiteSpace(value))
+                .Select(value => value.Trim().ToLowerInvariant().Replace("|", ""))
+                .Distinct(StringComparer.Ordinal)) + "|";
+            MarkAsUpdated();
+        }
+
         public void AssignCategory(Guid categoryId)
         {
             this.CategoryId = categoryId;
@@ -155,3 +166,4 @@ namespace Domain.Entities
         }
     }
 }
+
