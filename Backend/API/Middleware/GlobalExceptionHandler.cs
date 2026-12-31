@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;              
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Cors.Infrastructure;
+using System.Diagnostics;
 
 namespace API.Middleware
 {
@@ -60,14 +61,31 @@ namespace API.Middleware
                     _logger.LogWarning(ex, "Unique constraint violation");
                     break;
 
+                case SqlException ex:
+                    status = StatusCodes.Status503ServiceUnavailable;
+                    title = "Service temporarily unavailable";
+                    details = "Please try again in a moment.";
+                    code = "DATABASE_UNAVAILABLE";
+                    break;
+
+                case DbUpdateException { InnerException: SqlException } ex:
+                    status = StatusCodes.Status503ServiceUnavailable;
+                    title = "Service temporarily unavailable";
+                    details = "Please try again in a moment.";
+                    code = "DATABASE_UNAVAILABLE";
+                    break;
+
                 default:
                     status = StatusCodes.Status500InternalServerError;
                     title = "Server error";
                     details = "An unexpected error occurred.";
-                    _logger.LogError(exception, "Unhandled exception for user {UserId}",
-                        httpContext.User.FindFirst("sub")?.Value ?? "anonymous");     // NEW (optional)
                     break;
             }
+
+            var errorId = Activity.Current?.Id ?? Guid.NewGuid().ToString("N");
+            if (status >= StatusCodes.Status500InternalServerError)
+                _logger.LogError(exception, "Unhandled request failure {ErrorId} for user {UserId}",
+                    errorId, httpContext.User.FindFirst("sub")?.Value ?? "anonymous");
 
             var problem = new ProblemDetails
             {
@@ -80,6 +98,8 @@ namespace API.Middleware
             {
                 problem.Extensions["code"] = code;
             }
+            if (status >= StatusCodes.Status500InternalServerError)
+                problem.Extensions["errorId"] = errorId;
 
             // ===== NEW: re-apply CORS headers (the exception middleware clears them) =====
             var corsService = httpContext.RequestServices.GetRequiredService<ICorsService>();

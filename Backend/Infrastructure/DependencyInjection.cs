@@ -51,7 +51,17 @@ namespace Infrastructure
             services.AddScoped<IUnitOfWork, Infrastructure.UnitOfWork.UnitOfWork>();
             services.AddScoped<IIdentityService, IdentityService>();
 
-            services.Configure<JwtSettings>(configuration.GetSection(JwtSettings.SectionName));
+            services.AddOptions<JwtSettings>()
+                .Bind(configuration.GetSection(JwtSettings.SectionName))
+                .Validate(settings => !string.IsNullOrWhiteSpace(settings.SecretKey) && settings.SecretKey.Length >= 32,
+                    "Jwt:SecretKey must be configured with at least 32 characters.")
+                .Validate(settings => !string.IsNullOrWhiteSpace(settings.Issuer),
+                    "Jwt:Issuer must be configured.")
+                .Validate(settings => !string.IsNullOrWhiteSpace(settings.Audience),
+                    "Jwt:Audience must be configured.")
+                .Validate(settings => settings.AccessTokenMinutes > 0,
+                    "Jwt:AccessTokenMinutes must be greater than zero.")
+                .ValidateOnStart();
             services.AddSingleton<IJwtTokenService, JwtTokenService>();
 
             services.AddScoped<IUserLookupService, UserLookupService>();

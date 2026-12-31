@@ -1549,3 +1549,16 @@ SELECT * FROM AspNetUserRoles
 **EN:** Concepts to remember: Dependency Rule, interface in Service / implementation in Infrastructure, Result for expected failures, exceptions for broken rules, user id from the token.
 
 **AR:** افتكر: الـ Dependency Rule، الـ Interface في Service والتنفيذ في Infrastructure، `Result` للفشل المتوقع، والـ Exceptions لكسر القواعد، والـ Id من الـ Token.
+
+## Auth production settings
+
+Keep the signing key and database credentials out of source control.
+
+- `ConnectionStrings__DefaultConnection`: SQL Server connection for the API.
+- `Jwt__SecretKey`: a unique random value with at least 32 characters. Configure locally with user-secrets; configure the deployed API with its environment/secrets panel.
+- `Cors__AllowedOrigins__0`: `https://talabat-ecommerce.vercel.app` when the frontend calls the API cross-origin.
+- `Frontend__BaseUrl`: `https://talabat-ecommerce.vercel.app` in production. Local Development defaults to `http://localhost:4200`.
+- Email: use `Email__Provider=Console` for local development; confirmation and reset links are written to the API console only in Development. For production delivery, use `Email__Provider=Smtp` and configure `Email__Smtp__Host`, `Email__Smtp__Port`, `Email__Smtp__UserName`, `Email__Smtp__Password`, `Email__Smtp__FromEmail`, and `Email__Smtp__FromName`.
+- `Admin__Email` and `Admin__Password` are optional and only used by the admin seeder.
+
+The API applies EF migrations during startup. The `AddNotificationChannelToUsers` migration is required before `UserManager` can read or create accounts. The startup schema check now fails with a specific migration name if that column is missing.

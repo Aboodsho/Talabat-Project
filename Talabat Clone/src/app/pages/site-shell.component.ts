@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -34,7 +35,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
         </div>
       </div></div><div class="ann-gradient"></div>
     </div>
-    <header class="fashion-header">
+    <header class="fashion-header" [class.home-motion]="isHome()">
       <div class="fashion-header-main">
         <a class="fashion-brand" routerLink="/" aria-label="Near Fashion home"><img src="assets/fashion/brand/horizontal.svg" alt="Near Fashion"></a>
         <form class="fashion-search" (ngSubmit)="search()">
@@ -47,7 +48,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
           <span class="action-divider" aria-hidden="true" *ngIf="!auth.isAuthenticated()"></span>
           <a routerLink="/" [queryParams]="{account:'register'}" *ngIf="!auth.isAuthenticated()">Register</a>
           <a class="fashion-icon-link" routerLink="/wishlist" aria-label="Wishlist"><svg [lucideIcon]="icons.Heart" [size]="18"></svg></a>
-          <a class="fashion-icon-link fashion-bag" routerLink="/cart" [attr.aria-label]="'Shopping bag, ' + cart.count() + ' items'"><svg [lucideIcon]="icons.Bag" [size]="19"></svg><span>{{cart.count()}}</span></a>
+          <a class="fashion-icon-link fashion-bag" routerLink="/cart" [attr.aria-label]="'Shopping bag, ' + headerCartCount() + ' items'"><svg [lucideIcon]="icons.Bag" [size]="19"></svg><span [class.badge-pop]="cartBadgePop()">{{headerCartCount()}}</span></a>
           <a class="admin-shortcut" *ngIf="isAdmin()" routerLink="/admin">Admin</a>
         </div>
       </div>
@@ -90,6 +91,8 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     .fashion-actions a:hover,.fashion-actions button:hover{color:var(--wine)}.action-divider{height:16px;width:1px;background:var(--border);margin-inline-start:-8px;margin-inline-end:-8px}
     .fashion-actions .fashion-icon-link{position:relative;display:grid;place-items:center;width:24px;height:30px;color:var(--text-strong)}
     .fashion-bag span{position:absolute;top:-1px;inset-inline-end:-5px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;display:grid;place-items:center;border-radius:50%;background:var(--wine);color:var(--cream);font-size:10px;font-weight:700}
+    .fashion-bag span.badge-pop{animation:bag-badge-pop 200ms cubic-bezier(.22,1,.36,1) both}
+    @keyframes bag-badge-pop{0%{transform:scale(1)}55%{transform:scale(1.15)}100%{transform:scale(1)}}
     .admin-shortcut{color:var(--wine)!important}
     .fashion-nav{height:48px;max-width:1320px;margin:auto;padding:0 24px;display:flex;align-items:stretch;justify-content:center;gap:28px;overflow:auto;scrollbar-width:none}.fashion-nav::-webkit-scrollbar{display:none}
     .fashion-nav a{position:relative;display:flex;align-items:center;flex:none;color:var(--text-strong);text-decoration:none;text-transform:uppercase;font:700 12.5px/1 Inter,Arial,sans-serif;letter-spacing:.14em;transition:color 120ms ease}
@@ -105,17 +108,44 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     @media(max-width:860px){.ann-ticker{height:39px;font-size:11px;letter-spacing:.02em}.ann-window{height:36px;mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}.ann-tag{margin-inline-start:20px}.ann-separator{margin-inline:20px}.ann-full{display:none}.ann-short{display:inline}.fashion-header-main{height:107px;padding:9px 18px 10px;grid-template-columns:1fr auto;grid-template-rows:40px 44px;gap:8px 12px}.fashion-brand{grid-column:1;grid-row:1}.fashion-actions{grid-column:2;grid-row:1;gap:12px}.fashion-search{grid-column:1/-1;grid-row:2}.fashion-nav{height:45px;padding:0 18px;gap:24px}.footer-content{grid-template-columns:1fr 1fr;gap:28px 22px}.fashion-footer{padding:32px 18px}.footer-wordmark{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding-top:12px}.footer-column{gap:6px}}
     @media(max-width:420px){.fashion-actions{gap:9px}.fashion-actions{font-size:11px}.fashion-brand img{width:155px;max-height:38px}.fashion-nav{gap:20px}}
     @media(prefers-reduced-motion:reduce){.fashion-actions a,.fashion-actions button,.fashion-nav a,.fashion-nav a::after,.footer-column a,.footer-column button{transition-duration:0ms}}
+    @media(max-width:860px){.fashion-header-main{box-sizing:border-box;height:126px}}
+    @keyframes header-logo-shrink{from{transform:scale(1)}to{transform:scale(.88)}}
+    @keyframes header-main-shrink{from{transform:scaleY(1)}to{transform:scaleY(.94)}}
+    @supports (animation-timeline:scroll(root block)){
+      .fashion-header.home-motion .fashion-brand img{transform-origin:left center;animation:header-logo-shrink 1s linear both;animation-timeline:scroll(root block);animation-range:0 120px}
+      .fashion-header.home-motion .fashion-header-main{transform-origin:top center;animation:header-main-shrink 1s linear both;animation-timeline:scroll(root block);animation-range:0 120px}
+    }
+    @media(prefers-reduced-motion:reduce){.fashion-brand img,.fashion-header-main,.fashion-bag span.badge-pop{animation:none!important;transform:none!important}}
   `]
 })
 export class SiteShellComponent {
   readonly mobileMenuOpen=signal(false);
+  readonly isHome=signal(false);
+  readonly headerCartCount=signal(0);
+  readonly cartBadgePop=signal(false);
   readonly fashionCategories=signal<CategoryDto[]>([]);
   readonly hideFooter=signal(false);
   readonly cart=inject(CartService); readonly wishlist=inject(WishlistService); readonly toast=inject(ToastService); readonly auth=inject(AuthService);
   private readonly catalog=inject(CatalogService);
   private readonly router=inject(Router);
-  constructor(){this.syncFooter(this.router.url);this.router.events.pipe(filter((event):event is NavigationEnd=>event instanceof NavigationEnd)).subscribe(event=>this.syncFooter(event.urlAfterRedirects));this.catalog.getCategories(500).subscribe({next:result=>{const order=['men','women','new arrivals','kids'];this.fashionCategories.set(result.items.filter(category=>!category.parentCategoryId).sort((a,b)=>order.indexOf(a.name.trim().toLowerCase())-order.indexOf(b.name.trim().toLowerCase())))},error:()=>this.fashionCategories.set([])})}
-  private syncFooter(url:string){const path=url.split(/[?#]/)[0];this.hideFooter.set(path==='/admin'||path.startsWith('/admin/'))}
+  private readonly document=inject(DOCUMENT);
+  private readonly destroyRef=inject(DestroyRef);
+  private deferBadgeCount=false;
+  private badgeTimer?:ReturnType<typeof setTimeout>;
+  constructor(){
+    this.syncFooter(this.router.url);
+    this.headerCartCount.set(this.cart.count());
+    effect(()=>{const count=this.cart.count();if(!this.deferBadgeCount)this.headerCartCount.set(count)});
+    const view=this.document.defaultView;
+    const holdBadge=()=>{this.deferBadgeCount=true;if(this.badgeTimer)clearTimeout(this.badgeTimer);this.cartBadgePop.set(false)};
+    const settleBadge=()=>{this.deferBadgeCount=false;this.headerCartCount.set(this.cart.count());this.cartBadgePop.set(true);if(this.badgeTimer)clearTimeout(this.badgeTimer);this.badgeTimer=setTimeout(()=>this.cartBadgePop.set(false),240)};
+    const cancelBadge=()=>{this.deferBadgeCount=false;this.headerCartCount.set(this.cart.count());this.cartBadgePop.set(false)};
+    view?.addEventListener('near-fashion:quick-add-pending',holdBadge);view?.addEventListener('near-fashion:quick-add-complete',settleBadge);view?.addEventListener('near-fashion:quick-add-cancel',cancelBadge);
+    this.destroyRef.onDestroy(()=>{view?.removeEventListener('near-fashion:quick-add-pending',holdBadge);view?.removeEventListener('near-fashion:quick-add-complete',settleBadge);view?.removeEventListener('near-fashion:quick-add-cancel',cancelBadge);if(this.badgeTimer)clearTimeout(this.badgeTimer)});
+    this.router.events.pipe(filter((event):event is NavigationEnd=>event instanceof NavigationEnd)).subscribe(event=>this.syncFooter(event.urlAfterRedirects));
+    this.catalog.getCategories(500).subscribe({next:result=>{const order=['men','women','new arrivals','kids'];this.fashionCategories.set(result.items.filter(category=>!category.parentCategoryId).sort((a,b)=>order.indexOf(a.name.trim().toLowerCase())-order.indexOf(b.name.trim().toLowerCase())))},error:()=>this.fashionCategories.set([])});
+  }
+  private syncFooter(url:string){const path=url.split(/[?#]/)[0];this.hideFooter.set(path==='/admin'||path.startsWith('/admin/'));this.isHome.set(path==='/')}
   term='';
   readonly icons={Search:LucideSearch,Bag:LucideShoppingBag,Heart:LucideHeart};
   search(){this.router.navigate(['/explore'],{queryParams:{q:this.term||null}})}

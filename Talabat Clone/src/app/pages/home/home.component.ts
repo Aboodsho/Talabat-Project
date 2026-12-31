@@ -1,8 +1,8 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { ApplicationRef, Component, ComponentRef, EnvironmentInjector, OnDestroy, Renderer2, createComponent, inject, signal } from '@angular/core';
+import { AfterViewInit, ApplicationRef, Component, ComponentRef, ElementRef, EnvironmentInjector, OnDestroy, Renderer2, ViewChild, createComponent, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LucideDynamicIcon, LucideIcon, LucideArrowUpRight, LucideHeart, LucidePlus } from '@lucide/angular';
+import { LucideDynamicIcon, LucideIcon, LucideArrowUpRight, LucideCheck, LucideHeart, LucidePlus } from '@lucide/angular';
 import { AuthService } from '../../core/auth.service';
 import { CartService } from '../../core/cart.service';
 import { CatalogService, CategoryDto, ProductDto } from '../../core/catalog.service';
@@ -18,7 +18,7 @@ interface HomeCategory extends CategoryDto { division: string; itemCount: number
   imports: [CommonModule, FormsModule, RouterLink, LucideDynamicIcon],
   templateUrl: './home.component.html', styleUrl: './home.component.css'
 })
-export class HomeComponent implements OnDestroy {
+export class HomeComponent implements AfterViewInit, OnDestroy {
   readonly cart = inject(CartService);
   readonly auth = inject(AuthService);
   private readonly catalog = inject(CatalogService);
@@ -34,7 +34,7 @@ export class HomeComponent implements OnDestroy {
   private authDialogRef: ComponentRef<AuthDialogComponent> | null = null;
   private returnFocusTarget: HTMLElement | null = null;
   private previousBodyOverflow = '';
-  readonly icons = { ArrowUpRight: LucideArrowUpRight, Heart: LucideHeart, Plus: LucidePlus };
+  readonly icons = { ArrowUpRight: LucideArrowUpRight, Heart: LucideHeart, Plus: LucidePlus, Check: LucideCheck };
   readonly categories = signal<HomeCategory[]>([]);
   readonly products = signal<ProductDto[]>([]);
   readonly menProducts = signal<ProductDto[]>([]);
@@ -45,7 +45,18 @@ export class HomeComponent implements OnDestroy {
   readonly loading = signal(true);
   readonly productError = signal('');
   readonly categoryError = signal('');
-  readonly quickAddStates = signal<Record<string, 'loading' | 'success'>>({});
+  readonly quickAddStates = signal<Record<string, 'loading' | 'success' | 'error'>>({});
+  readonly categoryAtStart = signal(true);
+  readonly categoryAtEnd = signal(false);
+  readonly offerAtStart = signal(true);
+  readonly offerAtEnd = signal(false);
+  @ViewChild('categoryRail') private categoryRail?: ElementRef<HTMLElement>;
+  @ViewChild('categoryStart') private categoryStart?: ElementRef<HTMLElement>;
+  @ViewChild('categoryEnd') private categoryEnd?: ElementRef<HTMLElement>;
+  @ViewChild('offerRail') private offerRail?: ElementRef<HTMLElement>;
+  @ViewChild('offerStart') private offerStart?: ElementRef<HTMLElement>;
+  @ViewChild('offerEnd') private offerEnd?: ElementRef<HTMLElement>;
+  private readonly railObservers: IntersectionObserver[] = [];
   private readonly quickAddTimers = new Map<string, ReturnType<typeof setTimeout>>();
   searchTerm = '';
 
@@ -62,8 +73,38 @@ export class HomeComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.closeAuthDialog(false);
+    this.railObservers.forEach(observer => observer.disconnect());
+    this.document.defaultView?.dispatchEvent(new Event('near-fashion:quick-add-cancel'));
     this.quickAddTimers.forEach(timer => clearTimeout(timer));
     this.quickAddTimers.clear();
+  }
+
+  ngAfterViewInit(): void {
+    const view = this.document.defaultView;
+    if (!view || typeof view.IntersectionObserver === 'undefined') return;
+    const observeRail = (rail: ElementRef<HTMLElement> | undefined, start: ElementRef<HTMLElement> | undefined,
+      end: ElementRef<HTMLElement> | undefined, setStart: (value: boolean) => void, setEnd: (value: boolean) => void) => {
+      if (!rail || !start || !end) return;
+      const observer = new view.IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.target === start.nativeElement) setStart(entry.isIntersecting);
+          if (entry.target === end.nativeElement) setEnd(entry.isIntersecting);
+        }
+      }, { root: rail.nativeElement, threshold: 0.99 });
+      observer.observe(start.nativeElement);
+      observer.observe(end.nativeElement);
+      this.railObservers.push(observer);
+    };
+    observeRail(this.categoryRail, this.categoryStart, this.categoryEnd,
+      value => this.categoryAtStart.set(value), value => this.categoryAtEnd.set(value));
+    observeRail(this.offerRail, this.offerStart, this.offerEnd,
+      value => this.offerAtStart.set(value), value => this.offerAtEnd.set(value));
+  }
+
+  scrollRail(rail: HTMLElement, direction: -1 | 1): void {
+    const card = rail.querySelector<HTMLElement>('.fashion-category-card, .fashion-product-card');
+    const gap = Number.parseFloat(this.document.defaultView?.getComputedStyle(card?.parentElement ?? rail).columnGap || '16') || 16;
+    rail.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? rail.clientWidth) + gap), behavior: this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   loadCategories(): void {
@@ -158,29 +199,61 @@ export class HomeComponent implements OnDestroy {
   formatPrice(amount: number): string { return `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)} ج.م`; }
   isSale(product: ProductDto): boolean { return !!product.compareAtPrice && product.compareAtPrice > product.price; }
   discount(product: ProductDto): number { return product.compareAtPrice && product.compareAtPrice > product.price ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0; }
-  quickAddState(productId: string): 'loading' | 'success' | undefined { return this.quickAddStates()[productId]; }
+  quickAddState(productId: string): 'loading' | 'success' | 'error' | undefined { return this.quickAddStates()[productId]; }
   quickAddLabel(productId: string, productName?: string): string {
     const state = this.quickAddState(productId);
-    return state === 'loading' ? 'Adding…' : state === 'success' ? 'Added' : productName ? `Quick add ${productName}` : 'Quick add';
+    return state === 'loading' ? 'Adding…' : state === 'success' ? 'Added' : state === 'error' ? 'Try again' : productName ? `Quick add ${productName}` : 'Quick add';
   }
-  add(product: ProductDto): void {
-    if (this.quickAddState(product.id) === 'loading') return;
+  add(product: ProductDto, event?: Event): void {
+    if (this.quickAddState(product.id) === 'loading' || this.quickAddState(product.id) === 'success') return;
+    const sourceImage = (event?.currentTarget as HTMLElement | null)?.closest('.fashion-product-card')?.querySelector<HTMLImageElement>('.fashion-product-image:not(.product-hover-image)');
     const previousTimer = this.quickAddTimers.get(product.id);
     if (previousTimer) clearTimeout(previousTimer);
+    this.document.defaultView?.dispatchEvent(new Event('near-fashion:quick-add-pending'));
     this.quickAddStates.update(states => ({ ...states, [product.id]: 'loading' }));
     this.cart.addWithResult(product).subscribe(added => {
       if (!added) {
-        this.quickAddStates.update(states => { const next = { ...states }; delete next[product.id]; return next; });
+        this.document.defaultView?.dispatchEvent(new Event('near-fashion:quick-add-cancel'));
+        this.quickAddStates.update(states => ({ ...states, [product.id]: 'error' }));
+        this.quickAddTimers.set(product.id, setTimeout(() => {
+          this.quickAddStates.update(states => { const next = { ...states }; delete next[product.id]; return next; });
+          this.quickAddTimers.delete(product.id);
+        }, 1200));
         return;
       }
       this.quickAddStates.update(states => ({ ...states, [product.id]: 'success' }));
       this.toast.show(`${product.name} added to your basket`);
+      this.flyToCart(sourceImage);
       const timer = setTimeout(() => {
         this.quickAddStates.update(states => { const next = { ...states }; delete next[product.id]; return next; });
         this.quickAddTimers.delete(product.id);
-      }, 1200);
+      }, 1600);
       this.quickAddTimers.set(product.id, timer);
     });
+  }
+
+  private flyToCart(image?: HTMLImageElement | null): void {
+    const view = this.document.defaultView;
+    const finish = () => view?.dispatchEvent(new Event('near-fashion:quick-add-complete'));
+    if (!view || view.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+    const bag = this.document.querySelector<HTMLElement>('.fashion-bag');
+    if (!image || !bag) { finish(); return; }
+    const from = image.getBoundingClientRect();
+    const to = bag.getBoundingClientRect();
+    const clone = image.cloneNode(true) as HTMLImageElement;
+    Object.assign(clone.style, {
+      position: 'fixed', left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`,
+      margin: '0', objectFit: 'cover', pointerEvents: 'none', zIndex: '200', transformOrigin: 'center center',
+      transition: 'transform 600ms cubic-bezier(.55,0,.95,.45), opacity 600ms ease', transform: 'translate(0,0) scale(1)'
+    });
+    this.document.body.appendChild(clone);
+    void clone.offsetWidth;
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const scale = Math.min(to.width / from.width, to.height / from.height);
+    clone.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+    clone.style.opacity = '0';
+    setTimeout(() => { clone.remove(); finish(); }, 600);
   }
   toggleWishlist(product: ProductDto): void { this.wishlist.toggle(product); this.toast.show(this.wishlist.has(product.id) ? 'Added to wishlist' : 'Removed from wishlist'); }
   searchProducts(): void { this.router.navigate(['/explore'], { queryParams: { q: this.searchTerm || null } }); }

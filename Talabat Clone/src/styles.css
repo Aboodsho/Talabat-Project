@@ -97,3 +97,53 @@ body:has(app-home) .fashion-nav a:hover::before,body:has(app-home) .fashion-nav 
 
 /* Display headings use the same editorial face across storefront and account pages. */
 h1,h2,h3,h4,h5,h6{font-family:Fraunces,Georgia,'Times New Roman',serif!important}
+
+/* Homepage motion */
+app-home .hero-media-parallax{position:absolute;inset:0;z-index:0;overflow:hidden}
+app-home .hero-video{top:-4%;height:108%;transform-origin:center;animation:home-hero-media 650ms cubic-bezier(.22,1,.36,1) both}
+app-home .hero-video-wash{z-index:1}
+app-home .hero-line-mask{display:block;overflow:hidden;padding-block:.05em .12em}
+app-home .hero-line-inner{display:block;animation:hero-line-reveal 700ms cubic-bezier(.22,1,.36,1) 80ms both}
+@keyframes home-hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes home-hero-media{from{transform:scale(1.02)}to{transform:scale(1)}}
+@keyframes hero-line-reveal{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes home-section-reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes product-handoff{from{opacity:0}to{opacity:1}}
+@keyframes quick-add-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bag-badge-pop{0%{transform:scale(1)}55%{transform:scale(1.15)}100%{transform:scale(1)}}
+app-home .fashion-hero{animation:home-hero-enter 650ms cubic-bezier(.22,1,.36,1) both}
+app-home .fashion-category-card{animation:none;opacity:1;transform:none}
+app-home .fashion-product-card{animation:product-handoff 200ms ease-out both}
+app-home .fashion-product-card:hover{transform:translateY(-2px)}
+app-home .fashion-product-image{transition:transform 500ms cubic-bezier(.22,1,.36,1)}
+app-home .fashion-product-card:hover .fashion-product-image{transform:scale(1.04)}
+app-home .product-hover-image{opacity:0;transition:opacity 400ms ease,transform 500ms cubic-bezier(.22,1,.36,1)}
+app-home .fashion-product-card:hover .product-hover-image{opacity:1}
+app-home .quick-add{position:relative;overflow:hidden;min-height:38px;box-sizing:border-box}
+app-home .quick-add::after{content:'';position:absolute;inset-inline:0;inset-block-end:0;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left center;opacity:0}
+app-home .quick-add.adding::after{opacity:1;animation:quick-add-progress 850ms cubic-bezier(.22,1,.36,1) infinite alternate}
+app-home .quick-add.add-error{border-color:var(--wine);background:var(--surface);color:var(--wine);outline:1px solid var(--wine);outline-offset:-2px}
+app-home .quick-add.added{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+app-home .home-category-rail,app-home .home-offer-rail{position:relative;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+app-home .home-category-rail::-webkit-scrollbar,app-home .home-offer-rail::-webkit-scrollbar{display:none}
+app-home .home-category-track,app-home .home-offer-track{width:max-content;min-width:100%;display:flex;align-items:stretch;gap:16px}
+app-home .home-category-track .fashion-category-card,app-home .home-offer-track .fashion-product-card{box-sizing:border-box;flex:0 0 max(220px,min(304px,calc((100vw - 164px)/4)));scroll-snap-align:start}
+app-home .home-category-track .fashion-category-card{min-height:76px}
+app-home .home-offer-track .fashion-product-card{height:auto}
+app-home .home-rail-arrow{position:absolute;z-index:5;top:50%;width:38px;height:38px;padding:0;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--cream);color:var(--wine);font:500 22px/1 Inter,Arial,sans-serif;cursor:pointer;transform:translateY(-50%)}
+app-home .home-rail-arrow.rail-prev{inset-inline-start:5px}app-home .home-rail-arrow.rail-next{inset-inline-end:5px}
+@supports (animation-timeline:view()){
+ app-home .fashion-hero .hero-frame,app-home .category-section>.fashion-wrap,app-home .brand-rail,app-home .catalog-section>.fashion-wrap,app-home .reviews-section>.fashion-wrap{animation:home-section-reveal 520ms cubic-bezier(.22,1,.36,1) both;animation-timeline:view();animation-range:entry 0% entry 40%}
+ app-home .fashion-category-card{animation:home-section-reveal 520ms cubic-bezier(.22,1,.36,1) both;animation-timeline:view();animation-range:entry 0% entry 40%}
+ app-home .fashion-category-card:nth-child(2){animation-delay:60ms}app-home .fashion-category-card:nth-child(3){animation-delay:120ms}app-home .fashion-category-card:nth-child(4){animation-delay:180ms}app-home .fashion-category-card:nth-child(5){animation-delay:240ms}app-home .fashion-category-card:nth-child(6){animation-delay:300ms}
+ app-home .fashion-product-card{animation-name:product-handoff,home-section-reveal;animation-duration:200ms,520ms;animation-timing-function:ease-out,cubic-bezier(.22,1,.36,1);animation-fill-mode:both,both;animation-timeline:auto,view();animation-range:normal,entry 0% entry 40%}
+ app-home .fashion-product-card:nth-child(4n+2){animation-delay:0ms,60ms}app-home .fashion-product-card:nth-child(4n+3){animation-delay:0ms,120ms}app-home .fashion-product-card:nth-child(4n){animation-delay:0ms,180ms}
+ app-home .hero-media-parallax{animation:hero-parallax 700ms linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ @keyframes hero-parallax{from{transform:translateY(-4%)}to{transform:translateY(4%)}}
+}
+@media(max-width:860px){app-home .home-category-track .fashion-category-card,app-home .home-offer-track .fashion-product-card{flex-basis:max(220px,min(304px,calc((100vw - 72px)/2)))}}
+@media(max-width:420px){app-home .home-category-track .fashion-category-card,app-home .home-offer-track .fashion-product-card{flex-basis:min(82vw,304px)}}
+@media(prefers-reduced-motion:reduce){app-home .fashion-hero,app-home .fashion-hero .hero-frame,app-home .category-section>.fashion-wrap,app-home .brand-rail,app-home .catalog-section>.fashion-wrap,app-home .reviews-section>.fashion-wrap,app-home .hero-video,app-home .hero-line-inner,app-home .fashion-category-card,app-home .fashion-product-card,app-home .fashion-product-image,app-home .product-hover-image,app-home .quick-add,app-home .quick-add::after,app-home .brand-rail-track,app-home .hero-media-parallax,app-home .home-rail-arrow{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}app-home .fashion-category-card,app-home .fashion-product-card{opacity:1!important}app-home .fashion-product-card:hover{transform:none!important}app-home .brand-rail{overflow-x:auto;scrollbar-width:auto}}
+app-home .home-category-track,app-home .home-offer-track{position:relative}
+app-home .rail-sentinel{position:absolute;inset-block-start:50%;width:1px;height:1px;flex:none;opacity:0;pointer-events:none}
+app-home .rail-sentinel.rail-start{inset-inline-start:0}app-home .rail-sentinel.rail-end{inset-inline-end:0}

@@ -79,6 +79,9 @@ namespace API
             var jwt = builder.Configuration
                             .GetSection(JwtSettings.SectionName).Get<JwtSettings>()!;
 
+            if (string.IsNullOrWhiteSpace(jwt.SecretKey) || jwt.SecretKey.Length < 32)
+                throw new InvalidOperationException("Jwt:SecretKey must be configured with at least 32 characters (use user-secrets locally or Jwt__SecretKey in production).");
+
             builder.Services
                 .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
@@ -156,6 +159,28 @@ namespace API
             {
                 var database = databaseScope.ServiceProvider.GetRequiredService<AppDbContext>();
                 await database.Database.MigrateAsync();
+                try
+                {
+                    await database.Database.ExecuteSqlRawAsync(
+                        "SELECT TOP (0) [Id], [NotificationChannel] FROM [AspNetUsers]");
+                }
+                catch (Microsoft.Data.SqlClient.SqlException exception) when (exception.Number is 207 or 208)
+                {
+                    app.Logger.LogCritical(exception,
+                        "The database schema is missing the AddNotificationChannelToUsers migration. Apply pending migrations before serving auth requests.");
+                    throw;
+                }
+                try
+                {
+                    await database.Database.ExecuteSqlRawAsync(
+                        "SELECT TOP (0) [Carrier], [TrackingNumber] FROM [Orders]");
+                }
+                catch (Microsoft.Data.SqlClient.SqlException exception) when (exception.Number is 207 or 208)
+                {
+                    app.Logger.LogCritical(exception,
+                        "The database schema is missing the AddMissingOrderTrackingColumns migration. Apply pending migrations before serving order requests.");
+                    throw;
+                }
             }
 
             // seeding role and admin
