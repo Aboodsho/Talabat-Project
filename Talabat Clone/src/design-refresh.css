@@ -190,7 +190,7 @@ app-home,
 }
 .hero-kicker { color: #fff !important; font-size: 12px !important; letter-spacing: 2px !important; }
 .hero-kicker span { background: var(--accent) !important; }
-.hero-copy h1 { margin: 14px 0 !important; color: #fff !important; font: 600 clamp(36px, 6vw, 68px)/1.08 "IBM Plex Sans Arabic", Inter, sans-serif !important; letter-spacing: -.04em !important; text-transform: uppercase; }
+.hero-copy h1 { margin: 14px 0 !important; color: #fff !important; font: 600 clamp(36px, 6vw, 68px)/1.08 Fraunces, Georgia, serif !important; letter-spacing: -.04em !important; text-transform: uppercase; }
 .hero-copy h1 em { color: #fff !important; }
 .hero-copy > p { max-width: 600px !important; color: #fff !important; font-size: 15px !important; line-height: 1.5 !important; }
 .hero-link,
@@ -233,7 +233,7 @@ app-home,
 .home-serve .section-title h2 {
   margin: 6px 0 0 !important;
   color: #000 !important;
-  font: 700 24px/.95 "IBM Plex Sans Arabic", Inter, sans-serif !important;
+  font: 700 24px/.95 Fraunces, Georgia, serif !important;
   letter-spacing: -1px !important;
   text-transform: uppercase;
 }

@@ -10,7 +10,7 @@
 @import './design-refresh.css';
 /* Shared theme contract. Component-local legacy colors are migrated incrementally. */
 :root{color-scheme:light;--surface-page:#f7f6f2;--surface-card:#fff;--surface-raised:#f3f4f6;--text-primary:#17212b;--text-secondary:#5f6b74;--text-muted:#707b84;--border-default:#dce1e5;--accent:#c66a00;--accent-surface:#fff1df;--danger:#a43b24;--success:#356b3b;--shadow-panel:0 8px 24px #18253314;--focus-ring:#9a4e00}
-html,body,button,input,textarea,select{font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.65}
+html,body,button,input,textarea,select{font-family:Inter,'IBM Plex Sans Arabic',Arial,sans-serif;line-height:1.65}
 html{background:var(--surface-page)}
 body{margin:0;background:var(--surface-page);color:var(--text-primary)}
 input[type=email],input[type=tel],input[type=url],input[inputmode=numeric],input[autocomplete=cc-number],[data-ltr],.order-id{direction:ltr;text-align:start;unicode-bidi:plaintext}
@@ -94,3 +94,6 @@ body:has(app-home) .fashion-nav a,body:has(app-home) .footer-column a{position:r
 body:has(app-home) .fashion-nav a::before,body:has(app-home) .footer-column a::before{content:'';position:absolute;inset-inline:0;inset-block-end:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform 160ms ease}
 body:has(app-home) .fashion-nav a:hover::before,body:has(app-home) .fashion-nav a:focus-visible::before,body:has(app-home) .footer-column a:hover::before,body:has(app-home) .footer-column a:focus-visible::before{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){body:has(app-home) .fashion-nav a::before,body:has(app-home) .footer-column a::before{transition:none}}
+
+/* Display headings use the same editorial face across storefront and account pages. */
+h1,h2,h3,h4,h5,h6{font-family:Fraunces,Georgia,'Times New Roman',serif!important}
