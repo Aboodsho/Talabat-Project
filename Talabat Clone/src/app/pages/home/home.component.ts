@@ -136,7 +136,9 @@ export class HomeComponent implements OnDestroy {
   productArtwork(product: ProductDto, index: number): string { return product.images?.find(image => !!image?.trim()) ?? `assets/fashion/products/ph-0${(index % 8) + 1}.svg`; }
   startHeroPlayback(event: Event): void {
     const video = event.target as HTMLVideoElement;
+    video.defaultMuted = true;
     video.muted = true;
+    video.playsInline = true;
     void video.play().catch(() => undefined);
   }
   useProductFallback(event: Event, index: number): void {

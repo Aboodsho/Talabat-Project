@@ -52,6 +52,8 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
         </div>
       </div>
       <nav class="fashion-nav" aria-label="Shop by division">
+        <a routerLink="/explore" routerLinkActive="active">Products</a>
+        <a routerLink="/categories" routerLinkActive="active">Categories</a>
         <a *ngFor="let category of fashionCategories()" [routerLink]="['/category', category.id]" routerLinkActive="active">{{category.name}}</a>
       </nav>
     </header>
