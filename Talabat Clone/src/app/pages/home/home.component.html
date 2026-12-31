@@ -29,7 +29,7 @@
 
     <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
       <div class="fashion-wrap">
-        <div class="fashion-section-head"><div><small>New arrivals</small><h2 id="catalog-title">New this week</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{sort:'new'}">View all new in</a></div>
+        <div class="fashion-section-head"><div><small>New arrivals</small><h2 id="catalog-title">New this week</h2></div><a class="fashion-section-link" routerLink="/shop" [queryParams]="{category:'new-arrivals',sort:'newest'}">View all new in</a></div>
         <div class="fashion-product-grid" *ngIf="!loading() && !productError()">
           <article class="fashion-product-card" *ngFor="let product of products(); let i = index">
             <div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge" [class.new-badge]="!isSale(product)">{{isSale(product) ? 'Sale' : 'New'}}</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div>
@@ -44,21 +44,21 @@
 
     <section class="catalog-section department-products-section" id="men-products" aria-labelledby="men-products-title">
       <div class="fashion-wrap">
-        <div class="fashion-section-head"><div><small>Men</small><h2 id="men-products-title">Men's latest looks</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{q:'men'}">Shop men</a></div>
+        <div class="fashion-section-head"><div><small>Men</small><h2 id="men-products-title">Men's latest looks</h2></div><a class="fashion-section-link" routerLink="/shop" [queryParams]="{category:'men'}">Shop men</a></div>
         <div class="fashion-product-grid"><article class="fashion-product-card" *ngFor="let product of menProducts(); let i = index"><div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge" [class.new-badge]="!isSale(product)">{{isSale(product) ? 'Sale' : 'New'}}</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div><div class="fashion-product-info"><a [routerLink]="['/product',product.id]" class="fashion-product-name">{{product.name}}</a><div class="fashion-price-row"><strong>{{formatPrice(product.price)}}</strong><del *ngIf="isSale(product)">{{formatPrice(product.compareAtPrice!)}}</del></div></div></article></div>
       </div>
     </section>
 
     <section class="catalog-section department-products-section women-products-section" id="women-products" aria-labelledby="women-products-title">
       <div class="fashion-wrap">
-        <div class="fashion-section-head"><div><small>Women</small><h2 id="women-products-title">Women's latest looks</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{q:'women'}">Shop women</a></div>
+        <div class="fashion-section-head"><div><small>Women</small><h2 id="women-products-title">Women's latest looks</h2></div><a class="fashion-section-link" routerLink="/shop" [queryParams]="{category:'women'}">Shop women</a></div>
         <div class="fashion-product-grid"><article class="fashion-product-card" *ngFor="let product of womenProducts(); let i = index"><div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge" [class.new-badge]="!isSale(product)">{{isSale(product) ? 'Sale' : 'New'}}</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div><div class="fashion-product-info"><a [routerLink]="['/product',product.id]" class="fashion-product-name">{{product.name}}</a><div class="fashion-price-row"><strong>{{formatPrice(product.price)}}</strong><del *ngIf="isSale(product)">{{formatPrice(product.compareAtPrice!)}}</del></div></div></article></div>
       </div>
     </section>
 
     <section class="catalog-section offers-section" id="offers" aria-labelledby="offers-title">
       <div class="fashion-wrap">
-        <div class="fashion-section-head"><div><small>Limited time</small><h2 id="offers-title">Offers worth a look</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{sort:'price-asc'}">Shop offers</a></div>
+        <div class="fashion-section-head"><div><small>Limited time</small><h2 id="offers-title">Offers worth a look</h2></div><a class="fashion-section-link" routerLink="/shop" [queryParams]="{facet:'sale:yes'}">Shop offers</a></div>
         <div class="fashion-product-grid" *ngIf="offerProducts().length"><article class="fashion-product-card" *ngFor="let product of offerProducts(); let i = index"><div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge">Sale</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div><div class="fashion-product-info"><a [routerLink]="['/product',product.id]" class="fashion-product-name">{{product.name}}</a><div class="fashion-price-row"><strong>{{formatPrice(product.price)}}</strong><del>{{formatPrice(product.compareAtPrice!)}}</del><span>-{{discount(product)}}%</span></div></div></article></div>
         <p class="home-data-note" *ngIf="!sectionsLoading() && !offerProducts().length">There are no discounted items available right now.</p>
       </div>

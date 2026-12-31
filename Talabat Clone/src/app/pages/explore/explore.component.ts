@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { CatalogService, CategoryDto, ProductDto } from '../../core/catalog.service';
 import { ProductCardComponent } from '../../shared/product-card.component';
 
@@ -49,6 +49,8 @@ import { ProductCardComponent } from '../../shared/product-card.component';
 export class ExploreComponent {
   private readonly catalog = inject(CatalogService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private categoriesLoaded = false;
   readonly products = signal<ProductDto[]>([]);
   readonly categories = signal<CategoryDto[]>([]);
   readonly loading = signal(true);
@@ -79,14 +81,31 @@ export class ExploreComponent {
   sortBy = 'relevance';
 
   constructor() {
-    this.catalog.getCategories(50).subscribe({ next: result => this.categories.set(result.items), error: () => {} });
     this.route.queryParamMap.subscribe(params => {
       this.term = params.get('q') || '';
-      this.load(1);
+      if (this.categoriesLoaded) this.readRouteFilters(params);
+    });
+    this.catalog.getCategories(500).subscribe({
+      next: result => {
+        this.categories.set(result.items);
+        this.categoriesLoaded = true;
+        this.readRouteFilters(this.route.snapshot.queryParamMap);
+      },
+      error: () => {
+        this.categoriesLoaded = true;
+        const params = this.route.snapshot.queryParamMap;
+        const requestedCategory = params.get('category');
+        if (requestedCategory && !this.isCategoryId(requestedCategory)) {
+          this.error.set('That category filter could not be loaded. Please retry.');
+          this.loading.set(false);
+          return;
+        }
+        this.readRouteFilters(params);
+      }
     });
   }
 
-  search(): void { this.load(1); }
+  search(): void { this.writeRouteFilters(); }
   categoryLabel(category: CategoryDto): string {
     let depth = 0; let parentId = category.parentCategoryId; const seen = new Set<string>();
     while (parentId && !seen.has(parentId)) { seen.add(parentId); depth++; parentId = this.categories().find(item => item.id === parentId)?.parentCategoryId ?? null; }
@@ -98,10 +117,60 @@ export class ExploreComponent {
     if (existing >= 0 && this.selectedFacets[existing] === facet) this.selectedFacets.splice(existing, 1);
     else if (existing >= 0) this.selectedFacets.splice(existing, 1, facet);
     else this.selectedFacets.push(facet);
+    this.writeRouteFilters();
+  }
+  clearFilters(): void { this.selectedFacets.splice(0); this.categoryId.set(''); this.minPrice = null; this.maxPrice = null; this.sortBy = 'relevance'; this.writeRouteFilters(); }
+  selectCategory(id: string): void { this.categoryId.set(id); this.writeRouteFilters(); }
+
+  private readRouteFilters(params: ParamMap): void {
+    const requestedCategory = (params.get('category') || '').trim();
+    const category = requestedCategory ? this.resolveCategory(requestedCategory) : null;
+    if (requestedCategory && !category && !this.isCategoryId(requestedCategory)) {
+      this.products.set([]);
+      this.totalCount.set(0);
+      this.totalPages.set(0);
+      this.error.set(`The category “${requestedCategory}” is not available.`);
+      this.loading.set(false);
+      return;
+    }
+
+    this.error.set('');
+    this.categoryId.set(category?.id || (this.isCategoryId(requestedCategory) ? requestedCategory : ''));
+    this.minPrice = this.readPrice(params.get('minPrice'));
+    this.maxPrice = this.readPrice(params.get('maxPrice'));
+    const routeSort = (params.get('sort') || '').toLowerCase();
+    this.sortBy = routeSort === 'new' ? 'newest' : ['relevance', 'newest', 'price-asc', 'price-desc'].includes(routeSort) ? routeSort : 'relevance';
+    const allowedFacets = new Set(this.filterGroups.flatMap(group => group.options.map(option => option.value)));
+    const routeFacets = (params.get('facet') || '').split(',').map(value => value.trim().toLowerCase()).filter(value => allowedFacets.has(value));
+    this.selectedFacets.splice(0, this.selectedFacets.length, ...new Set(routeFacets));
     this.load(1);
   }
-  clearFilters(): void { this.selectedFacets.splice(0); this.categoryId.set(''); this.minPrice = null; this.maxPrice = null; this.load(1); }
-  selectCategory(id: string): void { this.categoryId.set(id); this.load(1); }
+
+  private writeRouteFilters(): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        q: this.term.trim() || null,
+        category: this.categoryId() || null,
+        minPrice: this.minPrice ?? null,
+        maxPrice: this.maxPrice ?? null,
+        sort: this.sortBy === 'relevance' ? null : this.sortBy,
+        facet: this.selectedFacets.length ? this.selectedFacets.join(',') : null
+      }
+    });
+  }
+
+  private resolveCategory(value: string): CategoryDto | null {
+    const normalized = this.slug(value);
+    const alias = ['new', 'new-in', 'new-arrival'].includes(normalized) ? 'new-arrivals' : normalized;
+    return this.categories().find(category => category.id.toLowerCase() === value.toLowerCase())
+      ?? this.categories().find(category => this.slug(category.name) === alias)
+      ?? null;
+  }
+
+  private slug(value: string): string { return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  private isCategoryId(value: string): boolean { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value); }
+  private readPrice(value: string | null): number | null { if (value === null || value.trim() === '') return null; const parsed = Number(value); return Number.isFinite(parsed) && parsed >= 0 ? parsed : null; }
 
   load(page: number): void {
     if (page < 1 || (this.totalPages() && page > this.totalPages())) return;

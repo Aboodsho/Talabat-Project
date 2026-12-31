@@ -6,6 +6,7 @@ export const routes: Routes = [
   { path: '', component: SiteShellComponent, children: [
     { path: '', component: HomeComponent, title: 'Near Fashion — Everyday goods' },
     { path: 'explore', loadComponent: () => import('./pages/explore/explore.component').then(m => m.ExploreComponent), title: 'Explore the market — Near Fashion' },
+    { path: 'shop', loadComponent: () => import('./pages/explore/explore.component').then(m => m.ExploreComponent), title: 'Shop the market — Near Fashion' },
     { path: 'categories', loadComponent: () => import('./pages/category-list/categories-list.component').then(m => m.CategoriesListComponent), title: 'All categories — Near Fashion' },
     { path: 'category/:id', loadComponent: () => import('./pages/category/category.component').then(m => m.CategoryComponent), title: 'Shop category — Near Fashion' },
     { path: 'product/:id', loadComponent: () => import('./pages/product/product-detail.component').then(m => m.ProductDetailComponent), title: 'Product — Near Fashion' },
