@@ -2,11 +2,12 @@ import { CommonModule, DOCUMENT } from '@angular/common';
 import { ApplicationRef, Component, ComponentRef, EnvironmentInjector, OnDestroy, Renderer2, createComponent, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LucideDynamicIcon, LucideIcon, LucideArrowUpRight, LucidePlus } from '@lucide/angular';
+import { LucideDynamicIcon, LucideIcon, LucideArrowUpRight, LucideHeart, LucidePlus } from '@lucide/angular';
 import { AuthService } from '../../core/auth.service';
 import { CartService } from '../../core/cart.service';
 import { CatalogService, CategoryDto, ProductDto } from '../../core/catalog.service';
 import { ToastService } from '../../core/toast.service';
+import { WishlistService } from '../../core/wishlist.service';
 import { ProductReview, ReviewService } from '../../core/review.service';
 import { AuthDialogComponent } from '../auth/auth-dialog.component';
 
@@ -24,6 +25,7 @@ export class HomeComponent implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
+  readonly wishlist = inject(WishlistService);
   private readonly reviewApi = inject(ReviewService);
   private readonly appRef = inject(ApplicationRef);
   private readonly environmentInjector = inject(EnvironmentInjector);
@@ -32,7 +34,7 @@ export class HomeComponent implements OnDestroy {
   private authDialogRef: ComponentRef<AuthDialogComponent> | null = null;
   private returnFocusTarget: HTMLElement | null = null;
   private previousBodyOverflow = '';
-  readonly icons = { ArrowUpRight: LucideArrowUpRight, Plus: LucidePlus };
+  readonly icons = { ArrowUpRight: LucideArrowUpRight, Heart: LucideHeart, Plus: LucidePlus };
   readonly categories = signal<HomeCategory[]>([]);
   readonly products = signal<ProductDto[]>([]);
   readonly menProducts = signal<ProductDto[]>([]);
@@ -151,6 +153,7 @@ export class HomeComponent implements OnDestroy {
   isSale(product: ProductDto): boolean { return !!product.compareAtPrice && product.compareAtPrice > product.price; }
   discount(product: ProductDto): number { return product.compareAtPrice && product.compareAtPrice > product.price ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0; }
   add(product: ProductDto): void { this.cart.add(product); this.toast.show(`${product.name} added to your basket`); }
+  toggleWishlist(product: ProductDto): void { this.wishlist.toggle(product); this.toast.show(this.wishlist.has(product.id) ? 'Added to wishlist' : 'Removed from wishlist'); }
   searchProducts(): void { this.router.navigate(['/explore'], { queryParams: { q: this.searchTerm || null } }); }
 
   openLogin(mode: 'login' | 'register' = 'login'): void {
