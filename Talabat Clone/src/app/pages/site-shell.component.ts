@@ -36,7 +36,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     </div>
     <header class="fashion-header">
       <div class="fashion-header-main">
-        <a class="fashion-brand" routerLink="/" aria-label="Near Fashion home"><span class="brand-dot"></span>Near Fashion</a>
+        <a class="fashion-brand" routerLink="/" aria-label="Near Fashion home"><img src="assets/fashion/brand/horizontal.svg" alt="Near Fashion"></a>
         <form class="fashion-search" (ngSubmit)="search()">
           <svg [lucideIcon]="icons.Search" [size]="16" aria-hidden="true"></svg>
           <input name="search" [(ngModel)]="term" dir="auto" placeholder="Search products" aria-label="Search products">
@@ -59,12 +59,12 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     <div class="toast" *ngIf="toast.message()">{{toast.message()}}</div>
     <footer class="fashion-footer" *ngIf="!hideFooter()">
       <div class="footer-content">
-        <a class="fashion-brand footer-wordmark" routerLink="/"><span class="brand-dot"></span>Near Fashion</a>
+        <a class="fashion-brand footer-wordmark" routerLink="/" aria-label="Near Fashion home"><img src="assets/fashion/brand/horizontal-dark.svg" alt="Near Fashion"></a>
         <nav class="footer-column" aria-label="Shop"><h2>Shop</h2><a routerLink="/categories">Categories</a><a routerLink="/explore">Products</a><a *ngFor="let category of fashionCategories()" [routerLink]="['/category',category.id]">{{category.name}}</a></nav>
         <nav class="footer-column" aria-label="Help"><h2>Help</h2><a routerLink="/size-guide">Size guide</a><a routerLink="/orders">My orders</a></nav>
         <nav class="footer-column" aria-label="Account"><h2>Account</h2><a routerLink="/" [queryParams]="{account:'login'}">Sign in</a><a routerLink="/wishlist">Wishlist</a><a routerLink="/cart">Cart</a><button type="button" *ngIf="auth.isAuthenticated()" (click)="account()">Sign out</button><a *ngIf="isAdmin()" routerLink="/admin">Admin dashboard</a></nav>
       </div>
-      <div class="footer-bottom"><span>© 2026 Near Fashion. All prices in USD.</span><span>Visa · Mastercard · PayPal · Apple Pay</span></div>
+      <div class="footer-bottom"><span>© 2026 Near Fashion.</span><span>Visa · Mastercard · PayPal · Apple Pay</span><span class="made-by"><span>Made by</span><img src="assets/fashion/shokhba-lockup.svg" alt="Shokhba"></span></div>
     </footer>
   `,
   styles: [`
@@ -79,7 +79,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     @keyframes anntick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     .fashion-header{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--border)}
     .fashion-header-main{height:75px;max-width:1320px;margin:auto;padding:0 24px;display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;align-items:center;gap:30px;border-bottom:1px solid var(--border)}
-    .fashion-brand{display:inline-flex;align-items:center;gap:9px;color:var(--text-strong);text-decoration:none;font:600 19px/1 Fraunces,Georgia,'Times New Roman',serif;white-space:nowrap}
+    .fashion-brand{display:inline-flex;align-items:center;gap:9px;color:var(--text-strong);text-decoration:none;font:600 19px/1 Fraunces,Georgia,'Times New Roman',serif;white-space:nowrap}.fashion-brand img{display:block;width:clamp(158px,15vw,205px);height:auto;max-height:42px;object-fit:contain;object-position:left center}
     .brand-dot{width:9px;height:9px;background:var(--wine);border-radius:50%;flex:none}
     .fashion-search{height:44px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 15px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--text-muted)}
     .fashion-search input{width:100%;min-width:0;border:0;outline:0;background:var(--surface-2)!important;color:var(--text);font:400 13.5px Inter,Arial,sans-serif}.fashion-search input::placeholder{color:var(--text-muted);opacity:1}
@@ -94,13 +94,14 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     .fashion-nav a:hover,.fashion-nav a.active{color:var(--wine)}.fashion-nav a.active:after{content:'';position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--wine)}.fashion-nav .sale-link{color:var(--sale)}
     .fashion-footer{min-height:319px;box-sizing:border-box;padding:44px max(24px,calc((100vw - 1320px)/2));background:var(--ink-900);color:var(--cream)}
     .footer-content{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;min-height:205px}
-    .footer-wordmark{color:var(--cream);margin-top:3px}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.footer-column h2{margin:0 0 8px;color:var(--cream);font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.footer-column a,.footer-column button{padding:0;border:0;background:none;color:var(--cream-2);text-decoration:none;text-align:start;font:400 16px/1.65 Inter,Arial,sans-serif;cursor:pointer;transition:color 120ms ease}.footer-column a:hover,.footer-column button:hover{color:var(--gold)}
+    .footer-wordmark{color:var(--cream);margin-top:3px}.footer-wordmark img{width:205px;max-height:46px}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.footer-column h2{margin:0 0 8px;color:var(--cream);font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.footer-column a,.footer-column button{padding:0;border:0;background:none;color:var(--cream-2);text-decoration:none;text-align:start;font:400 16px/1.65 Inter,Arial,sans-serif;cursor:pointer;transition:color 120ms ease}.footer-column a:hover,.footer-column button:hover{color:var(--gold)}
     .footer-bottom{min-height:38px;padding-top:14px;border-top:1px solid var(--ink-700);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;color:var(--cream-2);font:400 12px/1.5 Inter,Arial,sans-serif}
+    .made-by{display:inline-flex;align-items:center;gap:8px;color:var(--cream-2)}.made-by img{display:block;width:92px;height:24px;object-fit:contain}
     .toast{position:fixed;inset-inline-start:22px;bottom:24px;z-index:100;padding:12px 17px;background:var(--ink-900);color:var(--cream);border-inline-start:3px solid var(--wine);font-size:13px}
     a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
     :host a:hover,:host button:hover{box-shadow:none!important;transform:none!important}
     @media(max-width:860px){.ann-ticker{height:39px;font-size:11px;letter-spacing:.02em}.ann-window{height:36px;mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}.ann-tag{margin-inline-start:20px}.ann-separator{margin-inline:20px}.ann-full{display:none}.ann-short{display:inline}.fashion-header-main{height:107px;padding:9px 18px 10px;grid-template-columns:1fr auto;grid-template-rows:40px 44px;gap:8px 12px}.fashion-brand{grid-column:1;grid-row:1}.fashion-actions{grid-column:2;grid-row:1;gap:12px}.fashion-search{grid-column:1/-1;grid-row:2}.fashion-nav{height:45px;padding:0 18px;gap:24px}.footer-content{grid-template-columns:1fr 1fr;gap:28px 22px}.fashion-footer{padding:32px 18px}.footer-wordmark{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;justify-content:center;padding-top:12px}.footer-column{gap:6px}}
-    @media(max-width:420px){.fashion-actions{gap:9px}.fashion-actions{font-size:11px}.fashion-brand{font-size:18px}.fashion-nav{gap:20px}}
+    @media(max-width:420px){.fashion-actions{gap:9px}.fashion-actions{font-size:11px}.fashion-brand img{width:155px;max-height:38px}.fashion-nav{gap:20px}}
     @media(prefers-reduced-motion:reduce){.fashion-actions a,.fashion-actions button,.fashion-nav a,.footer-column a,.footer-column button{transition-duration:0ms}}
   `]
 })
