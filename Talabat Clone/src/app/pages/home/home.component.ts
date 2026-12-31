@@ -7,6 +7,7 @@ import { AuthService } from '../../core/auth.service';
 import { CartService } from '../../core/cart.service';
 import { CatalogService, CategoryDto, ProductDto } from '../../core/catalog.service';
 import { ToastService } from '../../core/toast.service';
+import { ProductReview, ReviewService } from '../../core/review.service';
 import { AuthDialogComponent } from '../auth/auth-dialog.component';
 
 interface HomeCategory extends CategoryDto { division: string; itemCount: number; thumb: string; }
@@ -23,6 +24,7 @@ export class HomeComponent implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
+  private readonly reviewApi = inject(ReviewService);
   private readonly appRef = inject(ApplicationRef);
   private readonly environmentInjector = inject(EnvironmentInjector);
   private readonly renderer = inject(Renderer2);
@@ -33,6 +35,11 @@ export class HomeComponent implements OnDestroy {
   readonly icons = { ArrowUpRight: LucideArrowUpRight, Plus: LucidePlus };
   readonly categories = signal<HomeCategory[]>([]);
   readonly products = signal<ProductDto[]>([]);
+  readonly menProducts = signal<ProductDto[]>([]);
+  readonly womenProducts = signal<ProductDto[]>([]);
+  readonly offerProducts = signal<ProductDto[]>([]);
+  readonly homeReviews = signal<Array<ProductReview & { productName: string; productId: string }>>([]);
+  readonly sectionsLoading = signal(true);
   readonly loading = signal(true);
   readonly productError = signal('');
   readonly categoryError = signal('');
@@ -58,6 +65,8 @@ export class HomeComponent implements OnDestroy {
     this.catalog.getCategories(500).subscribe({
       next: result => {
         const all = result.items;
+        const roots = new Map(all.filter(category => !category.parentCategoryId).map(category => [category.name.trim().toLowerCase(), category.id]));
+        this.loadDepartmentProducts(roots.get('men'), roots.get('women'));
         const departments = [
           { name:'Dresses', division:'Women', itemCount:136, thumb:'DRESS' },
           { name:'Shoes', division:'Women', itemCount:230, thumb:'SHOE' },
@@ -72,17 +81,54 @@ export class HomeComponent implements OnDestroy {
         this.categories.set(selected);
         if (selected.length !== 4 && !all.length) this.categoryError.set('The catalog is empty.');
       },
-      error: () => this.categoryError.set('Category request failed.')
+      error: () => { this.categoryError.set('Category request failed.'); this.sectionsLoading.set(false); }
     });
   }
 
   loadProducts(): void {
     this.loading.set(true);
     this.productError.set('');
-    this.catalog.getProducts(4, this.searchTerm, undefined, 1, undefined, undefined, undefined, 'new').subscribe({
+    this.catalog.getProducts(8, this.searchTerm, undefined, 1, undefined, undefined, undefined, 'newest').subscribe({
       next: result => { this.products.set(result.items.slice(0,4)); this.loading.set(false); },
       error: () => { this.products.set([]); this.productError.set('Product request failed.'); this.loading.set(false); }
     });
+  }
+
+  private loadDepartmentProducts(menId?: string, womenId?: string): void {
+    this.sectionsLoading.set(true);
+    let pending = 1 + Number(!!menId) + Number(!!womenId);
+    const done = () => { pending--; if (!pending) this.sectionsLoading.set(false); };
+    this.catalog.getProducts(32, undefined, undefined, 1, undefined, undefined, undefined, 'newest').subscribe({
+      next: result => {
+        this.offerProducts.set(result.items.filter(product => this.isSale(product)).slice(0,4));
+        this.loadReviews(result.items.slice(0,8));
+        done();
+      },
+      error: () => done()
+    });
+    if (menId) this.catalog.getProducts(4, undefined, menId, 1, undefined, undefined, undefined, 'newest').subscribe({
+      next: result => { this.menProducts.set(result.items.slice(0,4)); done(); }, error: () => done()
+    });
+    if (womenId) this.catalog.getProducts(4, undefined, womenId, 1, undefined, undefined, undefined, 'newest').subscribe({
+      next: result => { this.womenProducts.set(result.items.slice(0,4)); done(); }, error: () => done()
+    });
+  }
+
+  private loadReviews(products: ProductDto[]): void {
+    const queue = products.slice(0,6);
+    const reviews: Array<ProductReview & { productName: string; productId: string }> = [];
+    const next = (index: number) => {
+      if (index >= queue.length || reviews.length >= 4) { this.homeReviews.set(reviews.slice(0,4)); return; }
+      const product = queue[index];
+      this.reviewApi.getForProduct(product.id, 1, 2).subscribe({
+        next: result => {
+          reviews.push(...result.reviews.items.filter(review => !!review.comment?.trim()).map(review => ({ ...review, productName: product.name, productId: product.id })));
+          next(index + 1);
+        },
+        error: () => next(index + 1)
+      });
+    };
+    next(0);
   }
 
   productArtwork(product: ProductDto, index: number): string { return product.images?.find(image => !!image?.trim()) ?? `assets/fashion/products/ph-0${(index % 8) + 1}.svg`; }

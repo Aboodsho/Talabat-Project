@@ -2,9 +2,7 @@
   <main class="market-content">
     <section class="fashion-hero" aria-labelledby="hero-title">
       <div class="hero-frame">
-        <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="assets/fashion/hero-poster.svg" (canplay)="startHeroPlayback($event)">
-          <source src="assets/videos/fashion-hero.mp4" type="video/mp4">
-        </video>
+        <video class="hero-video" src="assets/videos/fashion-hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="assets/fashion/hero-poster.svg" (loadeddata)="startHeroPlayback($event)" (canplay)="startHeroPlayback($event)"></video>
         <div class="hero-video-wash" aria-hidden="true"></div>
         <div class="hero-copy">
           <h1 id="hero-title">One bag, five divisions.</h1>
@@ -41,6 +39,35 @@
         <div class="fashion-product-grid fashion-skeleton-grid" *ngIf="loading()" aria-label="Loading products"><div class="fashion-skeleton" *ngFor="let item of [1,2,3,4]"><span></span><i></i><i></i></div></div>
         <p class="home-data-note" *ngIf="!loading() && productError()">The catalog is unavailable. <button type="button" (click)="loadProducts()">Try again</button></p>
         <p class="home-data-note" *ngIf="!loading() && !productError() && !products().length">New arrivals will appear after the catalog is seeded.</p>
+      </div>
+    </section>
+
+    <section class="catalog-section department-products-section" id="men-products" aria-labelledby="men-products-title">
+      <div class="fashion-wrap">
+        <div class="fashion-section-head"><div><small>Men</small><h2 id="men-products-title">Men's latest looks</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{q:'men'}">Shop men</a></div>
+        <div class="fashion-product-grid"><article class="fashion-product-card" *ngFor="let product of menProducts(); let i = index"><div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge" [class.new-badge]="!isSale(product)">{{isSale(product) ? 'Sale' : 'New'}}</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div><div class="fashion-product-info"><a [routerLink]="['/product',product.id]" class="fashion-product-name">{{product.name}}</a><div class="fashion-price-row"><strong>{{formatPrice(product.price)}}</strong><del *ngIf="isSale(product)">{{formatPrice(product.compareAtPrice!)}}</del></div></div></article></div>
+      </div>
+    </section>
+
+    <section class="catalog-section department-products-section women-products-section" id="women-products" aria-labelledby="women-products-title">
+      <div class="fashion-wrap">
+        <div class="fashion-section-head"><div><small>Women</small><h2 id="women-products-title">Women's latest looks</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{q:'women'}">Shop women</a></div>
+        <div class="fashion-product-grid"><article class="fashion-product-card" *ngFor="let product of womenProducts(); let i = index"><div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge" [class.new-badge]="!isSale(product)">{{isSale(product) ? 'Sale' : 'New'}}</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div><div class="fashion-product-info"><a [routerLink]="['/product',product.id]" class="fashion-product-name">{{product.name}}</a><div class="fashion-price-row"><strong>{{formatPrice(product.price)}}</strong><del *ngIf="isSale(product)">{{formatPrice(product.compareAtPrice!)}}</del></div></div></article></div>
+      </div>
+    </section>
+
+    <section class="catalog-section offers-section" id="offers" aria-labelledby="offers-title">
+      <div class="fashion-wrap">
+        <div class="fashion-section-head"><div><small>Limited time</small><h2 id="offers-title">Offers worth a look</h2></div><a class="fashion-section-link" routerLink="/explore" [queryParams]="{sort:'price-asc'}">Shop offers</a></div>
+        <div class="fashion-product-grid" *ngIf="offerProducts().length"><article class="fashion-product-card" *ngFor="let product of offerProducts(); let i = index"><div class="fashion-product-media"><img class="fashion-product-image" [src]="productArtwork(product, i)" [alt]="product.name" loading="lazy" (error)="useProductFallback($event, i)"><span class="product-badge">Sale</span><button class="quick-add" type="button" (click)="add(product)" [attr.aria-label]="'Quick add ' + product.name"><svg [lucideIcon]="icons.Plus" [size]="16" aria-hidden="true"></svg>Quick add</button></div><div class="fashion-product-info"><a [routerLink]="['/product',product.id]" class="fashion-product-name">{{product.name}}</a><div class="fashion-price-row"><strong>{{formatPrice(product.price)}}</strong><del>{{formatPrice(product.compareAtPrice!)}}</del><span>-{{discount(product)}}%</span></div></div></article></div>
+        <p class="home-data-note" *ngIf="!sectionsLoading() && !offerProducts().length">There are no discounted items available right now.</p>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="fashion-wrap"><div class="fashion-section-head"><div><small>Community notes</small><h2 id="reviews-title">Reviews from our shoppers</h2></div></div>
+        <div class="review-grid" *ngIf="homeReviews().length; else noHomeReviews"><article class="review-card" *ngFor="let review of homeReviews()"><div class="review-stars" [attr.aria-label]="review.rating + ' out of 5 stars'">{{'★'.repeat(review.rating)}}{{'☆'.repeat(5-review.rating)}}</div><p>{{review.comment}}</p><div class="review-by"><strong>{{review.authorName || 'Shopper'}}</strong><a [routerLink]="['/product',review.productId]">{{review.productName}}</a></div></article></div>
+        <ng-template #noHomeReviews><p class="home-data-note">Shopper reviews will appear here when products have reviews.</p></ng-template>
       </div>
     </section>
 
