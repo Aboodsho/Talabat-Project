@@ -45,6 +45,8 @@ export class HomeComponent implements OnDestroy {
   readonly loading = signal(true);
   readonly productError = signal('');
   readonly categoryError = signal('');
+  readonly quickAddStates = signal<Record<string, 'loading' | 'success'>>({});
+  private readonly quickAddTimers = new Map<string, ReturnType<typeof setTimeout>>();
   searchTerm = '';
 
   constructor() {
@@ -60,6 +62,8 @@ export class HomeComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.closeAuthDialog(false);
+    this.quickAddTimers.forEach(timer => clearTimeout(timer));
+    this.quickAddTimers.clear();
   }
 
   loadCategories(): void {
@@ -154,7 +158,30 @@ export class HomeComponent implements OnDestroy {
   formatPrice(amount: number): string { return `${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount)} ج.م`; }
   isSale(product: ProductDto): boolean { return !!product.compareAtPrice && product.compareAtPrice > product.price; }
   discount(product: ProductDto): number { return product.compareAtPrice && product.compareAtPrice > product.price ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0; }
-  add(product: ProductDto): void { this.cart.add(product); this.toast.show(`${product.name} added to your basket`); }
+  quickAddState(productId: string): 'loading' | 'success' | undefined { return this.quickAddStates()[productId]; }
+  quickAddLabel(productId: string, productName?: string): string {
+    const state = this.quickAddState(productId);
+    return state === 'loading' ? 'Adding…' : state === 'success' ? 'Added' : productName ? `Quick add ${productName}` : 'Quick add';
+  }
+  add(product: ProductDto): void {
+    if (this.quickAddState(product.id) === 'loading') return;
+    const previousTimer = this.quickAddTimers.get(product.id);
+    if (previousTimer) clearTimeout(previousTimer);
+    this.quickAddStates.update(states => ({ ...states, [product.id]: 'loading' }));
+    this.cart.addWithResult(product).subscribe(added => {
+      if (!added) {
+        this.quickAddStates.update(states => { const next = { ...states }; delete next[product.id]; return next; });
+        return;
+      }
+      this.quickAddStates.update(states => ({ ...states, [product.id]: 'success' }));
+      this.toast.show(`${product.name} added to your basket`);
+      const timer = setTimeout(() => {
+        this.quickAddStates.update(states => { const next = { ...states }; delete next[product.id]; return next; });
+        this.quickAddTimers.delete(product.id);
+      }, 1200);
+      this.quickAddTimers.set(product.id, timer);
+    });
+  }
   toggleWishlist(product: ProductDto): void { this.wishlist.toggle(product); this.toast.show(this.wishlist.has(product.id) ? 'Added to wishlist' : 'Removed from wishlist'); }
   searchProducts(): void { this.router.navigate(['/explore'], { queryParams: { q: this.searchTerm || null } }); }
 

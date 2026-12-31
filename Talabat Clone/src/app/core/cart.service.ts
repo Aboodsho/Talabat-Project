@@ -1,6 +1,6 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { concatMap, from, switchMap, toArray } from 'rxjs';
+import { Observable, catchError, concatMap, from, map, of, switchMap, tap, toArray } from 'rxjs';
 import { AuthService } from './auth.service';
 import { ProductDto } from './catalog.service';
 
@@ -62,23 +62,34 @@ export class CartService {
   }
 
   add(product: ProductDto, quantity = 1): void {
+    this.addWithResult(product, quantity).subscribe();
+  }
+
+  addWithResult(product: ProductDto, quantity = 1): Observable<boolean> {
     const currentItem = this.items().find(item => item.id === product.id);
     const current = currentItem?.quantity ?? 0;
     const limit = Math.min(this.maxQuantityPerProduct, currentItem?.availableStock ?? product.stockQuantity ?? this.maxQuantityPerProduct);
     if (!Number.isInteger(quantity) || quantity < 1 || current + quantity > limit) {
       this.error.set(currentItem?.availableStock !== undefined || product.stockQuantity !== undefined ? `Only ${limit} unit(s) are available for this product.` : `You can add up to ${limit} units of one product.`);
-      return;
+      return of(false);
     }
-    if (!product.isAvailable) { this.error.set('This product is currently unavailable.'); return; }
+    if (!product.isAvailable) { this.error.set('This product is currently unavailable.'); return of(false); }
     this.error.set('');
     if (!this.auth.isAuthenticated()) {
       this.items.update(items => {
         const existing = items.find(item => item.id === product.id);
         return existing ? items.map(item => item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item) : [...items, { ...this.fromProduct(product), quantity }];
       });
-      return;
+      return of(true);
     }
-    this.http.post('/api/cart/items', { productId: product.id, quantity }).subscribe({ next: () => this.load(), error: error => this.handleRequestError(error, this.readApiError(error, 'Could not add this item. Check your connection and try again.')) });
+    return this.http.post('/api/cart/items', { productId: product.id, quantity }).pipe(
+      tap(() => this.load()),
+      map(() => true),
+      catchError(error => {
+        this.handleRequestError(error, this.readApiError(error, 'Could not add this item. Check your connection and try again.'));
+        return of(false);
+      })
+    );
   }
 
   change(id: string, amount: number): void {
