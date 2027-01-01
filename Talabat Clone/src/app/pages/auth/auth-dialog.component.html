@@ -6,7 +6,12 @@
     <p *ngIf="authMode() !== 'registered'">{{ authMode() === 'login' ? 'Your account keeps your basket and orders together.' : 'Create an account to save your basket and place orders.' }}</p>
     <div class="registered-message" *ngIf="authMode() === 'registered'">
       <h2 id="auth-dialog-title">Check your <span>email.</span></h2>
-      <p>We sent a confirmation link to {{ loginEmail }}. In local development, check the API console for the confirmation link.</p>
+      <p>We sent a confirmation link to {{ loginEmail }}. If it doesn’t arrive, you can request another one below.</p>
+      <button class="button button-orange" type="button" (click)="resendConfirmation()" [disabled]="resendBusy()">
+        {{ resendBusy() ? 'SENDING…' : resendSent() ? 'SEND ANOTHER LINK' : 'RESEND CONFIRMATION' }}
+      </button>
+      <p class="login-error" *ngIf="resendError()">{{ resendError() }}</p>
+      <small *ngIf="resendSent()">If the account exists and is still unconfirmed, a fresh link has been sent.</small>
       <button class="button button-orange" type="button" (click)="setLoginMode()">BACK TO SIGN IN</button>
     </div>
     <form *ngIf="authMode() !== 'registered'" (ngSubmit)="authMode() === 'login' ? signIn() : register()">

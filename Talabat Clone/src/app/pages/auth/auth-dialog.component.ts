@@ -26,6 +26,9 @@ export class AuthDialogComponent implements OnInit, AfterViewInit {
   readonly authMode = signal<'login' | 'register' | 'registered'>('login');
   readonly loginError = signal('');
   readonly registrationError = signal('');
+  readonly resendBusy = signal(false);
+  readonly resendSent = signal(false);
+  readonly resendError = signal('');
 
   loginEmail = '';
   loginPassword = '';
@@ -121,6 +124,17 @@ export class AuthDialogComponent implements OnInit, AfterViewInit {
   setLoginMode(): void {
     this.loginError.set('');
     this.authMode.set('login');
+  }
+
+  resendConfirmation(): void {
+    if (this.resendBusy()) return;
+    this.resendBusy.set(true);
+    this.resendSent.set(false);
+    this.resendError.set('');
+    this.auth.resendConfirmation(this.loginEmail).subscribe({
+      next: () => { this.resendSent.set(true); this.resendBusy.set(false); },
+      error: () => { this.resendError.set('We could not resend the link. Please try again.'); this.resendBusy.set(false); }
+    });
   }
 
   toggleMode(): void {

@@ -50,6 +50,10 @@ export class AuthService {
     return this.http.post<RegisteredUser>('/api/auth/register', { fullName, email, password });
   }
 
+  resendConfirmation(email: string): Observable<void> {
+    return this.http.post<void>('/api/auth/resend-confirmation', { email });
+  }
+
   requestPasswordReset(email: string): Observable<void> {
     return this.http.post<void>('/api/auth/forgot-password', { email });
   }
