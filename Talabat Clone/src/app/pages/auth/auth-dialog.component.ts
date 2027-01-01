@@ -25,6 +25,7 @@ export class AuthDialogComponent implements OnInit, AfterViewInit {
   private destroyed = false;
   readonly authMode = signal<'login' | 'register' | 'registered'>('login');
   readonly loginError = signal('');
+  readonly loginNeedsConfirmation = signal(false);
   readonly registrationError = signal('');
   readonly resendBusy = signal(false);
   readonly resendSent = signal(false);
@@ -85,6 +86,7 @@ export class AuthDialogComponent implements OnInit, AfterViewInit {
 
   signIn(): void {
     this.loginError.set('');
+    this.loginNeedsConfirmation.set(false);
     this.auth.login(this.loginEmail, this.loginPassword).subscribe({
       next: response => {
         this.loginPassword = '';
@@ -98,9 +100,13 @@ export class AuthDialogComponent implements OnInit, AfterViewInit {
         this.cart.syncGuestCart();
         this.close();
       },
-      error: error => this.loginError.set(error.status === 403
-        ? 'Confirm your email before signing in.'
-        : 'Sign in failed. Check your email and password.')
+      error: error => {
+        const needsConfirmation = error.status === 403;
+        this.loginNeedsConfirmation.set(needsConfirmation);
+        this.loginError.set(needsConfirmation
+          ? 'Confirm your email before signing in.'
+          : 'Sign in failed. Check your email and password.');
+      }
     });
   }
 
@@ -123,6 +129,7 @@ export class AuthDialogComponent implements OnInit, AfterViewInit {
 
   setLoginMode(): void {
     this.loginError.set('');
+    this.loginNeedsConfirmation.set(false);
     this.authMode.set('login');
   }
 

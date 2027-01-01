@@ -21,6 +21,11 @@
       <app-password-requirements *ngIf="authMode() === 'register'" [password]="loginPassword"></app-password-requirements>
       <a class="forgot-link" *ngIf="authMode() === 'login'" routerLink="/reset-password">FORGOT PASSWORD?</a>
       <p class="login-error" *ngIf="authMode() === 'login' && loginError()">{{ loginError() }}</p>
+      <button class="auth-switch" *ngIf="authMode() === 'login' && loginNeedsConfirmation()" type="button" (click)="resendConfirmation()" [disabled]="resendBusy()">
+        {{ resendBusy() ? 'SENDING…' : resendSent() ? 'SEND ANOTHER CONFIRMATION LINK' : 'RESEND CONFIRMATION EMAIL' }}
+      </button>
+      <small *ngIf="authMode() === 'login' && loginNeedsConfirmation() && resendSent()">If the account exists and is still unconfirmed, a fresh link has been sent.</small>
+      <p class="login-error" *ngIf="authMode() === 'login' && loginNeedsConfirmation() && resendError()">{{ resendError() }}</p>
       <p class="login-error" *ngIf="authMode() === 'register' && registrationError()">{{ registrationError() }}</p>
       <button class="button button-orange" type="submit">{{ authMode() === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT' }} <svg [lucideIcon]="icons.ArrowUpRight" [size]="16"></svg></button>
     </form>
