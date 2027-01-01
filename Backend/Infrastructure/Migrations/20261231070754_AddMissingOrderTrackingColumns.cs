@@ -10,55 +10,55 @@ namespace Infrastructure.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "Carrier",
-                table: "Orders",
-                type: "nvarchar(50)",
-                maxLength: 50,
-                nullable: true);
+            migrationBuilder.Sql("""
+                IF COL_LENGTH(N'dbo.Orders', N'Carrier') IS NULL
+                    ALTER TABLE [dbo].[Orders] ADD [Carrier] nvarchar(50) NULL;
 
-            migrationBuilder.AddColumn<string>(
-                name: "TrackingNumber",
-                table: "Orders",
-                type: "nvarchar(100)",
-                maxLength: 100,
-                nullable: true);
+                IF COL_LENGTH(N'dbo.Orders', N'TrackingNumber') IS NULL
+                    ALTER TABLE [dbo].[Orders] ADD [TrackingNumber] nvarchar(100) NULL;
 
-            migrationBuilder.CreateTable(
-                name: "OrderStatusHistory",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ChangedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Note = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    OrderId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Status = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
-                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_OrderStatusHistory", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_OrderStatusHistory_Orders_OrderId",
-                        column: x => x.OrderId,
-                        principalTable: "Orders",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                IF OBJECT_ID(N'dbo.OrderStatusHistory', N'U') IS NULL
+                BEGIN
+                    CREATE TABLE [dbo].[OrderStatusHistory]
+                    (
+                        [Id] uniqueidentifier NOT NULL,
+                        [ChangedAtUtc] datetime2 NOT NULL,
+                        [CreatedAt] datetime2 NOT NULL,
+                        [Note] nvarchar(max) NULL,
+                        [OrderId] uniqueidentifier NOT NULL,
+                        [Status] nvarchar(30) NOT NULL,
+                        [UpdatedAt] datetime2 NULL,
+                        CONSTRAINT [PK_OrderStatusHistory] PRIMARY KEY ([Id]),
+                        CONSTRAINT [FK_OrderStatusHistory_Orders_OrderId]
+                            FOREIGN KEY ([OrderId]) REFERENCES [dbo].[Orders] ([Id]) ON DELETE CASCADE
+                    );
+                END;
 
-            migrationBuilder.CreateIndex(
-                name: "IX_OrderStatusHistory_OrderId",
-                table: "OrderStatusHistory",
-                column: "OrderId");
+                IF OBJECT_ID(N'dbo.OrderStatusHistory', N'U') IS NOT NULL
+                   AND NOT EXISTS
+                   (
+                       SELECT 1 FROM sys.indexes
+                       WHERE [name] = N'IX_OrderStatusHistory_OrderId'
+                         AND [object_id] = OBJECT_ID(N'dbo.OrderStatusHistory')
+                   )
+                    CREATE INDEX [IX_OrderStatusHistory_OrderId]
+                        ON [dbo].[OrderStatusHistory] ([OrderId]);
+                """);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(name: "OrderStatusHistory");
-            migrationBuilder.DropColumn(name: "Carrier", table: "Orders");
-            migrationBuilder.DropColumn(name: "TrackingNumber", table: "Orders");
+            migrationBuilder.Sql("""
+                IF OBJECT_ID(N'dbo.OrderStatusHistory', N'U') IS NOT NULL
+                    DROP TABLE [dbo].[OrderStatusHistory];
+
+                IF COL_LENGTH(N'dbo.Orders', N'Carrier') IS NOT NULL
+                    ALTER TABLE [dbo].[Orders] DROP COLUMN [Carrier];
+
+                IF COL_LENGTH(N'dbo.Orders', N'TrackingNumber') IS NOT NULL
+                    ALTER TABLE [dbo].[Orders] DROP COLUMN [TrackingNumber];
+                """);
         }
     }
 }
