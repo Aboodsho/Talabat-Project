@@ -14,6 +14,9 @@ export interface ProductDto {
   isAvailable: boolean;
   stockQuantity?: number;
   facets: string[];
+  availableSizes?: string[];
+  availableColors?: string[];
+  sizeOptions?: string[];
 }
 
 export interface CategoryDto {

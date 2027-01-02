@@ -15,3 +15,6 @@
 .registered-message .button{border:0;cursor:pointer}
 .login-card :focus-visible{outline:3px solid #e67800;outline-offset:3px}
 @media(max-width:760px){.login-backdrop{place-items:start center}.login-card{padding:27px 21px}}
+
+.login-card{border:1px solid #e3d5c3;border-radius:2px;background:#fbf7f1;box-shadow:0 18px 60px #2e272122}.login-card h2{font-family:Fraunces,Georgia,serif;letter-spacing:0}.login-card h2 span{color:#7a1e2b}.login-card label{font:700 9px/1.2 Inter,Arial,sans-serif;letter-spacing:.1em}.login-card input{box-sizing:border-box;border:1px solid #e3d5c3;border-radius:2px;background:#fff;color:#2e2721}.login-card input:focus{border-color:#7a1e2b;outline:0;box-shadow:0 0 0 3px rgba(122,30,43,.10)}.login-card .forgot-link{justify-self:end;color:#7a1e2b;text-decoration:underline;text-underline-offset:4px}.login-card .button{width:100%;min-height:44px;box-sizing:border-box;justify-content:center!important;background:#1c1714!important;color:#fbf7f1!important;border:0!important}.login-card .button:hover:not(:disabled){background:#7a1e2b!important}.login-card :focus-visible{outline:2px solid #7a1e2b;outline-offset:2px}.login-error{color:#b0563f}
+.login-card h2 span{display:block}.password-label-row{display:flex;align-items:center;justify-content:space-between}.password-label-row .forgot-link{font-size:8px;font-weight:600;letter-spacing:.06em}

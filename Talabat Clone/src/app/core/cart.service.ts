@@ -5,6 +5,7 @@ import { AuthService } from './auth.service';
 import { ProductDto } from './catalog.service';
 
 export interface CartItem {
+  productId: string;
   id: string;
   name: string;
   detail: string;
@@ -13,10 +14,12 @@ export interface CartItem {
   quantity: number;
   isAvailable: boolean;
   availableStock?: number;
+  size?: string | null;
+  color?: string | null;
 }
 
 interface CartDto {
-  items: Array<{ productId: string; productName: string; imageUrl: string | null; unitPrice: number; quantity: number; lineTotal: number; availableStock: number; isAvailable: boolean }>;
+  items: Array<{ productId: string; productName: string; imageUrl: string | null; unitPrice: number; quantity: number; lineTotal: number; availableStock: number; isAvailable: boolean; size?: string | null; color?: string | null }>;
   totalPrice: number;
 }
 
@@ -40,8 +43,7 @@ export class CartService {
     const item = this.items().find(current => current.id === id);
     return Math.max(0, this.maximumFor(id) - (item?.quantity ?? 0));
   }
-  readonly tax = computed(() => Math.round(this.subtotal() * 0.14 * 100) / 100);
-  readonly total = computed(() => Math.round((this.subtotal() + this.tax()) * 100) / 100);
+  readonly total = this.subtotal;
 
   constructor() {
     this.items.set(this.readSavedItems());
@@ -54,19 +56,21 @@ export class CartService {
     this.http.get<CartDto>('/api/cart').subscribe({
       next: cart => {
         this.sessionExpired.set(false);
-        this.items.set(cart.items.map(item => ({ id: item.productId, name: item.productName, detail: item.isAvailable ? `${item.availableStock} in stock` : 'Currently unavailable', price: item.unitPrice, image: item.imageUrl || this.placeholderImage, quantity: item.quantity, availableStock: item.availableStock, isAvailable: item.isAvailable })));
+        this.items.set(cart.items.map(item => this.fromCart(item)));
         this.error.set('');
       },
       error: error => this.handleRequestError(error, 'We could not load your cart. Please retry.')
     });
   }
 
-  add(product: ProductDto, quantity = 1): void {
-    this.addWithResult(product, quantity).subscribe();
+  add(product: ProductDto, quantity = 1, size?: string | null, color?: string | null): void {
+    this.addWithResult(product, quantity, size, color).subscribe();
   }
 
-  addWithResult(product: ProductDto, quantity = 1): Observable<boolean> {
-    const currentItem = this.items().find(item => item.id === product.id);
+  addWithResult(product: ProductDto, quantity = 1, size?: string | null, color?: string | null): Observable<boolean> {
+    const resolvedColor = color ?? product.availableColors?.[0] ?? null;
+    const variantId = this.variantId(product.id, size, resolvedColor);
+    const currentItem = this.items().find(item => item.id === variantId);
     const current = currentItem?.quantity ?? 0;
     const limit = Math.min(this.maxQuantityPerProduct, currentItem?.availableStock ?? product.stockQuantity ?? this.maxQuantityPerProduct);
     if (!Number.isInteger(quantity) || quantity < 1 || current + quantity > limit) {
@@ -74,15 +78,16 @@ export class CartService {
       return of(false);
     }
     if (!product.isAvailable) { this.error.set('This product is currently unavailable.'); return of(false); }
+    if (product.availableSizes?.length && !size) { this.error.set('Choose a size before adding this item.'); return of(false); }
     this.error.set('');
     if (!this.auth.isAuthenticated()) {
       this.items.update(items => {
-        const existing = items.find(item => item.id === product.id);
-        return existing ? items.map(item => item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item) : [...items, { ...this.fromProduct(product), quantity }];
+        const existing = items.find(item => item.id === variantId);
+        return existing ? items.map(item => item.id === variantId ? { ...item, quantity: item.quantity + quantity } : item) : [...items, { ...this.fromProduct(product, size, resolvedColor), quantity }];
       });
       return of(true);
     }
-    return this.http.post('/api/cart/items', { productId: product.id, quantity }).pipe(
+    return this.http.post('/api/cart/items', { productId: product.id, quantity, size: size ?? null, color: resolvedColor }).pipe(
       tap(() => this.load()),
       map(() => true),
       catchError(error => {
@@ -105,19 +110,21 @@ export class CartService {
       return;
     }
     const request = amount > 0
-      ? this.http.post('/api/cart/items', { productId: id, quantity: amount })
+        ? this.http.post('/api/cart/items', { productId: item.productId, quantity: amount, size: item.size ?? null, color: item.color ?? null })
       : item.quantity <= Math.abs(amount)
-        ? this.http.delete(`/api/cart/items/${id}`)
-        : this.http.patch(`/api/cart/items/${id}/decrease`, { amount: Math.abs(amount) });
+        ? this.http.delete(`/api/cart/items/${item.productId}`, { params: this.variantParams(item) })
+        : this.http.patch(`/api/cart/items/${item.productId}/decrease`, { amount: Math.abs(amount), size: item.size ?? null, color: item.color ?? null });
     request.subscribe({ next: () => this.load(), error: error => this.handleRequestError(error, this.readApiError(error, 'Could not update the cart. Please retry.')) });
   }
 
   remove(id: string): void {
+    const item = this.items().find(current => current.id === id);
+    if (!item) return;
     if (!this.auth.isAuthenticated()) {
       this.items.update(items => items.filter(item => item.id !== id));
       return;
     }
-    this.http.delete(`/api/cart/items/${id}`).subscribe({ next: () => this.load(), error: error => this.handleRequestError(error, 'Could not remove this item. Please retry.') });
+    this.http.delete(`/api/cart/items/${item.productId}`, { params: this.variantParams(item) }).subscribe({ next: () => this.load(), error: error => this.handleRequestError(error, 'Could not remove this item. Please retry.') });
   }
 
   syncGuestCart(): void {
@@ -131,13 +138,13 @@ export class CartService {
     if (!guestItems.length) { this.load(); return; }
     this.syncing.set(true);
     from(guestItems).pipe(
-      concatMap(item => this.http.post('/api/cart/items', { productId: item.id, quantity: item.quantity })),
+      concatMap(item => this.http.post('/api/cart/items', { productId: item.productId, quantity: item.quantity, size: item.size ?? null, color: item.color ?? null })),
       toArray(),
       switchMap(() => this.http.get<CartDto>('/api/cart'))
     ).subscribe({
       next: cart => {
         this.sessionExpired.set(false);
-        this.items.set(cart.items.map(item => ({ id: item.productId, name: item.productName, detail: item.isAvailable ? `${item.availableStock} in stock` : 'Currently unavailable', price: item.unitPrice, image: item.imageUrl || this.placeholderImage, quantity: item.quantity, availableStock: item.availableStock, isAvailable: item.isAvailable })));
+        this.items.set(cart.items.map(item => this.fromCart(item)));
         this.syncing.set(false);
       },
       error: error => { this.handleRequestError(error, 'Signed in, but we could not sync your saved bag. Please retry.'); this.syncing.set(false); }
@@ -156,9 +163,13 @@ export class CartService {
     this.error.set(fallback);
   }
 
-  private fromProduct(product: ProductDto): CartItem {
-    return { id: product.id, name: product.name, detail: product.categoryName || 'Market pick', price: product.price, image: product.images[0] || this.placeholderImage, quantity: 1, availableStock: product.stockQuantity, isAvailable: product.isAvailable };
+  private fromProduct(product: ProductDto, size?: string | null, color?: string | null): CartItem {
+    return { id: this.variantId(product.id, size, color), productId: product.id, size, color, name: product.name, detail: [product.categoryName || 'Market pick', size, color].filter(Boolean).join(' · '), price: product.price, image: product.images[0] || this.placeholderImage, quantity: 1, availableStock: product.stockQuantity, isAvailable: product.isAvailable };
   }
+
+  private fromCart(item: CartDto['items'][number]): CartItem { return { id: this.variantId(item.productId, item.size, item.color), productId: item.productId, size: item.size, color: item.color, name: item.productName, detail: [item.size, item.color, item.isAvailable ? `${item.availableStock} in stock` : 'Currently unavailable'].filter(Boolean).join(' · '), price: item.unitPrice, image: item.imageUrl || this.placeholderImage, quantity: item.quantity, availableStock: item.availableStock, isAvailable: item.isAvailable }; }
+  private variantId(productId: string, size?: string | null, color?: string | null): string { return `${productId}::${size ?? ''}::${color ?? ''}`; }
+  private variantParams(item: CartItem): { [param: string]: string } { const params: { [param: string]: string } = {}; if (item.size) params['size'] = item.size; if (item.color) params['color'] = item.color; return params; }
 
   private readApiError(error: { error?: unknown }, fallback: string): string {
     const body = error.error as { error?: string; detail?: string; message?: string } | undefined;
@@ -172,7 +183,7 @@ export class CartService {
   private readSavedItems(): CartItem[] {
     try {
       const value = JSON.parse(localStorage.getItem('near-market-cart') || '[]') as CartItem[];
-      return Array.isArray(value) ? value.filter(item => item && typeof item.id === 'string' && Number(item.quantity) > 0) : [];
+      return Array.isArray(value) ? value.filter(item => item && typeof item.id === 'string' && Number(item.quantity) > 0).map(item => { const productId = item.productId || item.id; return { ...item, productId, id: this.variantId(productId, item.size, item.color) }; }) : [];
     } catch { return []; }
   }
 }
