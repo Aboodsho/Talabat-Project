@@ -46,6 +46,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   readonly productError = signal('');
   readonly categoryError = signal('');
   readonly quickAddStates = signal<Record<string, 'loading' | 'success' | 'error'>>({});
+  readonly selectedHomeSizes = signal<Record<string, string>>({});
+  readonly selectedHomeColors = signal<Record<string, string>>({});
   readonly categoryAtStart = signal(true);
   readonly categoryAtEnd = signal(false);
   readonly offerAtStart = signal(true);
@@ -205,13 +207,18 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     return state === 'loading' ? 'Adding…' : state === 'success' ? 'Added' : state === 'error' ? 'Try again' : productName ? `Quick add ${productName}` : 'Quick add';
   }
   add(product: ProductDto, event?: Event): void {
+    event?.stopPropagation();
     if (this.quickAddState(product.id) === 'loading' || this.quickAddState(product.id) === 'success') return;
+    if (product.availableSizes?.length && !this.selectedHomeSizes()[product.id]) {
+      this.toast.show('Choose a size before adding this item');
+      return;
+    }
     const sourceImage = (event?.currentTarget as HTMLElement | null)?.closest('.fashion-product-card')?.querySelector<HTMLImageElement>('.fashion-product-image:not(.product-hover-image)');
     const previousTimer = this.quickAddTimers.get(product.id);
     if (previousTimer) clearTimeout(previousTimer);
     this.document.defaultView?.dispatchEvent(new Event('near-fashion:quick-add-pending'));
     this.quickAddStates.update(states => ({ ...states, [product.id]: 'loading' }));
-    this.cart.addWithResult(product).subscribe(added => {
+    this.cart.addWithResult(product, 1, this.selectedHomeSizes()[product.id] || null, this.selectedHomeColors()[product.id] || product.availableColors?.[0] || null).subscribe(added => {
       if (!added) {
         this.document.defaultView?.dispatchEvent(new Event('near-fashion:quick-add-cancel'));
         this.quickAddStates.update(states => ({ ...states, [product.id]: 'error' }));
@@ -231,6 +238,12 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       this.quickAddTimers.set(product.id, timer);
     });
   }
+
+  homeSize(id: string): string { return this.selectedHomeSizes()[id] || ''; }
+  homeColor(id: string): string { return this.selectedHomeColors()[id] || ''; }
+  selectHomeSize(id: string, size: string, event: Event): void { event.stopPropagation(); this.selectedHomeSizes.update(values => ({ ...values, [id]: size })); }
+  selectHomeColor(id: string, color: string, event: Event): void { event.stopPropagation(); this.selectedHomeColors.update(values => ({ ...values, [id]: color })); }
+  colorValue(color: string): string { const key = color.trim().toLowerCase(); return key.startsWith('#') ? key : ({ black:'#1d1b19', white:'#fff', grey:'#888', gray:'#888', red:'#b33a32', blue:'#476b91', green:'#517b58', pink:'#d48e9b', brown:'#805b44', cream:'#e9dfd0', navy:'#293849', burgundy:'#7a1e2b' } as Record<string,string>)[key] || key; }
 
   private flyToCart(image?: HTMLImageElement | null): void {
     const view = this.document.defaultView;
@@ -255,7 +268,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     clone.style.opacity = '0';
     setTimeout(() => { clone.remove(); finish(); }, 600);
   }
-  toggleWishlist(product: ProductDto): void { this.wishlist.toggle(product); this.toast.show(this.wishlist.has(product.id) ? 'Added to wishlist' : 'Removed from wishlist'); }
+  openProduct(product: ProductDto): void { void this.router.navigate(['/product', product.id]); }
+  toggleWishlist(product: ProductDto, event?: Event): void { event?.stopPropagation(); this.wishlist.toggle(product); this.toast.show(this.wishlist.has(product.id) ? 'Added to wishlist' : 'Removed from wishlist'); }
   searchProducts(): void { this.router.navigate(['/explore'], { queryParams: { q: this.searchTerm || null } }); }
 
   openLogin(mode: 'login' | 'register' = 'login'): void {

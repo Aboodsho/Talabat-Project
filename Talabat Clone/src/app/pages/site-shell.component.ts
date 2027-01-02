@@ -44,7 +44,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
         </form>
         <div class="fashion-actions">
           <a routerLink="/" [queryParams]="{account:'login'}" *ngIf="!auth.isAuthenticated()">Sign in</a>
-          <button type="button" (click)="account()" *ngIf="auth.isAuthenticated()">Sign out</button>
+          <span class="signed-in-name" *ngIf="auth.isAuthenticated()" [title]="auth.user()?.fullName || ''">{{signedInName()}}</span><button type="button" (click)="account()" *ngIf="auth.isAuthenticated()">Sign out</button>
           <span class="action-divider" aria-hidden="true" *ngIf="!auth.isAuthenticated()"></span>
           <a routerLink="/" [queryParams]="{account:'register'}" *ngIf="!auth.isAuthenticated()">Register</a>
           <a class="fashion-icon-link" routerLink="/wishlist" aria-label="Wishlist"><svg [lucideIcon]="icons.Heart" [size]="18"></svg></a>
@@ -53,9 +53,12 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
         </div>
       </div>
       <nav class="fashion-nav" aria-label="Shop by division">
-        <a routerLink="/explore" routerLinkActive="active">Products</a>
+        <a routerLink="/explore" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Products</a>
         <a routerLink="/categories" routerLinkActive="active">Categories</a>
-        <a *ngFor="let category of fashionCategories()" [routerLink]="['/category', category.id]" routerLinkActive="active">{{category.name}}</a>
+        <a routerLink="/explore" [queryParams]="{category:'men'}" routerLinkActive="active">Men</a>
+        <a routerLink="/explore" [queryParams]="{category:'women'}" routerLinkActive="active">Women</a>
+        <a routerLink="/explore" [queryParams]="{category:'new-arrivals'}" routerLinkActive="active">New Arrivals</a>
+        <a routerLink="/explore" [queryParams]="{category:'kids'}" routerLinkActive="active">Kids</a>
       </nav>
     </header>
     <router-outlet></router-outlet>
@@ -65,7 +68,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
         <a class="fashion-brand footer-wordmark" routerLink="/" aria-label="Near Fashion home"><img src="assets/fashion/brand/horizontal-dark.svg" alt="Near Fashion"></a>
         <nav class="footer-column" aria-label="Shop"><h2>Shop</h2><a routerLink="/categories">Categories</a><a routerLink="/explore">Products</a><a *ngFor="let category of fashionCategories()" [routerLink]="['/category',category.id]">{{category.name}}</a></nav>
         <nav class="footer-column" aria-label="Help"><h2>Help</h2><a routerLink="/size-guide">Size guide</a><a routerLink="/orders">My orders</a></nav>
-        <nav class="footer-column" aria-label="Account"><h2>Account</h2><a routerLink="/" [queryParams]="{account:'login'}">Sign in</a><a routerLink="/wishlist">Wishlist</a><a routerLink="/cart">Cart</a><button type="button" *ngIf="auth.isAuthenticated()" (click)="account()">Sign out</button><a *ngIf="isAdmin()" routerLink="/admin">Admin dashboard</a></nav>
+        <nav class="footer-column" aria-label="Account"><h2>Account</h2><a routerLink="/" [queryParams]="{account:'login'}" *ngIf="!auth.isAuthenticated()">Sign in</a><span class="footer-user-name" *ngIf="auth.isAuthenticated()">{{auth.user()?.fullName || auth.user()?.email}}</span><a routerLink="/wishlist">Wishlist</a><a routerLink="/cart">Cart</a><button type="button" *ngIf="auth.isAuthenticated()" (click)="account()">Sign out</button><a *ngIf="isAdmin()" routerLink="/admin">Admin dashboard</a></nav>
       </div>
       <div class="footer-bottom"><span>© 2026 Near Fashion.</span><span>Visa · Mastercard · PayPal · Apple Pay</span><span class="made-by"><span>Made by</span><img src="assets/fashion/shokhba-lockup.svg" alt="Shokhba"></span></div>
     </footer>
@@ -88,6 +91,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     .fashion-search input{width:100%;min-width:0;border:0;outline:0;background:var(--surface-2)!important;color:var(--text);font:400 13.5px Inter,Arial,sans-serif}.fashion-search input::placeholder{color:var(--text-muted);opacity:1}
     .fashion-actions{display:flex;align-items:center;justify-content:flex-end;gap:15px;white-space:nowrap;font:400 12.5px Inter,Arial,sans-serif}
     .fashion-actions a,.fashion-actions button{padding:0;border:0;background:none;color:var(--text-muted);text-decoration:none;cursor:pointer;font:inherit;transition:color 120ms ease}
+    .signed-in-name{max-width:190px;overflow:hidden;text-overflow:ellipsis;color:var(--text-strong);font:500 12px/1.2 Inter,Arial,sans-serif}
     .fashion-actions a:hover,.fashion-actions button:hover{color:var(--wine)}.action-divider{height:16px;width:1px;background:var(--border);margin-inline-start:-8px;margin-inline-end:-8px}
     .fashion-actions .fashion-icon-link{position:relative;display:grid;place-items:center;width:24px;height:30px;color:var(--text-strong)}
     .fashion-bag span{position:absolute;top:-1px;inset-inline-end:-5px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;display:grid;place-items:center;border-radius:50%;background:var(--wine);color:var(--cream);font-size:10px;font-weight:700}
@@ -99,7 +103,7 @@ import { CatalogService, CategoryDto } from '../core/catalog.service';
     .fashion-nav a::after{content:'';position:absolute;inset-block-end:0;inset-inline-start:0;width:26px;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left center;transition:transform 220ms cubic-bezier(.2,.75,.25,1)}.fashion-nav a:hover,.fashion-nav a.active{color:var(--wine)}.fashion-nav a.active::after{transform:scaleX(1)}.fashion-nav .sale-link{color:var(--sale)}
     .fashion-footer{min-height:319px;box-sizing:border-box;padding:44px max(24px,calc((100vw - 1320px)/2));background:var(--ink-900);color:var(--cream)}
     .footer-content{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;min-height:205px}
-    .footer-wordmark{color:var(--cream);margin-top:3px}.footer-wordmark img{width:205px;max-height:46px}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.footer-column h2{margin:0 0 8px;color:var(--cream);font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.footer-column a,.footer-column button{padding:0;border:0;background:none;color:var(--cream-2);text-decoration:none;text-align:start;font:400 16px/1.65 Inter,Arial,sans-serif;cursor:pointer;transition:color 120ms ease}.footer-column a:hover,.footer-column button:hover{color:var(--gold)}
+    .footer-wordmark{color:var(--cream);margin-top:3px}.footer-wordmark img{width:205px;max-height:46px}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.footer-column h2{margin:0 0 8px;color:var(--cream);font:800 11px/1 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.footer-column a,.footer-column button,.footer-user-name{padding:0;border:0;background:none;color:var(--cream-2);text-decoration:none;text-align:start;font:400 16px/1.65 Inter,Arial,sans-serif;cursor:pointer;transition:color 120ms ease}.footer-column a:hover,.footer-column button:hover{color:var(--gold)}
     .footer-bottom{min-height:38px;padding-top:14px;border-top:1px solid var(--ink-700);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;color:var(--cream-2);font:400 12px/1.5 Inter,Arial,sans-serif}
     .made-by{display:inline-flex;align-items:center;gap:8px;color:var(--cream-2)}.made-by img{display:block;width:92px;height:24px;object-fit:contain}
     .toast{position:fixed;inset-inline-start:22px;bottom:24px;z-index:100;padding:12px 17px;background:var(--ink-900);color:var(--cream);border-inline-start:3px solid var(--wine);font-size:13px}
@@ -149,6 +153,7 @@ export class SiteShellComponent {
   term='';
   readonly icons={Search:LucideSearch,Bag:LucideShoppingBag,Heart:LucideHeart};
   search(){this.router.navigate(['/explore'],{queryParams:{q:this.term||null}})}
+  signedInName():string{const name=this.auth.user()?.fullName?.trim()||this.auth.user()?.email||'Account';if(!this.document.defaultView?.matchMedia('(max-width: 859px)').matches)return name;const parts=name.split(/\s+/);return parts.length>1?`${parts[0]} ${parts[parts.length-1][0]}.`:name}
   isAdmin():boolean{return this.auth.user()?.roles?.some(role=>role.trim().toLowerCase()==='admin')??false}
   account(){if(this.auth.isAuthenticated()){this.auth.logout();this.cart.clear();this.router.navigate(['/'])}else this.router.navigate(['/'],{queryParams:{account:'login',loginRequest:Date.now()}})}
 }

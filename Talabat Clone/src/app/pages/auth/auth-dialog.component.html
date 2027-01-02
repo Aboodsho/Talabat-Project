@@ -17,9 +17,8 @@
     <form *ngIf="authMode() !== 'registered'" (ngSubmit)="authMode() === 'login' ? signIn() : register()">
       <label *ngIf="authMode() === 'register'">FULL NAME<input name="fullName" [(ngModel)]="registerName" required maxlength="50" autocomplete="name"></label>
       <label>EMAIL<input name="email" type="email" [(ngModel)]="loginEmail" required maxlength="256" autocomplete="email"></label>
-      <label>PASSWORD<input name="password" type="password" [(ngModel)]="loginPassword" required autocomplete="current-password" minlength="8" maxlength="20" [pattern]="passwordPattern"></label>
+      <label class="password-field"><span class="password-label-row"><span>PASSWORD</span><a class="forgot-link" *ngIf="authMode() === 'login'" routerLink="/reset-password">FORGOT PASSWORD?</a></span><input name="password" type="password" [(ngModel)]="loginPassword" required autocomplete="current-password" minlength="8" maxlength="20" [pattern]="passwordPattern"></label>
       <app-password-requirements *ngIf="authMode() === 'register'" [password]="loginPassword"></app-password-requirements>
-      <a class="forgot-link" *ngIf="authMode() === 'login'" routerLink="/reset-password">FORGOT PASSWORD?</a>
       <p class="login-error" *ngIf="authMode() === 'login' && loginError()">{{ loginError() }}</p>
       <button class="auth-switch" *ngIf="authMode() === 'login' && loginNeedsConfirmation()" type="button" (click)="resendConfirmation()" [disabled]="resendBusy()">
         {{ resendBusy() ? 'SENDING…' : resendSent() ? 'SEND ANOTHER CONFIRMATION LINK' : 'RESEND CONFIRMATION EMAIL' }}

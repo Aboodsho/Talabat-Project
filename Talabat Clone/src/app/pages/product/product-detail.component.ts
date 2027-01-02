@@ -14,11 +14,18 @@ import { ProductReview, ReviewService } from '../../core/review.service';
 export class ProductDetailComponent {
  private readonly catalog=inject(CatalogService); private readonly route=inject(ActivatedRoute); readonly wishlist=inject(WishlistService); readonly cart=inject(CartService); private readonly toast=inject(ToastService); readonly auth=inject(AuthService); private readonly reviewApi=inject(ReviewService);
  readonly product=signal<ProductDto|null>(null); readonly loading=signal(true); readonly error=signal(''); readonly quantity=signal(1); readonly activeImage=signal('');
+ readonly selectedSize=signal(''); readonly selectedColor=signal('');
  readonly reviews=signal<ProductReview[]>([]); readonly reviewAverage=signal(0); readonly reviewCount=signal(0); readonly reviewPage=signal(1); readonly reviewPages=signal(0); readonly reviewsLoading=signal(false); readonly reviewBusy=signal(false); readonly reviewError=signal(''); readonly reviewMessage=signal(''); readonly selectedRating=signal(5); reviewComment=''; readonly reviewPageSize=10;
  readonly icons={ArrowLeft:LucideArrowLeft,ArrowUpRight:LucideArrowUpRight,Heart:LucideHeart,Minus:LucideMinus,Plus:LucidePlus,ShoppingBag:LucideShoppingBag};
  readonly images=()=>this.product()?.images?.length?this.product()!.images:[this.fallback]; private get fallback(){return 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80'}
- constructor(){this.route.paramMap.subscribe(params=>{const id=params.get('id');if(!id)return;this.loading.set(true);this.catalog.getProduct(id).subscribe({next:p=>{this.product.set(p);this.activeImage.set(p.images?.[0]||this.fallback);this.loading.set(false);this.loadReviews(1)},error:()=>{this.error.set('We could not load this product from the catalog.');this.loading.set(false)}})})}
-  add(p:ProductDto){this.cart.add(p,this.quantity());this.toast.show(`${p.name} added to your basket`)}
+ constructor(){this.route.paramMap.subscribe(params=>{const id=params.get('id');if(!id)return;this.loading.set(true);this.catalog.getProduct(id).subscribe({next:p=>{this.product.set(p);this.selectedSize.set('');this.selectedColor.set(p.availableColors?.[0]||'');this.activeImage.set(p.images?.[0]||this.fallback);this.loading.set(false);this.loadReviews(1)},error:()=>{this.error.set('We could not load this product from the catalog.');this.loading.set(false)}})})}
+  add(p:ProductDto){this.cart.addWithResult(p,this.quantity(),this.selectedSize()||null,this.selectedColor()||null).subscribe(ok=>this.toast.show(ok?`${p.name} added to your basket`:this.cart.error()))}
+  get availableSizes():string[]{return this.product()?.availableSizes||[]}
+  get sizeOptions():string[]{return this.product()?.sizeOptions||this.availableSizes}
+  get colors():string[]{return this.product()?.availableColors||[]}
+  isSale(p:ProductDto):boolean{return !!p.compareAtPrice&&p.compareAtPrice>p.price}
+  saleLabel(p:ProductDto):string{return this.isSale(p)?`-${Math.round((1-p.price/p.compareAtPrice!)*100)}%`:'SALE'}
+  colorValue(color:string):string{const key=color.trim().toLowerCase();return key.startsWith('#')?key:({black:'#1d1b19',white:'#fff',grey:'#888',gray:'#888',red:'#b33a32',blue:'#476b91',green:'#517b58',pink:'#d48e9b',brown:'#805b44',cream:'#e9dfd0',navy:'#293849',burgundy:'#7a1e2b'} as Record<string,string>)[key]||key}
   decrease(){this.quantity.update(value=>Math.max(1,value-1))}
   increase(){this.quantity.update(value=>Math.min(this.cart.remainingFor(this.product()?.id || ""),value+1))}
  save(p:ProductDto){this.wishlist.toggle(p);this.toast.show(this.wishlist.has(p.id)?'Added to wishlist':'Removed from wishlist')}
